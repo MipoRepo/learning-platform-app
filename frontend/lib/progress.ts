@@ -20,12 +20,20 @@ export function getOrderedModules(course: CourseManifest): ModuleInfo[] {
     return [...course.modules].sort((a, b) => a.order - b.order);
 }
 
+// Palauttaa yhden moduulin oppitunnit niiden order-kentän mukaisessa
+// järjestyksessä. Samaa järjestystä käyttävät sivupalkki ja navigaatio.
+export function getOrderedModuleLessons(
+    module: ModuleInfo,
+): LessonReference[] {
+    return [...module.lessons].sort((a, b) => a.order - b.order);
+}
+
 // Palauttaa kaikki oppitunnit moduuli- ja oppituntijärjestyksessä.
 export function getOrderedLessons(
     course: CourseManifest,
 ): LessonReference[] {
     return getOrderedModules(course).flatMap((module) =>
-        [...module.lessons].sort((a, b) => a.order - b.order),
+        getOrderedModuleLessons(module),
     );
 }
 
@@ -73,4 +81,56 @@ export function resolveNextLesson(
     );
 
     return firstIncomplete ?? lessons[0];
+}
+
+// Etsii moduulin, johon annettu oppitunti kuuluu. Sivupalkki ja
+// moduulivälilehdet käyttävät tätä aktiivisen moduulin tunnistamiseen.
+export function getModuleForLesson(
+    course: CourseManifest,
+    lessonId: string,
+): ModuleInfo | null {
+    return (
+        getOrderedModules(course).find((module) =>
+            module.lessons.some((lesson) => lesson.lesson_id === lessonId),
+        ) ?? null
+    );
+}
+
+// Palauttaa edellisen ja seuraavan oppitunnin kurssin kokonaisjärjestyksessä.
+// Kurssin rajoilla puuttuva suunta on null.
+export function getAdjacentLessons(
+    course: CourseManifest,
+    lessonId: string,
+): {
+    previous: LessonReference | null;
+    next: LessonReference | null;
+} {
+    const lessons = getOrderedLessons(course);
+    const index = lessons.findIndex((lesson) => lesson.lesson_id === lessonId);
+
+    if (index === -1) {
+        return { previous: null, next: null };
+    }
+
+    return {
+        previous: lessons[index - 1] ?? null,
+        next: lessons[index + 1] ?? null,
+    };
+}
+
+// Laskee yhden moduulin suoritettujen oppituntien määrän ja prosentin.
+// Kurssin kokonaisprosentti tulee edelleen backendistä; tämä on vain
+// sivupalkin moduulikohtainen yhteenveto.
+export function getModuleCompletion(
+    module: ModuleInfo,
+    completedLessons: string[],
+): { completed: number; total: number; percentage: number } {
+    const lessons = getOrderedModuleLessons(module);
+    const total = lessons.length;
+    const completed = lessons.filter((lesson) =>
+        completedLessons.includes(lesson.lesson_id),
+    ).length;
+    const percentage = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+    return { completed, total, percentage };
 }

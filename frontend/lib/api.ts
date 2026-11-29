@@ -61,7 +61,7 @@ export async function fetchJson<T>(
     } catch {
         throw new ApiError(
             0,
-            "Backend ei vastaa. Onko FastAPI käynnissä osoitteessa http://localhost:8000?",
+            `Backend ei vastaa. Onko FastAPI käynnissä osoitteessa ${API_BASE_URL}?`,
         );
     }
 

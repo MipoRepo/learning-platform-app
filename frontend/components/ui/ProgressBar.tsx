@@ -4,9 +4,16 @@
 type ProgressBarProps = {
     percentage: number;
     label?: string;
+    // Jos palkin nimi tulee näkyvästä otsikosta, sille voidaan antaa
+    // otsikon id. Tällöin erillistä aria-label-tekstiä ei tarvita.
+    labelledBy?: string;
 };
 
-export function ProgressBar({ percentage, label }: ProgressBarProps) {
+export function ProgressBar({
+    percentage,
+    label,
+    labelledBy,
+}: ProgressBarProps) {
     // Varmistetaan, että arvo pysyy sallitulla välillä 0–100.
     const safePercentage = Math.min(100, Math.max(0, percentage));
 
@@ -15,6 +22,7 @@ export function ProgressBar({ percentage, label }: ProgressBarProps) {
             className="h-2 w-full overflow-hidden rounded-full bg-border"
             role="progressbar"
             aria-label={label}
+            aria-labelledby={labelledBy}
             aria-valuenow={safePercentage}
             aria-valuemin={0}
             aria-valuemax={100}

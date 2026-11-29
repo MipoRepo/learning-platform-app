@@ -23,6 +23,21 @@ const fi = {
     notFoundTitle: "Sivua ei löytynyt",
     notFoundText: "Tarkista osoite tai palaa kurssikirjastoon.",
     backToCourseLibrary: "Takaisin kurssikirjastoon",
+    backToCourse: "Takaisin kurssille",
+    lessonsHeading: "Oppitunnit",
+    moduleProgress: "Moduulin edistyminen",
+    previousLesson: "Edellinen",
+    nextLesson: "Seuraava",
+    lessonNotFoundTitle: "Oppituntia ei löytynyt",
+    lessonNotFoundText:
+        "Tarkista kurssin tai oppitunnin osoite tai palaa kurssikirjastoon.",
+    completionError:
+        "Suoritusmerkinnän päivitys epäonnistui. Yritä uudelleen.",
+    languageFallbackNotice:
+        "Tältä oppitunnilta puuttui valittu kieliversio, joten sisältö näytetään oletuskielellä.",
+    unknownBlockNotice: "Tuntematon sisältölohko",
+    lessonCompleted: "Suoritettu",
+    lessonNotCompleted: "Ei suoritettu",
     mainNavigation: "Päänavigaatio",
     openMenu: "Avaa valikko",
     closeMenu: "Sulje valikko",
@@ -36,7 +51,7 @@ const fi = {
         "Kurssisisältöä ei löytynyt. Lisää kursseja backendin content-modules-kansioon.",
     errorTitle: "Kurssien lataus epäonnistui",
     errorText:
-        "Tarkista, että backend on käynnissä osoitteessa http://localhost:8000 ja yritä uudelleen.",
+        "Tarkista, että backend on käynnissä ja yritä uudelleen.",
     errorRetry: "Yritä uudelleen",
     progressLabel: "Edistyminen",
     progressLoading: "Ladataan edistymistä...",
@@ -70,6 +85,20 @@ const en: Record<TranslationKey, string> = {
     notFoundTitle: "Page not found",
     notFoundText: "Check the address or return to the course library.",
     backToCourseLibrary: "Back to course library",
+    backToCourse: "Back to course",
+    lessonsHeading: "Lessons",
+    moduleProgress: "Module progress",
+    previousLesson: "Previous",
+    nextLesson: "Next",
+    lessonNotFoundTitle: "Lesson not found",
+    lessonNotFoundText:
+        "Check the course or lesson address or return to the course library.",
+    completionError: "Failed to update completion. Please try again.",
+    languageFallbackNotice:
+        "This lesson did not have the selected language version, so the content is shown in the default language.",
+    unknownBlockNotice: "Unknown content block",
+    lessonCompleted: "Completed",
+    lessonNotCompleted: "Not completed",
     mainNavigation: "Main navigation",
     openMenu: "Open menu",
     closeMenu: "Close menu",
@@ -82,8 +111,7 @@ const en: Record<TranslationKey, string> = {
     noCoursesText:
         "No course content was found. Add courses to the backend's content-modules directory.",
     errorTitle: "Failed to load courses",
-    errorText:
-        "Check that the backend is running at http://localhost:8000 and try again.",
+    errorText: "Check that the backend is running and try again.",
     errorRetry: "Try again",
     progressLabel: "Progress",
     progressLoading: "Loading progress...",

@@ -9,8 +9,10 @@ export type Language = "fi" | "en";
 export type ContentBlock = {
     // Lohkon yksilöllinen tunniste, esimerkiksi "b1".
     id: string;
-    // Lohkon tyyppi. Tuntematon tyyppi käsitellään renderöinnissä varovasti.
-    type: "heading" | "paragraph" | "table" | "callout";
+    // Lohkon tyyppi. Backendin skeemassa tämä on merkkijono, joten
+    // tuntematon tyyppi on varauduttu käsittelemään renderöinnissä.
+    // Tunnettuja tyyppejä ovat "heading", "paragraph", "table" ja "callout".
+    type: string;
     // Tekstisisältö, käytössä otsikko- ja kappalelohkoissa.
     text?: string;
     // Otsikkotaso, esimerkiksi 2 tarkoittaa h2-elementtiä.
