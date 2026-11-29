@@ -5,7 +5,7 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 import { cn } from "@/lib/cn";
 
-type ButtonVariant = "primary" | "secondary" | "ghost";
+export type ButtonVariant = "primary" | "secondary" | "ghost";
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
     variant?: ButtonVariant;
@@ -22,6 +22,15 @@ const variantClasses: Record<ButtonVariant, string> = {
     ghost: "text-foreground hover:bg-surface",
 };
 
+// Linkit tarvitsevat samat tyylit kuin painikkeet. Siksi luokat voi
+// rakentaa myös ilman Button-komponenttia.
+export function buttonClassName(
+    variant: ButtonVariant = "primary",
+    className?: string,
+): string {
+    return cn(baseClasses, variantClasses[variant], className);
+}
+
 export function Button({
     variant = "primary",
     className,
@@ -32,7 +41,7 @@ export function Button({
     return (
         <button
             type={type}
-            className={cn(baseClasses, variantClasses[variant], className)}
+            className={buttonClassName(variant, className)}
             {...props}
         >
             {children}
