@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 
 import { CourseGrid } from "@/components/courses/CourseGrid";
+import { CourseGridSkeleton } from "@/components/courses/CourseGridSkeleton";
 import { CourseLibraryIntro } from "@/components/courses/CourseLibraryIntro";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ErrorState } from "@/components/ui/ErrorState";
@@ -36,24 +37,8 @@ async function CourseLibrary() {
     return <CourseGrid courses={courses} />;
 }
 
-// Latauksen ajaksi näytetään kevyt ruudukko, joka ei sisällä tekstiä.
-// Siksi se ei tarvitse kielikontekstia.
-function CourseGridSkeleton() {
-    return (
-        <div
-            aria-hidden="true"
-            className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-        >
-            {[0, 1, 2].map((index) => (
-                <div
-                    key={index}
-                    className="h-64 animate-pulse rounded-xl border border-border bg-surface"
-                />
-            ))}
-        </div>
-    );
-}
-
+// Kurssikirjaston sivu. Staattinen otsikko näytetään heti ja
+// kurssilista striimataan Suspense-rajan sisältä.
 export default function HomePage() {
     return (
         <main className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">

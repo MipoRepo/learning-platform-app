@@ -1,12 +1,15 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 
+import { CourseLanguageSelector } from "@/components/courses/CourseLanguageSelector";
+import { CourseLanguageSync } from "@/components/courses/CourseLanguageSync";
 import { LessonActions } from "@/components/lessons/LessonActions";
 import { LessonBlocks } from "@/components/lessons/LessonBlocks";
 import { LessonHeader } from "@/components/lessons/LessonHeader";
 import { LessonPageSkeleton } from "@/components/lessons/LessonPageSkeleton";
 import { LessonSidebar } from "@/components/lessons/LessonSidebar";
 import { ModuleTabs } from "@/components/lessons/ModuleTabs";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Callout } from "@/components/ui/Callout";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { TranslatedText } from "@/components/ui/TranslatedText";
@@ -145,12 +148,42 @@ async function LessonContent({
 
     return (
         <>
-            <LessonHeader
-                course={course}
-                module={activeModule}
-                lesson={lesson}
-                language={activeLanguage}
+            <CourseLanguageSync
+                courseId={courseId}
+                availableLanguages={course.available_languages}
+                currentLanguage={activeLanguage}
+                requestedLanguage={requestedLanguage}
             />
+
+            <div className="flex flex-wrap items-center justify-between gap-4">
+                <Breadcrumbs
+                    items={[
+                        {
+                            label: course.titles[activeLanguage],
+                            href: `/courses/${courseId}?lang=${activeLanguage}`,
+                        },
+                        {
+                            label: activeModule.titles[activeLanguage],
+                            href: `/courses/${courseId}?lang=${activeLanguage}#module-${activeModule.module_id}`,
+                        },
+                        { label: lesson.title },
+                    ]}
+                />
+                <CourseLanguageSelector
+                    courseId={courseId}
+                    languages={course.available_languages}
+                    currentLanguage={activeLanguage}
+                />
+            </div>
+
+            <div className="mt-6">
+                <LessonHeader
+                    course={course}
+                    module={activeModule}
+                    lesson={lesson}
+                    language={activeLanguage}
+                />
+            </div>
 
             {languageFallback ? (
                 <div className="mt-6">

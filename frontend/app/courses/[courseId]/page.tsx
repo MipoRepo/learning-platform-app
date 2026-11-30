@@ -2,9 +2,12 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 
 import { CourseHeader } from "@/components/courses/CourseHeader";
+import { CourseLanguageSelector } from "@/components/courses/CourseLanguageSelector";
+import { CourseLanguageSync } from "@/components/courses/CourseLanguageSync";
 import { CoursePageSkeleton } from "@/components/courses/CoursePageSkeleton";
 import { CourseProgressPanel } from "@/components/courses/CourseProgressPanel";
 import { ModuleList } from "@/components/courses/ModuleList";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { TranslatedText } from "@/components/ui/TranslatedText";
 import { ApiError, getCourse } from "@/lib/api";
@@ -60,7 +63,28 @@ async function CourseContent({
 
     return (
         <>
-            <CourseHeader course={course} language={language} />
+            <CourseLanguageSync
+                courseId={courseId}
+                availableLanguages={course.available_languages}
+                currentLanguage={language}
+                requestedLanguage={requestedLanguage}
+            />
+
+            <div className="flex flex-wrap items-center justify-between gap-4">
+                <Breadcrumbs
+                    items={[{ label: course.titles[language] }]}
+                />
+                <CourseLanguageSelector
+                    courseId={courseId}
+                    languages={course.available_languages}
+                    currentLanguage={language}
+                />
+            </div>
+
+            <div className="mt-6">
+                <CourseHeader course={course} language={language} />
+            </div>
+
             <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
                 <section aria-labelledby="modules-heading">
                     <h2

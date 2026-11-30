@@ -5,7 +5,10 @@
 import Link from "next/link";
 
 import type { CourseManifest, Language } from "@/lib/types";
-import { getOrderedModules } from "@/lib/progress";
+import {
+    getOrderedModuleLessons,
+    getOrderedModules,
+} from "@/lib/progress";
 import { TranslatedText } from "@/components/ui/TranslatedText";
 
 type ModuleListProps = {
@@ -19,13 +22,14 @@ export function ModuleList({ course, language }: ModuleListProps) {
     return (
         <ol className="space-y-5">
             {modules.map((module) => {
-                const lessons = [...module.lessons].sort(
-                    (a, b) => a.order - b.order,
-                );
+                const lessons = getOrderedModuleLessons(module);
 
                 return (
                     <li key={module.module_id}>
-                        <section className="rounded-xl border border-border bg-surface p-5">
+                        <section
+                            id={`module-${module.module_id}`}
+                            className="scroll-mt-24 rounded-xl border border-border bg-surface p-5"
+                        >
                             <h3 className="text-lg font-semibold text-foreground">
                                 {module.titles[language]}
                             </h3>
