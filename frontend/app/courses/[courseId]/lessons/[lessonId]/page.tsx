@@ -231,7 +231,10 @@ async function LessonContent({
                         </div>
                     </details>
 
-                    <article className="rounded-xl border border-border bg-background p-6 sm:p-8">
+                    <article
+                        lang={lesson.language}
+                        className="rounded-xl border border-border bg-background p-6 sm:p-8"
+                    >
                         <LessonBlocks blocks={lesson.blocks} />
                         <LessonActions
                             courseId={courseId}

@@ -4,68 +4,106 @@ Tämä hakemisto sisältää oppimisalustan Next.js-käyttöliittymän. Sovellus
 hakee kurssit ja oppitunnit FastAPI-backendistä sekä tallentaa
 edistymisen backendin kautta `data/progress.json`-tiedostoon.
 
+Tarkempi arkkitehtuuri- ja vaihesuunnitelma on
+dokumentaatiorepositoriossa tiedostossa
+`06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.md`.
+
 ## Vaatimukset
 
-* Node.js 24 LTS (suositus) tai 20.19 / 22.13
+* Node.js 20.19, 22.13 tai 24 LTS
 * npm
-* Käynnissä oleva backend osoitteessa `http://localhost:8000`
+* Käynnissä oleva backend. Oletusosoite on `http://localhost:8000`.
 
 ## Asennus
 
 1. Siirry frontend-kansioon.
 
-```bash
+```powershell
 cd frontend
 ```
 
 2. Asenna riippuvuudet.
 
-```bash
+```powershell
 npm install
 ```
 
 3. Kopioi ympäristöesimerkki ja tarkista backendin osoite.
 
-```bash
-copy .env.local.example .env.local
+```powershell
+Copy-Item .env.local.example .env.local
 ```
 
-PowerShellissä voit käyttää myös komentoa `Copy-Item`.
+Tiedoston sisältö on oletuksena:
 
-## Kehityspalvelin
+    NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
 
-Käynnistä frontend:
+Jos backend on eri portissa, päivitä arvo. Next.js lukee `NEXT_PUBLIC_`-alkuiset
+ympäristömuuttujat build-vaiheessa, joten käynnistä kehityspalvelin tai build
+uudelleen muutoksen jälkeen.
 
-```bash
-npm run dev
-```
+## Backendin käynnistys
 
-Avaa selain osoitteessa `http://localhost:3000`.
+Avaa erillinen terminaali ja käynnistä backend `backend`-kansiosta:
 
-Käynnistä backend erillisessä terminaalissa:
-
-```bash
-cd ../backend
-uvicorn main:app --reload
+```powershell
+cd backend
+..\venv\Scripts\python.exe -m uvicorn main:app --reload --host localhost --port 8000
 ```
 
 Backend vastaa osoitteessa `http://localhost:8000` ja sen Swagger UI on
 osoitteessa `http://localhost:8000/docs`.
 
+## Kehityspalvelin
+
+Käynnistä frontend frontend-kansiosta:
+
+```powershell
+npm run dev
+```
+
+Avaa selain osoitteessa `http://localhost:3000`.
+
+Kurssin opetuskieltä voi vaihtaa URL-parametrilla, esimerkiksi
+`http://localhost:3000/courses/fast-english-b1-c2?lang=en`. Käyttöliittymän
+kieli ja teema tallentuvat selaimen `localStorage`-muistiin.
+
+## Tuotantoversio
+
+```powershell
+npm run build
+npm run start
+```
+
+Tuotantoversio käynnistyy oletuksena osoitteeseen `http://localhost:3000`.
+
 ## Tarkastukset
 
-```bash
+```powershell
 npm run lint
 npm run typecheck
 npm run build
 ```
 
+Backendin testit ajetaan sovellusrepositorion juuresta:
+
+```powershell
+.\venv\Scripts\python.exe -m pytest backend\tests -q
+```
+
 ## Rakenne
 
-* `app/` sisältää Next.js:n App Router -sivut ja layoutit.
+* `app/` sisältää Next.js:n App Router -sivut, layoutit ja reittien
+  lataus-, virhe- ja 404-tilat.
 * `components/` sisältää käyttöliittymäkomponentit.
 * `contexts/` sisältää kielen ja teeman React-kontekstit.
-* `lib/` sisältää API-kutsut, tyypit ja apufunktiot.
+* `lib/` sisältää API-kutsut, tyypit, käännökset ja apufunktiot.
 
-Tarkempi suunnitelma on dokumentaatiorepositoriossa tiedostossa
-`06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.md`.
+## Vianetsintä
+
+* **Kurssit eivät lataudu:** tarkista, että backend on käynnissä ja että
+  `NEXT_PUBLIC_API_BASE_URL` osoittaa samaan porttiin.
+* **Väärä teema tai kieli ensimmäisellä latauksella:** selaimen
+  `localStorage` on tyhjä tai estetty. Sovellus käyttää silloin oletuksia.
+* **Muutit backendin osoitetta:** pysäytä kehityspalvelin ja käynnistä se
+  uudelleen, jotta uusi ympäristömuuttuja tulee käyttöön.

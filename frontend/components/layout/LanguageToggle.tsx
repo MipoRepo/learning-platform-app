@@ -28,7 +28,6 @@ export function LanguageToggle() {
                 type="button"
                 onClick={() => setLanguage("fi")}
                 aria-pressed={language === "fi"}
-                aria-label={t("switchToFinnish")}
                 className={buttonClass(language === "fi")}
             >
                 FI
@@ -37,7 +36,6 @@ export function LanguageToggle() {
                 type="button"
                 onClick={() => setLanguage("en")}
                 aria-pressed={language === "en"}
-                aria-label={t("switchToEnglish")}
                 className={buttonClass(language === "en")}
             >
                 EN

@@ -17,6 +17,91 @@ Alusta erottaa sovellusmoottorin ja opetusmateriaalit toisistaan: kurssit tuodaa
 
 ---
 
+## Pika-aloitus (paikallinen kehitys)
+
+### Vaatimukset
+
+* Python 3.11 tai uudempi
+* Node.js 20.19, 22.13 tai 24 LTS
+* npm
+* PowerShell (Windows), macOS tai Linux
+
+### 1. Backend
+
+Asenna riippuvuudet repositorion juuressa. Projektin virtuaaliympäristö on `venv`-kansiossa.
+
+```powershell
+python -m venv venv
+.\venv\Scripts\python.exe -m pip install -r backend\requirements.txt
+```
+
+Käynnistä backend `backend`-kansiosta:
+
+```powershell
+cd backend
+..\venv\Scripts\python.exe -m uvicorn main:app --reload --host localhost --port 8000
+```
+
+Backend vastaa osoitteessa `http://localhost:8000`. Swagger UI on osoitteessa `http://localhost:8000/docs`.
+
+macOS- ja Linux-ympäristöissä virtuaaliympäristön Python on `venv/bin/python`.
+
+### 2. Frontend
+
+Avaa toinen terminaali ja siirry frontend-kansioon:
+
+```powershell
+cd frontend
+npm install
+Copy-Item .env.local.example .env.local
+npm run dev
+```
+
+Avaa selain osoitteessa `http://localhost:3000`.
+
+`.env.local` määrittelee backendin osoitteen muuttujalla `NEXT_PUBLIC_API_BASE_URL`. Oletusarvo on `http://localhost:8000`. Jos käytät toista porttia, päivitä arvo ja käynnistä frontend uudelleen.
+
+### 3. Tuotantoversio
+
+```powershell
+cd frontend
+npm run build
+npm run start
+```
+
+Next.js upottaa `NEXT_PUBLIC_`-alkuiset ympäristömuuttujat koodiin jo build-vaiheessa. Aseta siis `NEXT_PUBLIC_API_BASE_URL` ennen `npm run build` -komentoa, jos backend ei ole oletusosoitteessa.
+
+---
+
+## Testit ja laadunvarmistus
+
+Backendin testit ajetaan repositorion juuresta:
+
+```powershell
+.\venv\Scripts\python.exe -m pytest backend\tests -q
+```
+
+Frontendin tarkastukset ajetaan `frontend`-kansiosta:
+
+```powershell
+npm run lint
+npm run typecheck
+npm run build
+```
+
+Testit käyttävät väliaikaisia tiedostoja, joten ne eivät muuta oikeaa `data/progress.json`-tiedostoa.
+
+---
+
+## Projektin rakenne
+
+* `backend/` sisältää FastAPI-sovelluksen, Pydantic-skeemat ja `pytest`-testit.
+* `frontend/` sisältää Next.js-käyttöliittymän.
+* `content-modules/` sisältää kurssien JSON-sisällöt.
+* `data/progress.json` sisältää paikallisen edistymisen MVP-versiossa.
+
+---
+
 ## Teknologiavalinnat (*Tech Stack*)
 
 * **Frontend:** Next.js (App Router), React, TypeScript, Tailwind CSS

@@ -26,7 +26,6 @@ export function CourseCard({ course }: CourseCardProps) {
         <article className="h-full">
             <Link
                 href={`/courses/${course.course_id}`}
-                aria-label={`${t("openCourse")}: ${title}`}
                 className="group flex h-full flex-col rounded-xl border border-border bg-surface p-6 transition-colors hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
                 <div className="flex items-start justify-between gap-3">
