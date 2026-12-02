@@ -178,3 +178,21 @@ jobs:
           name: newman-report
           path: postman/reports/newman.xml
           retention-days: 7
+
+  ci-success:
+    name: CI success
+    if: always()
+    needs: [backend, frontend, e2e, api]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tarkista jobien tulokset
+        run: |
+          echo "backend: ${{ needs.backend.result }}"
+          echo "frontend: ${{ needs.frontend.result }}"
+          echo "e2e: ${{ needs.e2e.result }}"
+          echo "api: ${{ needs.api.result }}"
+
+          test "${{ needs.backend.result }}" = "success"
+          test "${{ needs.frontend.result }}" = "success"
+          test "${{ needs.e2e.result }}" = "success"
+          test "${{ needs.api.result }}" = "success"
