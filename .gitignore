@@ -23,3 +23,6 @@ test-results/
 # Postman / Newman
 .postman-data/
 postman/reports/
+
+# CI-raportit
+reports/
