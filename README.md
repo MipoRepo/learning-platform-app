@@ -89,6 +89,23 @@ npm run typecheck
 npm run build
 ```
 
+### E2E-testit (Playwright)
+
+E2E-testit ajetaan `frontend`-kansiosta:
+
+```powershell
+npm run test:e2e
+```
+
+Playwright käynnistää backendin porttiin 8100 ja frontendin porttiin 3000 automaattisesti. Backend käyttää erillistä `.e2e-data/`-hakemistoa, joten testit eivät muuta oikeaa `data/progress.json`-tiedostoa.
+
+Interaktiivinen debug-ajo ja HTML-raportti:
+
+```powershell
+npm run test:e2e:ui
+npm run test:e2e:report
+```
+
 Testit käyttävät väliaikaisia tiedostoja, joten ne eivät muuta oikeaa `data/progress.json`-tiedostoa.
 
 ---
@@ -96,7 +113,7 @@ Testit käyttävät väliaikaisia tiedostoja, joten ne eivät muuta oikeaa `data
 ## Projektin rakenne
 
 * `backend/` sisältää FastAPI-sovelluksen, Pydantic-skeemat ja `pytest`-testit.
-* `frontend/` sisältää Next.js-käyttöliittymän.
+* `frontend/` sisältää Next.js-käyttöliittymän ja Playwright E2E -testit (`frontend/tests/`).
 * `content-modules/` sisältää kurssien JSON-sisällöt.
 * `data/progress.json` sisältää paikallisen edistymisen MVP-versiossa.
 
@@ -107,7 +124,7 @@ Testit käyttävät väliaikaisia tiedostoja, joten ne eivät muuta oikeaa `data
 * **Frontend:** Next.js (App Router), React, TypeScript, Tailwind CSS
 * **Backend:** Python 3.11+, FastAPI, Pydantic
 * **Tietovarasto (MVP):** Paikalliset JSON-tiedostot (`content-modules/`, `progress.json`)
-* **Testaus & QA:** `pytest` (MVP), jatkossa `Postman`, `Playwright` & `Robot Framework`
+* **Testaus & QA:** `pytest` (backend), Playwright (E2E), GitHub Actions (CI), jatkossa `Postman` & `Robot Framework`
 
 ---
 

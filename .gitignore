@@ -14,3 +14,8 @@ out/
 .env
 .env.local
 .claude/
+
+# Playwright / E2E
+.e2e-data/
+playwright-report/
+test-results/

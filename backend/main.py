@@ -1,6 +1,9 @@
 # Tuodaan Pythonin sisäänrakennettu json-kirjasto JSON-tiedostojen lukemiseen ja kirjoittamiseen
 import json
 
+# Tuodaan os-moduuli ympäristömuuttujien lukemiseen
+import os
+
 # Tuodaan Path-työkalu, jolla tiedostopolut toimivat siististi kaikissa käyttöjärjestelmissä
 from pathlib import Path
 
@@ -37,7 +40,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Määritellään polut kurssipakettien kansioon ja tallennetun edistymisen tiedostoon
 CONTENT_DIR = BASE_DIR / "content-modules"
-DATA_DIR = BASE_DIR / "data"
+# Datahakemisto voidaan ohittaa ympäristömuuttujalla esimerkiksi E2E-testeissä.
+# Oletusarvo säilyttää normaalin kehityskäytön ennallaan.
+DATA_DIR = Path(
+    os.environ.get("LEARNING_PLATFORM_DATA_DIR", str(BASE_DIR / "data"))
+)
 PROGRESS_FILE = DATA_DIR / "progress.json"
 
 
