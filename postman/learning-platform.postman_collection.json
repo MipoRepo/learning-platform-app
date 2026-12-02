@@ -1,0 +1,775 @@
+{
+  "info": {
+    "name": "Learning Platform API",
+    "description": "FastAPI-rajapinnan sopimustestit. Kokoelma kattaa health-, kurssi-, oppitunti- ja edistymisreitit seka yleisimmat virhetilanteet. Aja paikallisesti: npm run test:api:local. Aja CI-ymparistossa: npm run test:api.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "courseId",
+      "value": "fast-english-b1-c2"
+    },
+    {
+      "key": "lessonId",
+      "value": "01-01"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Health",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Vastaus on JSONia\", function () {",
+              "    pm.response.to.be.json;",
+              "});",
+              "",
+              "const body = pm.response.json();",
+              "",
+              "pm.test(\"status on ok\", function () {",
+              "    pm.expect(body.status).to.eql(\"ok\");",
+              "});",
+              "",
+              "pm.test(\"content_dir_exists on true\", function () {",
+              "    pm.expect(body.content_dir_exists).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "health"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "02 List courses",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const courses = pm.response.json();",
+              "",
+              "pm.test(\"Kurssilista on ei-tyhja lista\", function () {",
+              "    pm.expect(courses).to.be.an(\"array\").that.is.not.empty;",
+              "});",
+              "",
+              "pm.test(\"Kurssilla on course_id\", function () {",
+              "    pm.expect(courses[0]).to.have.property(\"course_id\");",
+              "});",
+              "",
+              "pm.collectionVariables.set(\"courseId\", courses[0].course_id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "courses"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "03 Get course",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const course = pm.response.json();",
+              "",
+              "pm.test(\"course_id vastaa pyyntoa\", function () {",
+              "    pm.expect(course.course_id).to.eql(",
+              "        pm.collectionVariables.get(\"courseId\")",
+              "    );",
+              "});",
+              "",
+              "pm.test(\"Moduulit ovat lista\", function () {",
+              "    pm.expect(course.modules).to.be.an(\"array\").that.is.not.empty;",
+              "});",
+              "",
+              "pm.test(\"Kielet fi ja en ovat tuettuja\", function () {",
+              "    pm.expect(course.available_languages).to.include.members([\"fi\", \"en\"]);",
+              "});",
+              "",
+              "pm.test(\"Oppitunnilla on kielitiedostot\", function () {",
+              "    const lesson = course.modules[0].lessons[0];",
+              "    pm.expect(lesson.files).to.have.property(\"fi\");",
+              "    pm.expect(lesson.files).to.have.property(\"en\");",
+              "    pm.collectionVariables.set(\"lessonId\", lesson.lesson_id);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/{{courseId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "courses",
+            "{{courseId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "04 Lesson fi",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const lesson = pm.response.json();",
+              "",
+              "pm.test(\"Kieli on fi\", function () {",
+              "    pm.expect(lesson.language).to.eql(\"fi\");",
+              "});",
+              "",
+              "pm.test(\"lesson_id vastaa pyyntoa\", function () {",
+              "    pm.expect(lesson.lesson_id).to.eql(",
+              "        pm.collectionVariables.get(\"lessonId\")",
+              "    );",
+              "});",
+              "",
+              "pm.test(\"Otsikko ei ole tyhja\", function () {",
+              "    pm.expect(lesson.title).to.be.a(\"string\").and.not.empty;",
+              "});",
+              "",
+              "pm.test(\"Lohkot ovat ei-tyhja lista\", function () {",
+              "    pm.expect(lesson.blocks).to.be.an(\"array\").that.is.not.empty;",
+              "});",
+              "",
+              "pm.test(\"Jokaisella lohkolla on id ja type\", function () {",
+              "    lesson.blocks.forEach(function (block) {",
+              "        pm.expect(block).to.have.property(\"id\");",
+              "        pm.expect(block).to.have.property(\"type\");",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/{{courseId}}/lessons/{{lessonId}}?lang=fi",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "courses",
+            "{{courseId}}",
+            "lessons",
+            "{{lessonId}}"
+          ],
+          "query": [
+            {
+              "key": "lang",
+              "value": "fi"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "05 Lesson en",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const lesson = pm.response.json();",
+              "",
+              "pm.test(\"Kieli on en\", function () {",
+              "    pm.expect(lesson.language).to.eql(\"en\");",
+              "});",
+              "",
+              "pm.test(\"lesson_id vastaa pyyntoa\", function () {",
+              "    pm.expect(lesson.lesson_id).to.eql(",
+              "        pm.collectionVariables.get(\"lessonId\")",
+              "    );",
+              "});",
+              "",
+              "pm.test(\"Otsikko ei ole tyhja\", function () {",
+              "    pm.expect(lesson.title).to.be.a(\"string\").and.not.empty;",
+              "});",
+              "",
+              "pm.test(\"Lohkot ovat ei-tyhja lista\", function () {",
+              "    pm.expect(lesson.blocks).to.be.an(\"array\").that.is.not.empty;",
+              "});",
+              "",
+              "pm.test(\"Jokaisella lohkolla on id ja type\", function () {",
+              "    lesson.blocks.forEach(function (block) {",
+              "        pm.expect(block).to.have.property(\"id\");",
+              "        pm.expect(block).to.have.property(\"type\");",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/{{courseId}}/lessons/{{lessonId}}?lang=en",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "courses",
+            "{{courseId}}",
+            "lessons",
+            "{{lessonId}}"
+          ],
+          "query": [
+            {
+              "key": "lang",
+              "value": "en"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "06 Lesson default language",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const lesson = pm.response.json();",
+              "",
+              "pm.test(\"Kieli on fi\", function () {",
+              "    pm.expect(lesson.language).to.eql(\"fi\");",
+              "});",
+              "",
+              "pm.test(\"lesson_id vastaa pyyntoa\", function () {",
+              "    pm.expect(lesson.lesson_id).to.eql(",
+              "        pm.collectionVariables.get(\"lessonId\")",
+              "    );",
+              "});",
+              "",
+              "pm.test(\"Otsikko ei ole tyhja\", function () {",
+              "    pm.expect(lesson.title).to.be.a(\"string\").and.not.empty;",
+              "});",
+              "",
+              "pm.test(\"Lohkot ovat ei-tyhja lista\", function () {",
+              "    pm.expect(lesson.blocks).to.be.an(\"array\").that.is.not.empty;",
+              "});",
+              "",
+              "pm.test(\"Jokaisella lohkolla on id ja type\", function () {",
+              "    lesson.blocks.forEach(function (block) {",
+              "        pm.expect(block).to.have.property(\"id\");",
+              "        pm.expect(block).to.have.property(\"type\");",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/{{courseId}}/lessons/{{lessonId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "courses",
+            "{{courseId}}",
+            "lessons",
+            "{{lessonId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "07 Reset progress",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const progress = pm.response.json();",
+              "",
+              "pm.test(\"Vastaus on edistymisobjekti\", function () {",
+              "    pm.expect(progress).to.have.property(\"completed_lessons\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/progress/{{courseId}}/{{lessonId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "progress",
+            "{{courseId}}",
+            "{{lessonId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "08 Get progress",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const progress = pm.response.json();",
+              "",
+              "pm.test(\"completed_lessons on lista\", function () {",
+              "    pm.expect(progress.completed_lessons).to.be.an(\"array\");",
+              "});",
+              "",
+              "pm.test(\"Oppitunti ei ole valmiiksi suoritettu\", function () {",
+              "    pm.expect(progress.completed_lessons).to.not.include(",
+              "        pm.collectionVariables.get(\"lessonId\")",
+              "    );",
+              "});",
+              "",
+              "pm.test(\"Prosentti on 0 ja 100 valilla\", function () {",
+              "    pm.expect(progress.completion_percentage).to.be.within(0, 100);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/progress/{{courseId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "progress",
+            "{{courseId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "09 Mark lesson completed",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const progress = pm.response.json();",
+              "const lessonId = pm.collectionVariables.get(\"lessonId\");",
+              "",
+              "pm.test(\"Oppitunti on suoritettujen listassa\", function () {",
+              "    pm.expect(progress.completed_lessons).to.include(lessonId);",
+              "});",
+              "",
+              "pm.test(\"Viimeksi kasitelty on sama oppitunti\", function () {",
+              "    pm.expect(progress.last_accessed_lesson).to.eql(lessonId);",
+              "});",
+              "",
+              "pm.test(\"Prosentti on suurempi kuin 0\", function () {",
+              "    pm.expect(progress.completion_percentage).to.be.above(0);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/progress/{{courseId}}/{{lessonId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "progress",
+            "{{courseId}}",
+            "{{lessonId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "10 Get progress after POST",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const progress = pm.response.json();",
+              "",
+              "pm.test(\"Tallennettu merkinta nakyy GET-vastauksessa\", function () {",
+              "    pm.expect(progress.completed_lessons).to.include(",
+              "        pm.collectionVariables.get(\"lessonId\")",
+              "    );",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/progress/{{courseId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "progress",
+            "{{courseId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "11 Unmark lesson completed",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const progress = pm.response.json();",
+              "",
+              "pm.test(\"Oppitunti ei ole enaa listassa\", function () {",
+              "    pm.expect(progress.completed_lessons).to.not.include(",
+              "        pm.collectionVariables.get(\"lessonId\")",
+              "    );",
+              "});",
+              "",
+              "pm.test(\"Prosentti on 0 ja 100 valilla\", function () {",
+              "    pm.expect(progress.completion_percentage).to.be.within(0, 100);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/progress/{{courseId}}/{{lessonId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "progress",
+            "{{courseId}}",
+            "{{lessonId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "12 Missing course returns 404",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 404\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "",
+              "const body = pm.response.json();",
+              "",
+              "pm.test(\"Virheella on detail-viesti\", function () {",
+              "    pm.expect(body.detail).to.be.a(\"string\").and.not.empty;",
+              "});",
+              "",
+              "pm.test(\"Viesti mainitsee kurssin\", function () {",
+              "    pm.expect(body.detail).to.include(\"olematon-kurssi\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/olematon-kurssi",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "courses",
+            "olematon-kurssi"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "13 Missing lesson returns 404",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 404\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "",
+              "const body = pm.response.json();",
+              "",
+              "pm.test(\"Viesti mainitsee oppitunnin\", function () {",
+              "    pm.expect(body.detail).to.include(\"99-99\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/{{courseId}}/lessons/99-99",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "courses",
+            "{{courseId}}",
+            "lessons",
+            "99-99"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "14 Unknown language returns 404",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 404\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "",
+              "const body = pm.response.json();",
+              "",
+              "pm.test(\"Viesti mainitsee kielen\", function () {",
+              "    pm.expect(body.detail).to.include(\"xx\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/{{courseId}}/lessons/{{lessonId}}?lang=xx",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "courses",
+            "{{courseId}}",
+            "lessons",
+            "{{lessonId}}"
+          ],
+          "query": [
+            {
+              "key": "lang",
+              "value": "xx"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "learning-platform-postman",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Learning Platform API -sopimustestit Postmanilla ja Newmanilla",
+  "scripts": {
+    "test:api": "newman run learning-platform.postman_collection.json -e ci.postman_environment.json --reporters cli,junit --reporter-junit-export reports/newman.xml",
+    "test:api:local": "newman run learning-platform.postman_collection.json -e local.postman_environment.json --reporters cli",
+    "test:api:ci": "newman run learning-platform.postman_collection.json -e ci.postman_environment.json --reporters cli,junit --reporter-junit-export reports/newman.xml"
+  },
+  "devDependencies": {
+    "newman": "6.2.3"
+  }
+}

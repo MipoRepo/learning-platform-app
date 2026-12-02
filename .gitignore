@@ -19,3 +19,7 @@ out/
 .e2e-data/
 playwright-report/
 test-results/
+
+# Postman / Newman
+.postman-data/
+postman/reports/
