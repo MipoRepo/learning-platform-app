@@ -19,6 +19,9 @@ from fastapi.middleware.cors import CORSMiddleware
 # Tuodaan omat Pydantic-tietomallit tiedostosta schemas.py
 from schemas import CourseManifest, CourseProgress, LessonDetail
 
+# Tuodaan tallennuskerros, joka voi käyttää SQLiteä, PostgreSQL:ää tai JSONia
+from storage import ProgressRepository, create_repository
+
 # Luodaan FastAPI-sovellus ja annetaan sille nimi, kuvaus ja versio /docs-sivua varten
 app = FastAPI(
     title="Learning Platform API",
@@ -65,6 +68,33 @@ DATA_DIR = Path(
     os.environ.get("LEARNING_PLATFORM_DATA_DIR", str(BASE_DIR / "data"))
 )
 PROGRESS_FILE = DATA_DIR / "progress.json"
+DB_FILE = DATA_DIR / "progress.db"
+
+# Tallennustapa valitaan ympäristömuuttujalla. Oletus on SQLite.
+STORAGE_MODE = os.environ.get("LEARNING_PLATFORM_STORAGE", "sqlite")
+DATABASE_URL = os.environ.get("LEARNING_PLATFORM_DATABASE_URL")
+
+# Tallennusolio luodaan vasta ensimmäisellä pyynnöllä, jotta testit voivat
+# vaihtaa datahakemiston ennen yhteyden avaamista.
+_progress_repository: Optional[ProgressRepository] = None
+
+
+# Palauttaa käytössä olevan tallennuksen ja luo sen tarvittaessa.
+def get_progress_repository() -> ProgressRepository:
+    global _progress_repository
+    if _progress_repository is None:
+        _progress_repository = create_repository(
+            STORAGE_MODE, DATA_DIR, PROGRESS_FILE, DATABASE_URL
+        )
+    return _progress_repository
+
+
+# Sulkee tallennuksen ja nollaa sen. Testit ja migraatiotyökalu käyttävät tätä.
+def reset_progress_repository() -> None:
+    global _progress_repository
+    if _progress_repository is not None:
+        _progress_repository.close()
+    _progress_repository = None
 
 
 # Apufunktio, joka lukee JSON-tiedoston levyltä ja palauttaa 404-virheen, jos sitä ei löydy
@@ -75,33 +105,6 @@ def read_json_file(file_path: Path, not_found_message: str) -> dict:
     # Avataan tiedosto UTF-8-merkistöllä, jotta ääkköset (ä, ö) toimivat oikein
     with open(file_path, "r", encoding="utf-8") as file:
         return json.load(file)
-
-
-# Apufunktio, joka lukee progress.json-tiedoston tai palauttaa oletusrakenteen
-def read_progress_data() -> dict:
-    # Luodaan data/-kansio tarvittaessa
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    # Jos progress.json-tiedostoa ei ole vielä luotu, palautetaan tyhjä pohjarakenne
-    if not PROGRESS_FILE.exists():
-        return {
-            "preferences": {"ui_language": "fi", "theme": "light"},
-            "courses": {},
-        }
-    # Luetaan olemassa oleva progress.json-tiedosto levyltä
-    with open(PROGRESS_FILE, "r", encoding="utf-8") as file:
-        data = json.load(file)
-    # Varmistetaan, että "courses"-avain löytyy sanakirjasta
-    data.setdefault("courses", {})
-    return data
-
-
-# Apufunktio, joka tallentaa päivitetyn edistymisrakenteen pysyvästi progress.json-tiedostoon
-def write_progress_data(progress_data: dict) -> None:
-    # Varmistetaan, että data/-kansio on olemassa
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    # Kirjoitetaan JSON sisennettynä (indent=2) UTF-8-muodossa
-    with open(PROGRESS_FILE, "w", encoding="utf-8") as file:
-        json.dump(progress_data, file, ensure_ascii=False, indent=2)
 
 
 # Apufunktio, joka etsii oppituntiviitteen kurssin moduuleista tunnisteen perusteella
@@ -141,6 +144,7 @@ def health_check():
         "status": "ok",
         "message": "FastAPI-taustapalvelin toimii!",
         "content_dir_exists": CONTENT_DIR.exists(),
+        "storage": STORAGE_MODE,
     }
 
 
@@ -239,14 +243,9 @@ def get_course_progress(course_id: str):
     )
     total_lessons = count_course_lessons(course_data)
 
-    progress_store = read_progress_data()
-    course_entry = progress_store["courses"].get(
-        course_id,
-        {
-            "preferred_course_language": course_data.get("default_language", "fi"),
-            "completed_lessons": [],
-            "last_accessed_lesson": None,
-        },
+    progress_store = get_progress_repository()
+    course_entry = progress_store.get_course_progress(
+        course_id, course_data.get("default_language", "fi")
     )
     completed = course_entry.get("completed_lessons", [])
 
@@ -278,25 +277,10 @@ def mark_lesson_completed(course_id: str, lesson_id: str):
 
     total_lessons = count_course_lessons(course_data)
 
-    progress_store = read_progress_data()
-    course_entry = progress_store["courses"].setdefault(
-        course_id,
-        {
-            "preferred_course_language": course_data.get("default_language", "fi"),
-            "completed_lessons": [],
-            "last_accessed_lesson": None,
-        },
+    progress_store = get_progress_repository()
+    course_entry = progress_store.mark_completed(
+        course_id, lesson_id, course_data.get("default_language", "fi")
     )
-
-    # Lisätään oppitunti suoritettujen listaan, jos se ei ole siellä vielä
-    if lesson_id not in course_entry["completed_lessons"]:
-        course_entry["completed_lessons"].append(lesson_id)
-
-    # Päivitetään viimeksi käsitelty oppitunti
-    course_entry["last_accessed_lesson"] = lesson_id
-
-    # Tallennetaan päivitetty tila pysyvästi levylle
-    write_progress_data(progress_store)
 
     completed = course_entry["completed_lessons"]
     return CourseProgress(
@@ -327,22 +311,10 @@ def unmark_lesson_completed(course_id: str, lesson_id: str):
 
     total_lessons = count_course_lessons(course_data)
 
-    progress_store = read_progress_data()
-    course_entry = progress_store["courses"].setdefault(
-        course_id,
-        {
-            "preferred_course_language": course_data.get("default_language", "fi"),
-            "completed_lessons": [],
-            "last_accessed_lesson": None,
-        },
+    progress_store = get_progress_repository()
+    course_entry = progress_store.unmark_completed(
+        course_id, lesson_id, course_data.get("default_language", "fi")
     )
-
-    # Poistetaan oppitunti suoritettujen listasta, jos se löytyy sieltä
-    if lesson_id in course_entry["completed_lessons"]:
-        course_entry["completed_lessons"].remove(lesson_id)
-
-    # Tallennetaan päivitetty tila pysyvästi levylle
-    write_progress_data(progress_store)
 
     completed = course_entry["completed_lessons"]
     return CourseProgress(

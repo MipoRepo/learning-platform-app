@@ -43,19 +43,56 @@ def expected_completion_percentage(completed_count: int) -> float:
     return main.calculate_completion_percentage(completed_count, total_lessons)
 
 
-# Fixture, joka antaa jokaiselle testille oman väliaikaisen progress.json-tiedoston.
-# Näin testit eivät muuta oikeaa data/progress.json-tiedostoa.
+# Fixture, joka antaa jokaiselle testille oman väliaikaisen tallennuksen.
+# Näin testit eivät muuta oikeaa data/progress.json- tai data/progress.db-tiedostoa.
 @pytest.fixture
 def isolated_progress(tmp_path, monkeypatch):
-    # Luodaan väliaikainen tiedostopolku testin omaan hakemistoon
+    # Luodaan väliaikainen JSON-polku ja SQLite-tietokanta testin omaan hakemistoon
     progress_file = tmp_path / "progress.json"
+    database_file = tmp_path / "progress.db"
 
-    # Korvataan main-moduulin globaalit polut testin ajaksi
+    # Korvataan main-moduulin globaalit polut ja tallennustapa testin ajaksi
     monkeypatch.setattr(main, "DATA_DIR", tmp_path)
     monkeypatch.setattr(main, "PROGRESS_FILE", progress_file)
+    monkeypatch.setattr(main, "DB_FILE", database_file)
+    monkeypatch.setattr(main, "STORAGE_MODE", "sqlite")
+    monkeypatch.setattr(main, "DATABASE_URL", None)
 
-    # Palautetaan polku, jos testi haluaa tarkistaa tiedoston sisällön suoraan
-    return progress_file
+    # Nollataan mahdollinen aiempi tallennusolio, jotta uudet polut tulevat käyttöön
+    main.reset_progress_repository()
+
+    # Palautetaan polut, jos testi haluaa tarkistaa tiedoston sisällön suoraan
+    yield progress_file, database_file
+
+    # Suljetaan testin tietokantayhteys ja nollataan tallennusolio seuraavaa testiä varten
+    main.reset_progress_repository()
+
+
+# Testaa, että SQLite ottaa vanhan progress.json-datan käyttöön ensimmäisellä pyynnöllä.
+# Näin F9.1 ei hävitä käyttäjän aiempaa edistymistä ennen erillistä migraatiovaihetta.
+def test_sqlite_imports_existing_json_on_first_request(isolated_progress):
+    progress_file, _database_file = isolated_progress
+    progress_file.write_text(
+        json.dumps(
+            {
+                "preferences": {"ui_language": "fi", "theme": "light"},
+                "courses": {
+                    COURSE_ID: {
+                        "preferred_course_language": "fi",
+                        "completed_lessons": [LESSON_ID],
+                        "last_accessed_lesson": LESSON_ID,
+                    }
+                },
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    main.reset_progress_repository()
+
+    response = client.get(f"/api/progress/{COURSE_ID}")
+    assert response.status_code == 200
+    assert LESSON_ID in response.json()["completed_lessons"]
 
 
 # Testaa, että /api/health palauttaa 200 OK

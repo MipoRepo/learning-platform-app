@@ -15,6 +15,11 @@ out/
 .env.local
 .claude/
 
+# Paikallinen tietokanta
+data/*.db
+data/*.db-wal
+data/*.db-shm
+
 # Playwright / E2E
 .e2e-data/
 playwright-report/
