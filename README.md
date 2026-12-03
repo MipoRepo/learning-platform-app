@@ -46,14 +46,18 @@ Backend vastaa osoitteessa `http://localhost:8000`. Swagger UI on osoitteessa `h
 
 macOS- ja Linux-ympäristöissä virtuaaliympäristön Python on `venv/bin/python`.
 
-Backend lukee kaksi vapaaehtoista ympäristömuuttujaa:
+Backend lukee seuraavat vapaaehtoiset ympäristömuuttujat:
 
 | Muuttuja | Oletusarvo | Tarkoitus |
 | :--- | :--- | :--- |
-| `LEARNING_PLATFORM_DATA_DIR` | `data/` | Edistymistiedoston hakemisto. Testit käyttävät erillistä hakemistoa. |
+| `LEARNING_PLATFORM_STORAGE` | `sqlite` | Tallennustapa: `sqlite`, `postgres` tai `json`. |
+| `LEARNING_PLATFORM_DATA_DIR` | `data/` | SQLite-tietokannan ja JSON-varmuuskopion hakemisto. Testit käyttävät erillistä hakemistoa. |
+| `LEARNING_PLATFORM_DATABASE_URL` | – | PostgreSQL-yhteysosoite, kun tallennustapa on `postgres`. |
 | `LEARNING_PLATFORM_CORS_ORIGINS` | `http://localhost:3000,http://localhost:8000` | Sallitut selainten origin-osoitteet pilkulla erotettuna. |
 
-CORS-muuttujaa tarvitaan vasta pilvijulkaisussa, jossa frontend ja backend ovat eri osoitteissa.
+Oletustallennus on SQLite (`data/progress.db`). Ensimmäisellä käynnistyksellä vanha `data/progress.json` tuodaan automaattisesti tietokantaan, jos tietokanta on tyhjä. JSON-tiedostoa ei poisteta, joten se toimii varmuuskopiona. Tallennustavan voi palauttaa väliaikaisesti arvoon `json`, jos tietokantaongelmia pitää selvittää.
+
+CORS-muuttujaa tarvitaan vasta pilvijulkaisussa, jossa frontend ja backend ovat eri osoitteissa. PostgreSQL otetaan käyttöön vaiheessa F9.3.
 
 ### 2. Frontend
 
@@ -168,7 +172,7 @@ Putki käynnistyy pushista `main`-haaraan, pull requestista ja manuaalisesti. Ra
 
 * **Frontend:** Next.js (App Router), React, TypeScript, Tailwind CSS
 * **Backend:** Python 3.11+, FastAPI, Pydantic
-* **Tietovarasto (MVP):** Paikalliset JSON-tiedostot (`content-modules/`, `progress.json`)
+* **Tietovarasto (MVP):** SQLite (`data/progress.db`) oletuksena, PostgreSQL pilvijulkaisuun ja JSON varatienä; kurssisisältö `content-modules/`-kansiossa
 * **Testaus & QA:** `pytest` (backend), Playwright (E2E), Postman & Newman (API), GitHub Actions (CI), jatkossa `Robot Framework`
 
 ---
