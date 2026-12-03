@@ -26,10 +26,29 @@ app = FastAPI(
     version="0.2.0",
 )
 
-# Sallitaan HTTP-pyynnöt paikallisista kehitysympäristöistä (http://localhost:3000 ja http://localhost:8000)
+# Luetaan sallitut CORS-origin-osoitteet ympäristömuuttujasta. Oletusarvo pitää
+# paikallisen kehityksen ennallaan, ja pilvijulkaisussa arvoksi voi antaa
+# esimerkiksi frontendin julkisen osoitteen. Arvo on pilkulla erotettu lista.
+DEFAULT_CORS_ORIGINS = "http://localhost:3000,http://localhost:8000"
+
+
+# Apufunktio, joka muuttaa pilkulla erotetun merkkijonon siistiksi listaksi.
+# Tyhjät välilyönnit ja tyhjät osat poistetaan, jotta ympäristömuuttujan
+# muotoiluvirheet eivät riko sovelluksen käynnistystä.
+def parse_cors_origins(value: str) -> List[str]:
+    return [origin.strip() for origin in value.split(",") if origin.strip()]
+
+
+# Luetaan CORS-origin-osoitteet kerran sovelluksen käynnistyessä
+CORS_ORIGINS = parse_cors_origins(
+    os.environ.get("LEARNING_PLATFORM_CORS_ORIGINS", DEFAULT_CORS_ORIGINS)
+)
+
+# Sallitaan HTTP-pyynnöt paikallisista kehitysympäristöistä tai ympäristömuuttujassa
+# määritellyistä osoitteista
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://localhost:8000"],
+    allow_origins=CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

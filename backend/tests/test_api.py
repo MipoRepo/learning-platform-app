@@ -65,6 +65,33 @@ def test_health_endpoint():
     assert response.json()["status"] == "ok"
 
 
+# Testaa, että CORS-oletukset sisältävät paikallisen frontendin ja backendin.
+# Näin kehitysympäristö toimii ilman ympäristömuuttujia.
+def test_cors_default_origins_include_localhost():
+    origins = main.parse_cors_origins(main.DEFAULT_CORS_ORIGINS)
+    assert "http://localhost:3000" in origins
+    assert "http://localhost:8000" in origins
+
+
+# Testaa, että ympäristömuuttujan arvosta siivotaan välilyönnit ja tyhjät osat.
+# Pilvijulkaisussa arvo voi tulla käsin kirjoitettuna, joten sieto on tärkeää.
+def test_cors_origins_are_trimmed():
+    origins = main.parse_cors_origins(
+        " https://app.example.com , , https://admin.example.com "
+    )
+    assert origins == ["https://app.example.com", "https://admin.example.com"]
+
+
+# Testaa, että väliohjelmisto vastaa oikealla CORS-otsakkeella paikalliselle
+# origin-osoitteelle. Tämä varmistaa, että luettu lista on oikeasti käytössä.
+def test_cors_middleware_allows_localhost_origin():
+    response = client.get(
+        "/api/health", headers={"Origin": "http://localhost:3000"}
+    )
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == "http://localhost:3000"
+
+
 # Testaa, että kaikki course.json-tiedostot ja niiden viittaamat oppitunnit validoituvat
 def test_all_content_json_files_validate():
     # Kerätään kaikki kurssien course.json-tiedostot ja varmistetaan, ettei lista ole tyhjä

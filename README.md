@@ -46,6 +46,15 @@ Backend vastaa osoitteessa `http://localhost:8000`. Swagger UI on osoitteessa `h
 
 macOS- ja Linux-ympäristöissä virtuaaliympäristön Python on `venv/bin/python`.
 
+Backend lukee kaksi vapaaehtoista ympäristömuuttujaa:
+
+| Muuttuja | Oletusarvo | Tarkoitus |
+| :--- | :--- | :--- |
+| `LEARNING_PLATFORM_DATA_DIR` | `data/` | Edistymistiedoston hakemisto. Testit käyttävät erillistä hakemistoa. |
+| `LEARNING_PLATFORM_CORS_ORIGINS` | `http://localhost:3000,http://localhost:8000` | Sallitut selainten origin-osoitteet pilkulla erotettuna. |
+
+CORS-muuttujaa tarvitaan vasta pilvijulkaisussa, jossa frontend ja backend ovat eri osoitteissa.
+
 ### 2. Frontend
 
 Avaa toinen terminaali ja siirry frontend-kansioon:
@@ -108,12 +117,48 @@ npm run test:e2e:report
 
 Testit käyttävät väliaikaisia tiedostoja, joten ne eivät muuta oikeaa `data/progress.json`-tiedostoa.
 
+### API-testit (Postman & Newman)
+
+Postman-kokoelma ja ympäristöt ovat `postman/`-kansiossa. Asenna Newman kerran:
+
+```powershell
+cd postman
+npm ci
+```
+
+Paikallinen ajo edellyttää, että backend vastaa portissa 8000:
+
+```powershell
+npm run test:api:local
+```
+
+Kokoelma sisältää 14 pyyntöä ja 52 testiä. Jokainen `POST`-testi seuraa `DELETE`-testillä, joten ajo on idempotentti. CI:ssä käytetään erillistä `ci.postman_environment.json`-ympäristöä ja `.postman-data/`-hakemistoa, jotta oikea edistymistiedosto ei muutu.
+
+### CI-putki (GitHub Actions)
+
+Kaikki tarkistukset ajetaan yhdessä työnkulussa: `.github/workflows/ci.yml`.
+
+| Job | Sisältö |
+| :--- | :--- |
+| `Backend tests` | `pytest` ja JUnit-raportti |
+| `Frontend checks` | `lint`, `typecheck`, `build` |
+| `E2E tests` | Playwright, 9 testiä |
+| `API tests (Newman)` | Postman-kokoelma, JUnit-raportti |
+| `CI success` | Koontijob, joka epäonnistuu, jos yksikin edellinen epäonnistuu |
+
+Putki käynnistyy pushista `main`-haaraan, pull requestista ja manuaalisesti. Raportit tallennetaan artefakteina seitsemäksi päiväksi.
+
+### Branch protection
+
+`main`-haaran suojaus asetetaan GitHubin asetuksista: `Settings → Branches → Add branch protection rule`. Pakolliseksi tarkistukseksi valitaan `CI success`. Sääntö estää yhdistämisen, kunnes koko putki on läpi. Asetus on manuaalinen, koska sitä ei voi tehdä repositoryyn tallennetusta tiedostosta.
+
 ---
 
 ## Projektin rakenne
 
 * `backend/` sisältää FastAPI-sovelluksen, Pydantic-skeemat ja `pytest`-testit.
 * `frontend/` sisältää Next.js-käyttöliittymän ja Playwright E2E -testit (`frontend/tests/`).
+* `postman/` sisältää Postman-kokoelman, ympäristöt ja Newman-ajon.
 * `content-modules/` sisältää kurssien JSON-sisällöt.
 * `data/progress.json` sisältää paikallisen edistymisen MVP-versiossa.
 
@@ -124,7 +169,7 @@ Testit käyttävät väliaikaisia tiedostoja, joten ne eivät muuta oikeaa `data
 * **Frontend:** Next.js (App Router), React, TypeScript, Tailwind CSS
 * **Backend:** Python 3.11+, FastAPI, Pydantic
 * **Tietovarasto (MVP):** Paikalliset JSON-tiedostot (`content-modules/`, `progress.json`)
-* **Testaus & QA:** `pytest` (backend), Playwright (E2E), GitHub Actions (CI), jatkossa `Postman` & `Robot Framework`
+* **Testaus & QA:** `pytest` (backend), Playwright (E2E), Postman & Newman (API), GitHub Actions (CI), jatkossa `Robot Framework`
 
 ---
 
