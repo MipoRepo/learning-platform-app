@@ -95,6 +95,24 @@ def test_sqlite_imports_existing_json_on_first_request(isolated_progress):
     assert LESSON_ID in response.json()["completed_lessons"]
 
 
+# Testaa, että JSON-varatie toimii ympäristömuuttujan arvolla ilman tietokantaa.
+def test_json_storage_fallback_writes_progress_json(isolated_progress, monkeypatch):
+    progress_file, database_file = isolated_progress
+    monkeypatch.setattr(main, "STORAGE_MODE", "json")
+    main.reset_progress_repository()
+
+    response = client.post(f"/api/progress/{COURSE_ID}/{LESSON_ID}")
+    assert response.status_code == 200
+    assert LESSON_ID in response.json()["completed_lessons"]
+
+    stored = json.loads(progress_file.read_text(encoding="utf-8"))
+    assert LESSON_ID in stored["courses"][COURSE_ID]["completed_lessons"]
+    assert not database_file.exists()
+
+    health = client.get("/api/health")
+    assert health.json()["storage"] == "json"
+
+
 # Testaa, että /api/health palauttaa 200 OK
 def test_health_endpoint():
     response = client.get("/api/health")

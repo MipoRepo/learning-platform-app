@@ -18,8 +18,10 @@ import pytest
 
 # Tuodaan testattavat tallennusluokat ja tehdasfunktio
 from storage import (
+    ProgressValidationError,
     StorageConfigurationError,
     create_repository,
+    load_progress_json,
 )
 
 
@@ -120,3 +122,115 @@ def test_unknown_storage_mode_raises_error(tmp_path):
 def test_postgres_requires_database_url(tmp_path):
     with pytest.raises(StorageConfigurationError):
         create_repository("postgres", tmp_path)
+
+
+# Testaa, että rikkinäinen JSON hylätään ennen tietokantakirjoitusta.
+def test_validation_rejects_broken_json(tmp_path):
+    json_path = tmp_path / "progress.json"
+    json_path.write_text("{ ei ole jsonia", encoding="utf-8")
+
+    with pytest.raises(ProgressValidationError):
+        load_progress_json(json_path)
+
+
+# Testaa, että väärän muotoinen rakenne hylätään selkeällä virheellä.
+def test_validation_rejects_wrong_structure(tmp_path):
+    json_path = tmp_path / "progress.json"
+    json_path.write_text(
+        json.dumps(
+            {"courses": {"fast-english-b1-c2": {"completed_lessons": "ei-lista"}}}
+        ),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ProgressValidationError):
+        load_progress_json(json_path)
+
+
+# Testaa, että puuttuvat valinnaiset kentät saavat skeeman oletusarvot.
+def test_validation_fills_defaults(tmp_path):
+    json_path = tmp_path / "progress.json"
+    json_path.write_text(
+        json.dumps({"courses": {"fast-english-b1-c2": {}}}),
+        encoding="utf-8",
+    )
+
+    data = load_progress_json(json_path)
+
+    assert data["preferences"] == {"ui_language": "fi", "theme": "light"}
+    assert data["courses"]["fast-english-b1-c2"]["completed_lessons"] == []
+    assert data["courses"]["fast-english-b1-c2"]["last_accessed_lesson"] is None
+
+
+# Testaa, että Windows-työkalujen lisäämä UTF-8 BOM ei riko validointia.
+def test_validation_accepts_utf8_bom(tmp_path):
+    json_path = tmp_path / "progress.json"
+    write_progress_json(json_path, completed_lessons=["01-01"])
+    content = json_path.read_text(encoding="utf-8")
+    json_path.write_text(content, encoding="utf-8-sig")
+
+    data = load_progress_json(json_path)
+
+    assert data["courses"]["fast-english-b1-c2"]["completed_lessons"] == ["01-01"]
+
+
+# Testaa, että auto_import=False jättää tietokannan tyhjäksi, kunnes
+# migraatio ajetaan erikseen.
+def test_auto_import_can_be_disabled(tmp_path):
+    json_path = tmp_path / "progress.json"
+    write_progress_json(json_path, completed_lessons=["01-01"])
+
+    repository = create_repository(
+        "sqlite", tmp_path, json_path, auto_import=False
+    )
+    try:
+        empty = repository.get_course_progress("fast-english-b1-c2")
+        assert empty["completed_lessons"] == []
+
+        repository.import_from_json(json_path)
+        imported = repository.get_course_progress("fast-english-b1-c2")
+        assert imported["completed_lessons"] == ["01-01"]
+    finally:
+        repository.close()
+
+
+# Testaa, että import_from_json palauttaa yhteenvedon lukumäärät.
+def test_import_returns_counts(tmp_path):
+    json_path = tmp_path / "progress.json"
+    write_progress_json(json_path, completed_lessons=["01-01", "01-02"])
+
+    repository = create_repository(
+        "sqlite", tmp_path, json_path, auto_import=False
+    )
+    try:
+        result = repository.import_from_json(json_path)
+        assert result == {"courses": 1, "lessons": 2}
+    finally:
+        repository.close()
+
+
+# Testaa, että rikkinäinen lähdetiedosto ei kirjoita tietokantaan mitään.
+def test_invalid_json_does_not_write_to_database(tmp_path):
+    json_path = tmp_path / "progress.json"
+    json_path.write_text("{ rikki", encoding="utf-8")
+
+    repository = create_repository(
+        "sqlite", tmp_path, json_path, auto_import=False
+    )
+    try:
+        with pytest.raises(ProgressValidationError):
+            repository.import_from_json(json_path)
+        stored = repository.get_course_progress("fast-english-b1-c2")
+        assert stored["completed_lessons"] == []
+    finally:
+        repository.close()
+
+
+# Testaa, että automaattinen tuonti epäonnistuu selkeästi, jos lähde on rikki.
+# Tämä on tarkoituksellinen fail-fast-käytös: rikkinäistä dataa ei ohiteta hiljaa.
+def test_auto_import_rejects_invalid_json(tmp_path):
+    json_path = tmp_path / "progress.json"
+    json_path.write_text("{ rikki", encoding="utf-8")
+
+    with pytest.raises(ProgressValidationError):
+        create_repository("sqlite", tmp_path, json_path)

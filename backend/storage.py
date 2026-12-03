@@ -23,7 +23,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 # Tuodaan tyypitystyökalut
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Optional
+
+# Tuodaan Pydanticin validointivirhe, jotta JSON voidaan tarkistaa ennen migraatiota
+from pydantic import ValidationError
 
 # Tuodaan SQLAlchemyn ydinosat tietokantayhteyteen ja kyselyihin
 from sqlalchemy import (
@@ -39,9 +42,11 @@ from sqlalchemy import (
     select,
 )
 
-# Tuodaan Engine-tyyppi ja IntegrityError virheiden käsittelyyn
-from sqlalchemy.engine import Engine
+# Tuodaan IntegrityError virheiden käsittelyyn
 from sqlalchemy.exc import IntegrityError
+
+# Tuodaan edistymistiedoston Pydantic-malli
+from schemas import ProgressData
 
 
 # Määritellään tietokannan taulut yhdessä paikassa, jotta SQLite ja PostgreSQL
@@ -92,6 +97,39 @@ storage_meta_table = Table(
 # Virhe, joka syntyy, jos tallennustapa on tuntematon tai sen asetus puuttuu.
 class StorageConfigurationError(ValueError):
     pass
+
+
+# Virhe, joka syntyy, jos vanha edistymistiedosto on rikki tai väärän muotoinen.
+class ProgressValidationError(ValueError):
+    pass
+
+
+# Lukee ja validoi progress.json-tiedoston Pydantic-mallilla ennen migraatiota.
+# Näin puolikas tai väärän muotoinen tiedosto ei päädy tietokantaan asti.
+def load_progress_json(json_path: Path) -> Dict[str, Any]:
+    path = Path(json_path)
+    if not path.exists():
+        raise ProgressValidationError(
+            f"Edistymistiedostoa '{path}' ei löytynyt."
+        )
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8-sig"))
+    except UnicodeDecodeError as error:
+        raise ProgressValidationError(
+            f"Edistymistiedosto '{path}' ei ole kelvollista UTF-8-tekstiä."
+        ) from error
+    except json.JSONDecodeError as error:
+        raise ProgressValidationError(
+            f"Edistymistiedosto '{path}' ei ole kelvollista JSONia: "
+            f"{error.msg} (rivi {error.lineno})."
+        ) from error
+    try:
+        validated = ProgressData.model_validate(raw)
+    except ValidationError as error:
+        raise ProgressValidationError(
+            f"Edistymistiedoston '{path}' rakenne ei vastaa skeemaa: {error}"
+        ) from error
+    return validated.model_dump()
 
 
 # Rajapinta, jonka jokainen tallennustoteutus toteuttaa.
@@ -163,7 +201,7 @@ class JsonProgressRepository(ProgressRepository):
                 "preferences": {"ui_language": "fi", "theme": "light"},
                 "courses": {},
             }
-        with open(self.json_path, "r", encoding="utf-8") as file:
+        with open(self.json_path, "r", encoding="utf-8-sig") as file:
             data = json.load(file)
         data.setdefault("preferences", {"ui_language": "fi", "theme": "light"})
         data.setdefault("courses", {})
@@ -233,6 +271,10 @@ class JsonProgressRepository(ProgressRepository):
 
     def import_from_json(self, json_path: Path) -> Dict[str, int]:
         source_path = Path(json_path)
+        # Validointi tehdään myös JSON-kohteeseen, jotta migraatiokomento ei
+        # hyväksy rikkinäistä lähdetiedostoa. Itse tiedosto kirjoitetaan
+        # alkuperäisessä muodossaan, jotta ylimääräisiä kenttiä ei lisätä.
+        load_progress_json(source_path)
         data = self._read_from_path(source_path)
         self._write(data)
         courses = data.get("courses", {})
@@ -245,7 +287,7 @@ class JsonProgressRepository(ProgressRepository):
     def _read_from_path(self, path: Path) -> Dict[str, Any]:
         if not path.exists():
             return {"preferences": {"ui_language": "fi", "theme": "light"}, "courses": {}}
-        with open(path, "r", encoding="utf-8") as file:
+        with open(path, "r", encoding="utf-8-sig") as file:
             data = json.load(file)
         data.setdefault("preferences", {"ui_language": "fi", "theme": "light"})
         data.setdefault("courses", {})
@@ -426,7 +468,9 @@ class DatabaseProgressRepository(ProgressRepository):
         return row is not None
 
     def import_from_json(self, json_path: Path) -> Dict[str, int]:
-        data = JsonProgressRepository(json_path)._read_from_path(Path(json_path))
+        # Validointi tapahtuu ennen transaktiota. Jos tiedosto on rikki,
+        # tietokantaan ei kirjoiteta yhtään riviä.
+        data = load_progress_json(Path(json_path))
         courses = data.get("courses", {})
         preferences = data.get("preferences", {})
         lesson_count = 0
@@ -506,6 +550,7 @@ def create_repository(
     data_dir: Path,
     json_path: Optional[Path] = None,
     database_url: Optional[str] = None,
+    auto_import: bool = True,
 ) -> ProgressRepository:
     mode = (storage or "sqlite").strip().lower()
     data_dir = Path(data_dir)
@@ -533,8 +578,20 @@ def create_repository(
 
     # Jos tietokanta on tyhjä ja vanha JSON on olemassa, siirretään data
     # automaattisesti. Tämä estää olemassa olevan edistymisen katoamisen.
-    if isinstance(repository, DatabaseProgressRepository):
-        if repository.is_empty() and not repository.has_imported_json() and json_path.exists():
+    # Migraatiokomento käyttää auto_import=False ja hallitsee tuonnin itse.
+    if (
+        auto_import
+        and isinstance(repository, DatabaseProgressRepository)
+        and repository.is_empty()
+        and not repository.has_imported_json()
+        and json_path.exists()
+    ):
+        try:
             repository.import_from_json(json_path)
+        except Exception:
+            # Suljetaan yhteys, jotta rikkinäinen lähdetiedosto ei jätä
+            # avointa tietokantakahvaa prosessiin.
+            repository.close()
+            raise
 
     return repository

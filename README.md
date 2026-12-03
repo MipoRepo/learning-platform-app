@@ -59,6 +59,19 @@ Oletustallennus on SQLite (`data/progress.db`). Ensimmäisellä käynnistyksell�
 
 CORS-muuttujaa tarvitaan vasta pilvijulkaisussa, jossa frontend ja backend ovat eri osoitteissa. PostgreSQL otetaan käyttöön vaiheessa F9.3.
 
+#### Vanhan edistymisen migraatio
+
+Kun siirrytään JSON-tallennuksesta tietokantaan, migraation voi ajaa käsin ennen julkaisua:
+
+```powershell
+.\venv\Scripts\python.exe backend\migrate_progress.py --dry-run
+.\venv\Scripts\python.exe backend\migrate_progress.py
+```
+
+Ensimmäinen komento validoi `data/progress.json`-tiedoston. Jälkimmäinen siirtää tiedoston sisällön SQLite-tietokantaan. Komento on idempotentti, joten toinen ajo ei kopioi samoja rivejä uudelleen. Jos validointi epäonnistuu, komento palauttaa virhekoodin `1` eikä kirjoita tietokantaan mitään.
+
+PostgreSQL-tallennustapa otetaan käyttöön vaiheessa F9.3. Silloin sama komento toimii valitsimella `--storage postgres`, kun `LEARNING_PLATFORM_DATABASE_URL` on asetettu.
+
 ### 2. Frontend
 
 Avaa toinen terminaali ja siirry frontend-kansioon:
