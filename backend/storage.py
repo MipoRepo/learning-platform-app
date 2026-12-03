@@ -544,6 +544,18 @@ class DatabaseProgressRepository(ProgressRepository):
         self.engine.dispose()
 
 
+# Apufunktio, joka muuntaa pilvipalvelun PostgreSQL-osoitteen psycopg-ajurille.
+# Supabase ja monet muut palvelut antavat osoitteen muodossa postgresql://...
+# Ilman ajurin nimeä SQLAlchemy yrittäisi käyttää psycopg2:ta, jota ei ole asennettu.
+def normalize_database_url(database_url: str) -> str:
+    url = database_url.strip()
+    if url.startswith("postgres://"):
+        return "postgresql+psycopg://" + url[len("postgres://") :]
+    if url.startswith("postgresql://"):
+        return "postgresql+psycopg://" + url[len("postgresql://") :]
+    return url
+
+
 # Apufunktio, joka rakentaa tallennuksen ympäristömuuttujien perusteella.
 def create_repository(
     storage: str,
@@ -570,7 +582,9 @@ def create_repository(
             raise StorageConfigurationError(
                 "LEARNING_PLATFORM_DATABASE_URL puuttuu, vaikka tallennustapa on postgres."
             )
-        repository = DatabaseProgressRepository(database_url, "postgres")
+        repository = DatabaseProgressRepository(
+            normalize_database_url(database_url), "postgres"
+        )
     else:
         raise StorageConfigurationError(
             f"Tuntematon tallennustapa '{storage}'. Sallitut arvot: sqlite, postgres, json."

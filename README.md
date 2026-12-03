@@ -72,6 +72,17 @@ Ensimmäinen komento validoi `data/progress.json`-tiedoston. Jälkimmäinen siir
 
 PostgreSQL-tallennustapa otetaan käyttöön vaiheessa F9.3. Silloin sama komento toimii valitsimella `--storage postgres`, kun `LEARNING_PLATFORM_DATABASE_URL` on asetettu.
 
+#### PostgreSQL-testit
+
+PostgreSQL-yhteydessä käytetään `psycopg`-ajuria. Integraatiotestit ohitetaan, jos testitietokannan osoite puuttuu. Paikallisesti testit voi ajaa, kun PostgreSQL palvelin on käynnissä:
+
+```powershell
+$env:LEARNING_PLATFORM_TEST_DATABASE_URL = "postgresql://test:test@localhost:5432/learning_platform_test"
+.\venv\Scripts\python.exe -m pytest backend\tests\test_postgres.py -q
+```
+
+CI käynnistää `postgres:16`-palvelucontainerin ja ajaa samat testit erikseen. Pilvijulkaisussa yhteysosoite annetaan `LEARNING_PLATFORM_DATABASE_URL`-muuttujalla. Supabasen ja muiden pilvipalvelujen osoitteeseen lisätään `?sslmode=require`.
+
 ### 2. Frontend
 
 Avaa toinen terminaali ja siirry frontend-kansioon:

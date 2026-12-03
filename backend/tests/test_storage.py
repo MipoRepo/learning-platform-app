@@ -22,6 +22,7 @@ from storage import (
     StorageConfigurationError,
     create_repository,
     load_progress_json,
+    normalize_database_url,
 )
 
 
@@ -234,3 +235,26 @@ def test_auto_import_rejects_invalid_json(tmp_path):
 
     with pytest.raises(ProgressValidationError):
         create_repository("sqlite", tmp_path, json_path)
+
+
+# Testaa, että pilvipalvelun PostgreSQL-osoite saa psycopg-ajurin nimen.
+# Näin Supabasen antama postgresql://-osoite toimii ilman käsieditointia.
+def test_normalize_database_url_adds_psycopg_driver():
+    assert (
+        normalize_database_url("postgresql://user:pass@host:5432/db")
+        == "postgresql+psycopg://user:pass@host:5432/db"
+    )
+    assert (
+        normalize_database_url("postgres://user:pass@host:5432/db")
+        == "postgresql+psycopg://user:pass@host:5432/db"
+    )
+    assert (
+        normalize_database_url("postgresql://user:pass@host/db?sslmode=require")
+        == "postgresql+psycopg://user:pass@host/db?sslmode=require"
+    )
+
+
+# Testaa, että jo valmiiksi psycopg-ajurin sisältävä osoite säilyy ennallaan.
+def test_normalize_database_url_keeps_explicit_driver():
+    url = "postgresql+psycopg://user:pass@host:5432/db"
+    assert normalize_database_url(url) == url

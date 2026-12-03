@@ -21,6 +21,20 @@ jobs:
     name: Backend tests
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: learning_platform_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - uses: actions/checkout@v4
 
@@ -36,12 +50,25 @@ jobs:
       - name: Aja pytest
         run: python -m pytest backend/tests -q --junitxml=reports/pytest.xml
 
+      - name: Aja PostgreSQL-integraatiotestit
+        env:
+          LEARNING_PLATFORM_TEST_DATABASE_URL: postgresql://test:test@localhost:5432/learning_platform_test
+        run: python -m pytest backend/tests/test_postgres.py -q --junitxml=reports/pytest-postgres.xml
+
       - name: Tallenna pytest-raportti
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: pytest-report
           path: reports/pytest.xml
+          retention-days: 7
+
+      - name: Tallenna PostgreSQL-raportti
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-postgres-report
+          path: reports/pytest-postgres.xml
           retention-days: 7
 
   frontend:
