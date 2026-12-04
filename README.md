@@ -141,6 +141,22 @@ Skripti tulostaa jokaisen tarkistuksen tuloksen ja palauttaa virhekoodin `1`, jo
 
 Sama Docker-kuva ja samat ympäristömuuttujat toimivat AWS:ssa ja Azuressa. Pilvikohtainen konfiguraatio viimeistellään vasta varsinaisessa julkaisuvaiheessa.
 
+### 7. Julkaisu ja rollback
+
+Julkaisun kokonaisohje on dokumentaatiorepositoriossa tiedostossa `docs/05-testaus-ja-julkaisu/julkaisu.md`. Se kattaa vaihtoehdot A (Vercel + Render + Supabase), B (AWS) ja C (Azure), ympäristömuuttujat, savutestin, versioinnin ja rollbackin.
+
+Julkaisun päävaiheet:
+
+1. Varmista, että CI on vihreä.
+2. Luo tietokanta ja kopioi yhteysosoite `?sslmode=require`-asetuksella.
+3. Julkaise backend Docker-kuvana ja aseta `LEARNING_PLATFORM_STORAGE=postgres`, `LEARNING_PLATFORM_DATABASE_URL` ja `LEARNING_PLATFORM_CORS_ORIGINS`.
+4. Julkaise frontend ja aseta `NEXT_PUBLIC_API_BASE_URL`.
+5. Aja savutesti ja kirjaa tulos.
+
+Rollbackissa palautetaan frontendin ja backendin edellinen deployment. Jos tietokanta on alhaalla, käytetään väliaikaisesti `LEARNING_PLATFORM_STORAGE=json`. Skeema on taaksepäin yhteensopiva, joten vanha backend-versio voi lukea samaa tietokantaa.
+
+Versiot merkitään git-tageilla. Tämänhetkinen release candidate on `v1.0.0-rc.1`.
+
 ---
 
 ## Testit ja laadunvarmistus
