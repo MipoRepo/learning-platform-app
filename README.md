@@ -57,7 +57,7 @@ Backend lukee seuraavat vapaaehtoiset ympäristömuuttujat:
 
 Oletustallennus on SQLite (`data/progress.db`). Ensimmäisellä käynnistyksellä vanha `data/progress.json` tuodaan automaattisesti tietokantaan, jos tietokanta on tyhjä. JSON-tiedostoa ei poisteta, joten se toimii varmuuskopiona. Tallennustavan voi palauttaa väliaikaisesti arvoon `json`, jos tietokantaongelmia pitää selvittää.
 
-CORS-muuttujaa tarvitaan vasta pilvijulkaisussa, jossa frontend ja backend ovat eri osoitteissa. PostgreSQL otetaan käyttöön vaiheessa F9.3.
+CORS-muuttujaa tarvitaan vasta pilvijulkaisussa, jossa frontend ja backend ovat eri osoitteissa. PostgreSQL otetaan käyttöön asettamalla `LEARNING_PLATFORM_STORAGE=postgres` ja antamalla `LEARNING_PLATFORM_DATABASE_URL`.
 
 #### Vanhan edistymisen migraatio
 
@@ -70,7 +70,7 @@ Kun siirrytään JSON-tallennuksesta tietokantaan, migraation voi ajaa käsin en
 
 Ensimmäinen komento validoi `data/progress.json`-tiedoston. Jälkimmäinen siirtää tiedoston sisällön SQLite-tietokantaan. Komento on idempotentti, joten toinen ajo ei kopioi samoja rivejä uudelleen. Jos validointi epäonnistuu, komento palauttaa virhekoodin `1` eikä kirjoita tietokantaan mitään.
 
-PostgreSQL-tallennustapa otetaan käyttöön vaiheessa F9.3. Silloin sama komento toimii valitsimella `--storage postgres`, kun `LEARNING_PLATFORM_DATABASE_URL` on asetettu.
+PostgreSQL-tallennustavalla sama komento toimii valitsimella `--storage postgres`, kun `LEARNING_PLATFORM_DATABASE_URL` on asetettu.
 
 #### PostgreSQL-testit
 
@@ -107,6 +107,39 @@ npm run start
 ```
 
 Next.js upottaa `NEXT_PUBLIC_`-alkuiset ympäristömuuttujat koodiin jo build-vaiheessa. Aseta siis `NEXT_PUBLIC_API_BASE_URL` ennen `npm run build` -komentoa, jos backend ei ole oletusosoitteessa.
+
+### 4. Docker-kuva
+
+Backendistä on `Dockerfile` repositorion juuressa. Kuva sisältää backendin riippuvuudet, koodin ja `content-modules/`-sisällöt. Salaisuuksia ei kopioida kuvaan.
+
+```powershell
+docker build --tag learning-platform-backend .
+docker run --rm --publish 8000:8000 --env LEARNING_PLATFORM_STORAGE=sqlite learning-platform-backend
+```
+
+Kontti kuuntelee ympäristömuuttujan `PORT` osoittamaa porttia. Oletusarvo on `8000`, ja pilvipalvelu voi ohittaa sen. Terveystarkistus käyttää reittiä `GET /api/health`.
+
+### 5. Savutesti
+
+`scripts/smoke_test.py` tarkistaa health-, kurssilista- ja edistymisreitit. Skripti käyttää vain Pythonin standardikirjastoa eikä kirjoita dataa, joten sen voi ajaa myös julkaistua ympäristöä vasten.
+
+```powershell
+.\venv\Scripts\python.exe scripts\smoke_test.py --base-url http://localhost:8000
+```
+
+Ilmaisten pilvipalvelujen backend voi herätä hitaasti. Silloin health-vastausta voi odottaa esimerkiksi 60 sekuntia:
+
+```powershell
+.\venv\Scripts\python.exe scripts\smoke_test.py --base-url https://backend.example.com --wait 60
+```
+
+Skripti tulostaa jokaisen tarkistuksen tuloksen ja palauttaa virhekoodin `1`, jos jokin tarkistus epäonnistuu.
+
+### 6. Julkaisukonfiguraatio
+
+`render.yaml` sisältää Renderin blueprintin backendille. Blueprint käyttää samaa Dockerfileä ja jättää tietokantayhteyden sekä CORS-osoitteen kysyttäväksi palvelua luotaessa (`sync: false`), joten salaisuudet eivät päädy repositorioon. `.env.example` näyttää kaikki backendin ympäristömuuttujat.
+
+Sama Docker-kuva ja samat ympäristömuuttujat toimivat AWS:ssa ja Azuressa. Pilvikohtainen konfiguraatio viimeistellään vasta varsinaisessa julkaisuvaiheessa.
 
 ---
 
@@ -168,7 +201,7 @@ Kaikki tarkistukset ajetaan yhdessä työnkulussa: `.github/workflows/ci.yml`.
 
 | Job | Sisältö |
 | :--- | :--- |
-| `Backend tests` | `pytest` ja JUnit-raportti |
+| `Backend tests` | `pytest`, PostgreSQL-integraatiotestit, Docker-build ja savutesti |
 | `Frontend checks` | `lint`, `typecheck`, `build` |
 | `E2E tests` | Playwright, 9 testiä |
 | `API tests (Newman)` | Postman-kokoelma, JUnit-raportti |
@@ -187,7 +220,9 @@ Putki käynnistyy pushista `main`-haaraan, pull requestista ja manuaalisesti. Ra
 * `backend/` sisältää FastAPI-sovelluksen, Pydantic-skeemat ja `pytest`-testit.
 * `frontend/` sisältää Next.js-käyttöliittymän ja Playwright E2E -testit (`frontend/tests/`).
 * `postman/` sisältää Postman-kokoelman, ympäristöt ja Newman-ajon.
+* `scripts/` sisältää julkaisun savutestin (`smoke_test.py`).
 * `content-modules/` sisältää kurssien JSON-sisällöt.
+* `Dockerfile` ja `render.yaml` kuvaavat backendin julkaisukelpoisen paketoinnin.
 * `data/progress.json` sisältää paikallisen edistymisen MVP-versiossa.
 
 ---

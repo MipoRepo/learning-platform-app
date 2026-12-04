@@ -1,0 +1,19 @@
+# Renderin blueprint backendille. Tiedosto ei sisällä salaisuuksia:
+# sync: false tarkoittaa, että arvo kysytään Renderin käyttöliittymässä
+# palvelua luotaessa. Sama Docker-kuva toimii myös AWS:ssä ja Azuressa.
+services:
+  - type: web
+    name: learning-platform-backend
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: LEARNING_PLATFORM_STORAGE
+        value: postgres
+      - key: LEARNING_PLATFORM_DATABASE_URL
+        sync: false
+      - key: LEARNING_PLATFORM_CORS_ORIGINS
+        sync: false

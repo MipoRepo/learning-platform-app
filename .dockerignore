@@ -1,0 +1,38 @@
+# Dockerin build-konteksti pidetään pienenä ja salaisuudet poissa kuvasta.
+.git
+.github
+.gitignore
+.dockerignore
+
+# Paikalliset riippuvuudet ja välimuistit
+venv
+.venv
+__pycache__
+*.py[cod]
+.pytest_cache
+node_modules
+
+# Frontendiä ja API-testikokoelmaa ei tarvita backend-kuvassa
+frontend
+postman
+
+# Paikallinen data ja testiajojen eristetyt hakemistot
+data
+.e2e-data
+.postman-data
+reports
+
+# Ympäristö- ja editoritiedostot
+.env
+.env.*
+!.env.example
+.vscode
+.idea
+.claude
+
+# Dokumentaatio ja julkaisutyökalut, joita backend ei tarvitse ajossa
+docs
+site
+mkdocs.yml
+*.md
+LICENSE.md

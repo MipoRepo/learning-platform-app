@@ -20,7 +20,7 @@ jobs:
   backend:
     name: Backend tests
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     services:
       postgres:
         image: postgres:16
@@ -54,6 +54,34 @@ jobs:
         env:
           LEARNING_PLATFORM_TEST_DATABASE_URL: postgresql://test:test@localhost:5432/learning_platform_test
         run: python -m pytest backend/tests/test_postgres.py -q --junitxml=reports/pytest-postgres.xml
+
+      - name: Rakenna Docker-kuva
+        run: docker build --tag learning-platform-backend:ci .
+
+      - name: Käynnistä kontti ja aja savutesti
+        run: |
+          set -euo pipefail
+          trap 'docker logs learning-platform-backend || true; docker rm --force learning-platform-backend || true' EXIT
+          docker run --detach --name learning-platform-backend \
+            --publish 8000:8000 \
+            --env LEARNING_PLATFORM_STORAGE=sqlite \
+            learning-platform-backend:ci
+
+          ready=0
+          for i in {1..30}; do
+            if curl -fsS http://localhost:8000/api/health >/dev/null; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+
+          if [ "$ready" -ne 1 ]; then
+            echo "Backend-kontti ei käynnistynyt porttiin 8000."
+            exit 1
+          fi
+
+          python scripts/smoke_test.py --base-url http://localhost:8000 --wait 30
 
       - name: Tallenna pytest-raportti
         if: always()
