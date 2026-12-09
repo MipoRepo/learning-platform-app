@@ -1,0 +1,261 @@
+{
+  "lesson_id": "05-01",
+  "language": "fi",
+  "title": "C2-rekisterin hallinta ja synteesi",
+  "estimated_minutes": 30,
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "paragraph",
+      "text": "(Lähde: SRC-0001#osa-5)"
+    },
+    {
+      "id": "b2",
+      "type": "heading",
+      "text": "Tavoite",
+      "level": 2
+    },
+    {
+      "id": "b3",
+      "type": "paragraph",
+      "text": "Tämän oppitunnin jälkeen osaat hallita kielitaidon rekisteriä, tuottaa synteesejä vaativista aiheista ja ymmärtää erikoisalan vivahteita. Taito mahdollistaa vaikuttavan viestinnän kansainvälisissä työyhteisöissä."
+    },
+    {
+      "id": "b4",
+      "type": "heading",
+      "text": "Selitys",
+      "level": 2
+    },
+    {
+      "id": "b5",
+      "type": "paragraph",
+      "text": "C2-tason (Common European Framework of Reference for Languages) kielentaito on korkein taso, joka kuvaa kykyä käyttää kieltä monimutkaisissa ja abstrakteissa tilanteissa. Tason kuvaus ei kuitenkaan kerro pelkästään virheiden määrää, vaan toimintakykyä erilaisissa viestintätilanteissa."
+    },
+    {
+      "id": "b6",
+      "type": "heading",
+      "text": "Rekisterin hallinta",
+      "level": 3
+    },
+    {
+      "id": "b7",
+      "type": "paragraph",
+      "text": "Rekisteri viittaa siihen, millainen kieli sopii mihinkin kontekstiin. C2-tasolla oppija pystyy:"
+    },
+    {
+      "id": "b8",
+      "type": "table",
+      "headers": [
+        "Kyky",
+        "Kuvaus"
+      ],
+      "rows": [
+        [
+          "Sävy ja tyyli",
+          "Vaihtelemaan sävyä ja tyyliä tilanteen mukaan."
+        ],
+        [
+          "Erikoistermit",
+          "Tunnistamaan ja käyttämään oman alan erityistermejä oikeassa kontekstissa."
+        ],
+        [
+          "Hienovaraiset merkitykset",
+          "Ymmärtämään ja tuottamaan hienovaraisia merkityseroja."
+        ],
+        [
+          "Useita kielitasoja",
+          "Käyttämään kieltä lauseissa, joissa on useita kielen tasoja samanaikaisesti."
+        ]
+      ]
+    },
+    {
+      "id": "b9",
+      "type": "heading",
+      "text": "Synteesi ja analyysi",
+      "level": 3
+    },
+    {
+      "id": "b10",
+      "type": "paragraph",
+      "text": "Synteesi tarkoittaa useiden lähteiden käsittelyä ja yhdistelmäviestin tuottamista. C2-opiskelija pystyy:"
+    },
+    {
+      "id": "b11",
+      "type": "table",
+      "headers": [
+        "Kyky",
+        "Kuvaus"
+      ],
+      "rows": [
+        [
+          "Eri näkökulmat",
+          "Yhteenvedämään eri näkökulmia samasta aiheesta."
+        ],
+        [
+          "Konfliktit",
+          "Tunnistamaan konfliktit eri lähteissä."
+        ],
+        [
+          "Oma näkemys",
+          "Tuottamaan oman näkemyksensä perustellusti."
+        ],
+        [
+          "Tiedon yhdistelmä",
+          "Käyttämään tiedon yhdistelmää uuden tiedon luomiseen."
+        ]
+      ]
+    },
+    {
+      "id": "b12",
+      "type": "heading",
+      "text": "Käytännön sovellukset",
+      "level": 3
+    },
+    {
+      "id": "b13",
+      "type": "paragraph",
+      "text": "C2-tason viestintä on tärkeintä erikoisala- ja johtamistehtävissä:"
+    },
+    {
+      "id": "b14",
+      "type": "table",
+      "headers": [
+        "Tehtävä",
+        "Kuvaus"
+      ],
+      "rows": [
+        [
+          "Strategiset raportit",
+          "Strategisten raporttien ja päätöksentekoaineistojen tuottaminen."
+        ],
+        [
+          "Neuvottelut ja esitykset",
+          "Kansainvälisten neuvotteluiden ja konferenssiesityksien pitäminen."
+        ],
+        [
+          "Tutkimusaineisto",
+          "Tutkimusaineiston yhdistäminen ja analysointi."
+        ],
+        [
+          "Vastuullinen viestintä",
+          "Vastuullisen tiedon viestintä ja vaikuttajamarkkinointi."
+        ]
+      ]
+    },
+    {
+      "id": "b15",
+      "type": "heading",
+      "text": "Harjoitus",
+      "level": 2
+    },
+    {
+      "id": "b16",
+      "type": "heading",
+      "text": "1. Rekisterin vertailu",
+      "level": 3
+    },
+    {
+      "id": "b17",
+      "type": "paragraph",
+      "text": "Valitse aihe (esim. \"pilvipalvelujen tietoturva\") ja kirjoita siitä kolme eri merkitystä:"
+    },
+    {
+      "id": "b18",
+      "type": "paragraph",
+      "text": "Arkinen kuvaus: Selkeä, ymmärrettävä kieli yleiselle yleisölle."
+    },
+    {
+      "id": "b19",
+      "type": "paragraph",
+      "text": "Ammatillinen kuvaus: Alan termistö ja käytännön kuvaus."
+    },
+    {
+      "id": "b20",
+      "type": "paragraph",
+      "text": "Vivahteikas analyysi: Hienovaraiset erot ja näkemykset."
+    },
+    {
+      "id": "b21",
+      "type": "paragraph",
+      "text": "Kirjoita kukin kuvaus 50–70 sanalla ja merkkaa, mikä rekisteri kussakin on kyseessä (arkki, ammatillinen, muodollinen)."
+    },
+    {
+      "id": "b22",
+      "type": "heading",
+      "text": "2. Lähteiden yhdistäminen",
+      "level": 3
+    },
+    {
+      "id": "b23",
+      "type": "paragraph",
+      "text": "Löydä kaksi lähdettä samasta aiheesta, joissa on erilaisia näkökulmia. Kirjoita 100–150 sanainen yhteenveto, joka yhdistää molempien lähteiden keskeiset ajatukset ja erottaa erottuvat näkemykset."
+    },
+    {
+      "id": "b24",
+      "type": "heading",
+      "text": "Työelämän sovellus",
+      "level": 2
+    },
+    {
+      "id": "b25",
+      "type": "paragraph",
+      "text": "Kirjoita lyhyt esitys seuraavasta aiheesta: \"Miksi oman alan jatkuva kouluttaminen on tärkeää kansainvälisessä työympäristössä?\""
+    },
+    {
+      "id": "b26",
+      "type": "paragraph",
+      "text": "Käytä esityksessäsi seuraavat kolme asiaa:"
+    },
+    {
+      "id": "b27",
+      "type": "paragraph",
+      "text": "Kolme erilaista rekisteriä (arkki, ammatillinen, muodollinen)."
+    },
+    {
+      "id": "b28",
+      "type": "paragraph",
+      "text": "Kahden lähteen synteesi."
+    },
+    {
+      "id": "b29",
+      "type": "paragraph",
+      "text": "Hienovaraisen merkityksen huomioiminen."
+    },
+    {
+      "id": "b30",
+      "type": "paragraph",
+      "text": "Pidä esitys ja lähetä se kollegalle tai ystävälle. Pyydä palautetta kysymyksestä: \"Ymmärsitkö esitykseni keskeisen sanoman?\" ja \"Millaisia vivahteita huomasit kielestä?\"."
+    },
+    {
+      "id": "b31",
+      "type": "heading",
+      "text": "Yhteenveto",
+      "level": 2
+    },
+    {
+      "id": "b32",
+      "type": "paragraph",
+      "text": "C2-tason kielitaito tarkoittaa:"
+    },
+    {
+      "id": "b33",
+      "type": "paragraph",
+      "text": "Rekisteritaito: Kyky valita oikea kieli oikeaan tilanteeseen."
+    },
+    {
+      "id": "b34",
+      "type": "paragraph",
+      "text": "Synteesitaito: Kyky yhdistää tietoa useista lähteistä."
+    },
+    {
+      "id": "b35",
+      "type": "paragraph",
+      "text": "Vivahteikkuus: Hienovaraiset merkitykset ja konteksti."
+    },
+    {
+      "id": "b36",
+      "type": "paragraph",
+      "text": "C2-taso ei merkitse virheetöntä kielentaitoa, vaan kykyä toimia vaativissa viestintätilanteessa ja tuottaa vaikuttavaa sisältöä omalla alalla."
+    }
+  ]
+}

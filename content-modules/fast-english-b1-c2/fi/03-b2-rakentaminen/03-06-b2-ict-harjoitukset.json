@@ -1,0 +1,286 @@
+{
+  "lesson_id": "03-06",
+  "language": "fi",
+  "title": "B2 ICT-harjoitukset",
+  "estimated_minutes": 30,
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "paragraph",
+      "text": "(Lähde: SRC-0002, SRC-0003)"
+    },
+    {
+      "id": "b2",
+      "type": "heading",
+      "text": "Tavoite",
+      "level": 2
+    },
+    {
+      "id": "b3",
+      "type": "paragraph",
+      "text": "Tämän oppitunnin jälkeen osaat kuvata teknisiä tilanteita selkeästi ja täsmällisesti englanniksi eri kieli- ja tyyli-ryhmissä. Osaat perustella ratkaisuja ja muodostaa selkeää dokumentaatiota työelämässä. (SRC-0002, SRC-0003)"
+    },
+    {
+      "id": "b4",
+      "type": "heading",
+      "text": "Selitys",
+      "level": 2
+    },
+    {
+      "id": "b5",
+      "type": "paragraph",
+      "text": "B2-tason ICT-harjoitukset perustuvat lähteen ohjeisiin: lue selitykset huolellisesti ja kiinnitä huomiota siihen, mitkä sanavyöt on olennaisia. Tehtävät tehdään ilman käännösohjelmaa, käyttämällä sanakirjaa yksittäisten sanojen tarkistamiseen. Vertaa lopuksi tuotoksesi malliesimerkein. Keskimäärin ajattele tilanne ja kerro sen ensin havainto, sitten jatkaminen ja seuraava askel."
+    },
+    {
+      "id": "b6",
+      "type": "heading",
+      "text": "Esimerkkejä harjoituksista",
+      "level": 2
+    },
+    {
+      "id": "b7",
+      "type": "paragraph",
+      "text": "**Harjoitus 1: Sama asia kolmella eri tavalla** Kirjoita englanniksi kolme kuvausta samasta tilanteesta: A) informalinä viestinä kollegalle, B) professionalna päivityksenä kehitystiimille, C) poliittisena/stakeholder-viestinä asiakkaalle tai johtajalle. Käytä B2-painotuksena luontevasti termejä kuten `slow response times`, `database query`, `bottleneck`, `workaround`, `investigate` ja muuta sävyä vastaanottajan mukaan ilman tarpeetonta jargonia."
+    },
+    {
+      "id": "b8",
+      "type": "paragraph",
+      "text": "**Harjoitus 2: Kollokaatiot ja yleiset virheilmaisut** Korjaa epäluontevat ilmaukset ja kirjoita jokaisesta oikeasta ilmauksesta oma selkeä ICT-esimerkkilause englanniksi:"
+    },
+    {
+      "id": "b9",
+      "type": "table",
+      "headers": [
+        "Epäluonteva ilmaus",
+        "Oikea ilmaisu"
+      ],
+      "rows": [
+        [
+          "make a rollback",
+          "make a rollback"
+        ],
+        [
+          "explain about the bug",
+          "explain the bug"
+        ],
+        [
+          "discuss about the solution",
+          "discuss the solution"
+        ],
+        [
+          "do a decision",
+          "make a decision"
+        ],
+        [
+          "solve a risk",
+          "address a risk"
+        ],
+        [
+          "give visibility to the team",
+          "give visibility to the team"
+        ]
+      ]
+    },
+    {
+      "id": "b10",
+      "type": "paragraph",
+      "text": "**Harjoitus 3: Käsite-erot käytännössä** Selitä englanniksi selkeillä esimerkeillä, miten seuraavat käsitteet eroavat toisistaan arjen ICT-työssä: bug, issue, error, outage ja workaround."
+    },
+    {
+      "id": "b11",
+      "type": "paragraph",
+      "text": "**Harjoitus 4: Tiivistä selkeästi ja täsmällisesti** Muokkaa seuraava pitkä ja toisteinen viesti napakaksi, selkeäksi ja kohteliaaksi englanninkieliseksi päivitykseksi säilyttäen kaikki olennaiset tiedot: \"We have been looking at the login problem for a while now. Some users cannot log in with their email, and we think it might be related to the recent update, or maybe a session timeout, we are not completely sure yet. We are checking the logs and testing a fix, and we will let you know more as soon as we know what is happening.\""
+    },
+    {
+      "id": "b12",
+      "type": "paragraph",
+      "text": "**Harjoitus 5: Pull request ja tekninen perustelu** Kirjoita englanniksi rakentava kommentti, jossa kiität toimivasta ratkaisusta, perustelet parannusehdotukset (readability, maintainability, edge cases, unit tests) ja ehdotat selkeää seuraavaa askelta."
+    },
+    {
+      "id": "b13",
+      "type": "paragraph",
+      "text": "**Harjoitus 6: Selkeä bugiraportti** Kirjoita englanniksi jäsennelty bugiraportti, joka sisältää otsikon (Summary), ympäristön (Environment), toistamisaskeleet (Steps to reproduce), odotetun tuloksen (Expected result) ja toteutuneen tuloksen (Actual result)."
+    },
+    {
+      "id": "b14",
+      "type": "paragraph",
+      "text": "**Harjoitus 7: Testaus ja julkaisun laatu** Kirjoita englanniksi lyhyt tiimiviesti ja perustele kantasi kysymyksiin: Pitäisikö julkaisua lykätä vai julkaista suunnitellusti ja korjata virhe pian? Mitä testejä tai tarkistuksia ennen julkaisua kannattaa tehdä?"
+    },
+    {
+      "id": "b15",
+      "type": "paragraph",
+      "text": "**Harjoitus 8: Koodikäytännät ja rakentava palaute** Kirjoita englanniksi rakentava keskustelunavaus tai viesti, jossa otat asian puheeksi ystävällisesti mutta selkeästi, kuuntelet toisen näkökulmaa ja sovitte yhteisestä käytännöstä."
+    },
+    {
+      "id": "b16",
+      "type": "paragraph",
+      "text": "**Harjoitus 9: Käyttökatko ja häiriöviestintä** Kirjoita englanniksi kaksi päivitystä:"
+    },
+    {
+      "id": "b17",
+      "type": "table",
+      "headers": [
+        "Viesti",
+        "Sisältö"
+      ],
+      "rows": [
+        [
+          "Sisäinen tilannepäivitys tiimille",
+          "current status, investigation, next check-in"
+        ],
+        [
+          "Asiakasviesti",
+          "impact, reassurance, next update"
+        ]
+      ]
+    },
+    {
+      "id": "b18",
+      "type": "paragraph",
+      "text": "**Harjoitus 10: Tietoturva- ja tietosuojariski** Kirjoita englanniksi noin 120–160 sanan raportti tai viesti tietoturva- ja tiimijohdolle. Kuvaile mitä tapahtui, mitkä tiedot saattavat olla vaarassa, mitä korjaavia toimia on jo tehty ja miten asia estetään jatkossa."
+    },
+    {
+      "id": "b19",
+      "type": "paragraph",
+      "text": "**Harjoitus 11: Pilvi- ja dataratkaisun vertailu** Kirjoita englanniksi vertailu, jossa esittelet molempien vaihtoehdot hyödyt ja rajoitteet sekä perustelet, kumman valitsisit tässä tilanteessa."
+    },
+    {
+      "id": "b20",
+      "type": "paragraph",
+      "text": "**Harjoitus 12: Käyttäjäpalaute ja UX-parannus** Kirjoita englanniksi yhteenveto palautteesta ja ehdotus selkeämmästä rakenteesta (navigation, labels, user flow, usability)."
+    },
+    {
+      "id": "b21",
+      "type": "paragraph",
+      "text": "**Harjoitus 13: Aikataulu, riippuvuudet ja priorisointi** Kirjoita englanniksi viesti projektipäällikölle tai tuoteomistajalle, jossa kerrot riippuvuudesta, arvioit vaikutusta aikatauluun ja ehdotat vaihtoehtoista työjärjestystä."
+    },
+    {
+      "id": "b22",
+      "type": "paragraph",
+      "text": "**Harjoitus 14: Kokous ja kohtelias eri mieltä oleminen** Kirjoita englanniksi kolme luontevaa repliikkiä, joilla ilmaiset eriävän näkemyksesi kohteliaasti, pyydät tarkennusta ja ehdotat vaihtoehtoa."
+    },
+    {
+      "id": "b23",
+      "type": "paragraph",
+      "text": "**Harjoitus 15: Käyttöohje loppukäyttäjälle** Kirjoita englanniksi selkeä, vaiheittainen ohje (4–5 kohtaa) loppukäyttäjälle, miten funktion ottaminen käyttöön ja mitä tehdä, jos varmennuskoodi ei saavu."
+    },
+    {
+      "id": "b24",
+      "type": "paragraph",
+      "text": "**Harjoitus 16: Spontaani puheenvuoro ja kysymyksiin vastaaminen** Valmistele englanniksi jäsennelty vastaus (noin 120–150 sanaa) sekä kaksi tarkentavaa jatkokysymystä, joilla varmistat odotukset ja aikataulut. Valitse yksi seuraavista työelämäskenaarioista ja toteuta kaikki neljä osa-aluetta englanniksi:"
+    },
+    {
+      "id": "b25",
+      "type": "table",
+      "headers": [
+        "Skenaario",
+        "Kuvaus"
+      ],
+      "rows": [
+        [
+          "Skenaario A",
+          "Uuden asiakasportaalin julkaisu lähestyy, ja suorituskykytestauksessa ilmenee hitautta ruuhkatilanteessa."
+        ],
+        [
+          "Skenaario B",
+          "Vanhaa tietokantaa tai integraatiota päivitetään, ja osa tiimistä on huolissaan yhteensopivuudesta sekä siirtymäkatkoksista."
+        ]
+      ]
+    },
+    {
+      "id": "b26",
+      "type": "heading",
+      "text": "Yhteenveto",
+      "level": 2
+    },
+    {
+      "id": "b27",
+      "type": "paragraph",
+      "text": "B2-tason ICT-harjoitukset kuvaavat teknisiä tilanteita selkeästi ja täsmällisesti. Keskimäärin ajattele havainto, jatkaminen ja seuraava askel. Vertaa omaa tuotoksesi malliesimerkein. Harjoitusta tehdään eri kieli- ja tyyli-ryhmissä."
+    },
+    {
+      "id": "b28",
+      "type": "heading",
+      "text": "Mallivastaukset",
+      "level": 2
+    },
+    {
+      "id": "b29",
+      "type": "table",
+      "headers": [
+        "Harjoitus",
+        "Mallivastauksen keskeinen sisältö"
+      ],
+      "rows": [
+        [
+          "1. Sama asia kolmella eri tavalla",
+          "A) Informal: \"Hey, have you noticed the dashboard loading really slowly since the new view went in? It feels like a bottleneck when there’s lots of data. I’m going to investigate the database query next to see what’s slowing it down—let me know if you spot anything too!\" B) Professional: \"We’re seeing slow response times in the updated view under heavier load. Initial checks point to a slow database query causing a bottleneck. I’m investigating the query plan now and will look for a temporary workaround if a full fix takes longer.\" C) Polite / Stakeholder: \"Some users are currently experiencing slow response times in certain views after our latest update. We have identified a potential bottleneck and are investigating the underlying cause. In the meantime, we are checking if a safe workaround is available, and I will share an update once we have more clarity.\""
+        ],
+        [
+          "2. Kollokaatiot ja yleiset virheilmaisut",
+          "make a rollback → roll back a release / perform a rollback: \"If the new build causes errors in production, we can roll back the release quickly.\" explain about the bug → explain the bug: \"Could you explain the bug to the team during the stand-up?\" discuss about the solution → discuss the solution: \"Let’s discuss the solution together before changing the code.\" do a decision → make a decision: \"We need to make a decision on the release date today.\" solve a risk → mitigate / reduce a risk: \"Adding extra validation helps reduce the risk of invalid data.\" give visibility to the team → give the team visibility into…: \"Updating the ticket gives the team visibility into our progress.\""
+        ],
+        [
+          "3. Käsite-erot käytännössä",
+          "Bug: A defect in the code or logic, for example a calculation that rounds prices incorrectly. Issue: A general problem, topic or task to resolve, such as a slow page, a missing requirement or a scheduling delay. Error: A specific failure or message produced by the system, such as a \"404 Not Found\" page or a form validation error. Outage: A period when a service or part of it is completely unavailable to users, such as the login service being down for twenty minutes. Workaround: A temporary way to bypass a problem until a permanent fix is ready, such as exporting data as CSV instead of using a broken direct sync."
+        ],
+        [
+          "4. Tiivistä selkeästi ja täsmällisesti",
+          "\"Some users are currently unable to log in with their email addresses. We haven’t confirmed the root cause yet, though it may be related to a recent update or session timeouts. Our team is checking the logs and testing a fix, and we will share an update as soon as we have more information.\""
+        ],
+        [
+          "5. Pull request ja tekninen perustelu",
+          "\"Thanks for putting this together—the new logic works well and handles the main flow cleanly. One suggestion: the main function is quite long, so splitting it into smaller helper functions would improve readability and make future maintenance easier. Also, could we add unit tests for edge cases like empty or invalid inputs? Once those are in place, I’m happy to approve the PR.\""
+        ],
+        [
+          "6. Selkeä bugiraportti",
+          "Summary: Order confirmation fails to send when an expired discount code is used with multiple items in the cart. Environment: Staging environment, web app version 2.4.1, Chrome 128 on Windows 11. Steps to reproduce: 1. Add two or more items to the shopping cart. 2. Go to checkout and enter an expired discount code. 3. Complete the order. Expected result: The expired code is rejected with a clear message, the order completes without the discount, and the confirmation email is sent. Actual result: The order appears on screen, but no confirmation email is sent and the checkout page shows a warning."
+        ],
+        [
+          "7. Testaus ja julkaisun laatu",
+          "\"Since this medium-severity bug only affects a less frequently used report view and doesn’t block core user flows, I think we can proceed with the release as planned—provided we log a high-priority fix right after launch and inform affected users if needed. Before deploying, we should run smoke tests on key workflows, check error logs, and confirm our rollback plan is ready.\""
+        ],
+        [
+          "8. Koodikäytännöt ja rakentava palaute",
+          "\"Hi Alex, I know things have been busy lately, and I appreciate how quickly you get features coded. I’ve noticed that documentation and code comments sometimes get skipped at the end of a task, which makes it harder for others to follow later. What usually slows that down for you? Maybe we can agree to add a brief note or comment right before opening a pull request so it doesn’t pile up at the end.\""
+        ],
+        [
+          "9. Käyttökatko ja häiriöviestintä",
+          "Sisäinen tilannepäivitys: \"We have an active incident affecting payment transactions for a subset of users. We’re investigating failed payment requests and checking recent changes and logs right now. Let’s do a quick sync in 20 minutes to review findings and decide on next steps.\" Asiakasviesti: \"Some customers are currently experiencing failed payment attempts when checking out. Our team is actively investigating the issue to restore normal service as quickly as possible. Please rest assured we are working on this with high priority, and we will share another update shortly.\""
+        ],
+        [
+          "10. Tietoturva- ja tietosuojariski",
+          "\"We identified a data protection issue where a copy of production customer data was used in the testing environment. This could potentially expose personal or account details to a wider group of users than intended, as test environments typically have broader access and weaker controls than production. As an immediate corrective step, we have removed or restricted access to the dataset and are verifying whether any unauthorized access occurred. To prevent this in the future, we should enforce a strict rule against copying production data to test environments, use anonymized or synthetic test data instead, and add automated checks to our data pipelines.\""
+        ],
+        [
+          "11. Pilvi- ja dataratkaisun vertailu",
+          "\"Option A is cheaper and faster to set up, which is helpful when time or budget is tight, but search speed and scalability may become limiting as log volume grows. Option B offers faster search and better scalability, though it usually costs more and takes longer to configure and maintain. If our log volume is growing quickly and fast searching is important for troubleshooting, I would choose Option B; if we just need a lightweight setup right now and expect low volume, Option A is a practical starting point.\""
+        ],
+        [
+          "12. Käyttäjäpalaute ja UX-parannus",
+          "\"User feedback shows that finding settings on mobile is confusing because options are spread across different menus and some labels aren’t clear enough. To improve usability and streamline the user flow, I suggest grouping account, notification and privacy settings under one clear 'Settings' item in the main navigation, using plain and consistent labels, and testing the updated flow with a few mobile users.\""
+        ],
+        [
+          "13. Aikataulu, riippuvuudet ja priorisointi",
+          "\"A delay in the third-party API is blocking one part of our sprint goal. If we wait on that endpoint, that specific item will likely slip past the sprint end. To keep momentum, I suggest we re-prioritize and complete the independent UI and internal logic tasks first, use mock data where possible so testing isn’t blocked, and confirm with you which item should move to the next sprint if the API isn’t ready in time.\""
+        ],
+        [
+          "14. Kokous ja kohtelias eri mieltä oleminen",
+          "1. \"I see why that approach is appealing, though I’m concerned it might add too much complexity at this stage.\" 2. \"Just to make sure I’m following, how much extra maintenance would that require right now?\" 3. \"What if we start with a simpler version for this release and revisit the fuller setup later once we see how it’s used?\""
+        ],
+        [
+          "15. Käyttöohje loppukäyttäjälle",
+          "Setting up two-factor authentication (2FA): 1. Open your account settings and go to the Security section. 2. Select \"Enable two-factor authentication\" and choose your preferred method (authenticator app or SMS). 3. Scan the QR code or enter your phone number as prompted. 4. Enter the verification code you receive to confirm and activate 2FA. 5. If you don’t receive the code: Check your signal or spam folder, wait a minute and request a new code, or use a backup option / contact support if you’re still locked out."
+        ],
+        [
+          "16. Spontaani puheenvuoro ja kysymyksiin vastaaminen",
+          "\"When two tasks both feel urgent, I start by clarifying the real impact of each—such as whether there’s a customer blocker, a security or data risk, or a firm external deadline. Next, I check how much effort each task takes: sometimes a quick fix can be done first without delaying the bigger item. If both are genuinely critical and conflict in time, I flag the trade-off early to the product owner or lead rather than silently dropping one. Two follow-up questions I’d ask are: 'Which one has a harder deadline or bigger impact on users if delayed?' and 'Is there anything we can defer or scope down for now?'\""
+        ],
+        [
+          "B2-tason loppukoe (Skenaario A)",
+          "1. Reading & Comprehension: Q1: Response times became slower during simulated peak traffic, especially for search and account history. Q2: No, core pages still load. Q3: Heavy database queries and missing caching (not yet fully confirmed). Q4: Testing query optimizations and caching improvements in the test environment. 2. Listening / Spoken Summary: \"Hi everyone, quick update on the customer portal launch. Performance tests showed slowdowns under peak traffic on search and account history. We’re testing caching and query improvements now, and we’ll review the new test numbers before confirming the launch go-ahead.\" 3. Writing: Stakeholder email about slow response times, risks of delays, recommendation for query and caching optimizations, gradual rollout option, and next steps. 4. Speaking & Interaction: Dialogue with 8 turns covering stakeholder concerns, trade-offs, and next steps."
+        ]
+      ]
+    }
+  ]
+}

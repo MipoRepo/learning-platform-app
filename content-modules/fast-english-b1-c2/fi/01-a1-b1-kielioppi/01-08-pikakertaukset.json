@@ -1,0 +1,1354 @@
+{
+  "lesson_id": "01-08",
+  "language": "fi",
+  "title": "Kielioppi – pikakertaukset luvuista 1–20",
+  "estimated_minutes": 30,
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "paragraph",
+      "text": "(Lähde: SRC-0001#osa-1)"
+    },
+    {
+      "id": "b2",
+      "type": "paragraph",
+      "text": "Jokainen luku on pikayhteenveto: lue se ensin ja palaa siihen kertauksen lopuksi. Täydet säännöt, esimerkit, virheet ja harjoitukset ovat lukupaketeissa."
+    },
+    {
+      "id": "b3",
+      "type": "callout",
+      "text": "Lue sääntö, peitä esimerkit, muodosta omia lauseita ja tee harjoitukset ennen vastausavaimen tarkistamista.",
+      "variant": "tip",
+      "title": "Opiskeluvinkki"
+    },
+    {
+      "id": "b4",
+      "type": "heading",
+      "text": "1. Lauseen perusrakenne ja sanajärjestys (Yhteenveto 1/20)",
+      "level": 2
+    },
+    {
+      "id": "b5",
+      "type": "table",
+      "headers": [
+        "Rakenne / tilanne",
+        "Muoto / käyttö"
+      ],
+      "rows": [
+        [
+          "**Peruslause**",
+          "Subject + verb + object: *I read the report.*"
+        ],
+        [
+          "**Kielteinen lause**",
+          "Subject + do/does/did + not + perusmuoto: *She doesn't work.*"
+        ],
+        [
+          "**Kysymys**",
+          "Do/Does/Did + subject + perusmuoto?"
+        ],
+        [
+          "**Adverbin paikka**",
+          "*I usually work.* / *She is always busy.*"
+        ]
+      ]
+    },
+    {
+      "id": "b6",
+      "type": "callout",
+      "text": "Perusjärjestys on yleensä tekijä + verbi + objekti. Ajan ja paikan ilmaukset tulevat usein loppuun.",
+      "variant": "note",
+      "title": "Muista"
+    },
+    {
+      "id": "b7",
+      "type": "table",
+      "headers": [
+        "Mitä osaat tämän luvun jälkeen?",
+        "Osaan"
+      ],
+      "rows": [
+        [
+          "Muodostan tavallisen väitelauseen oikeassa järjestyksessä.",
+          "☐"
+        ],
+        [
+          "Osaan sijoittaa yleisyysadverbin.",
+          "☐"
+        ],
+        [
+          "Muodostan kiellon ja kysymyksen.",
+          "☐"
+        ]
+      ]
+    },
+    {
+      "id": "b8",
+      "type": "heading",
+      "text": "2. Pronominit ja omistus (Yhteenveto 2/20)",
+      "level": 2
+    },
+    {
+      "id": "b9",
+      "type": "table",
+      "headers": [
+        "Rakenne / tilanne",
+        "Muoto / käyttö"
+      ],
+      "rows": [
+        [
+          "**Subjektit**",
+          "I, you, he, she, it, we, they"
+        ],
+        [
+          "**Objektit**",
+          "me, you, him, her, it, us, them"
+        ],
+        [
+          "**Omistus + substantiivi**",
+          "my, your, his, her, its, our, their"
+        ],
+        [
+          "**Itsenäinen omistus**",
+          "mine, yours, his, hers, ours, theirs"
+        ],
+        [
+          "**Refleksiivi**",
+          "myself, yourself, himself, herself, itself, ourselves, themselves"
+        ]
+      ]
+    },
+    {
+      "id": "b10",
+      "type": "callout",
+      "text": "Muista ero: *She knows him.* / *This is her book.* / *This book is hers.* This/that = yksikkö; these/those = monikko.",
+      "variant": "note",
+      "title": "Muista"
+    },
+    {
+      "id": "b11",
+      "type": "table",
+      "headers": [
+        "Mitä osaat tämän luvun jälkeen?",
+        "Osaan"
+      ],
+      "rows": [
+        [
+          "Valitsen subjektin ja objektin pronominimuodon.",
+          "☐"
+        ],
+        [
+          "Käytän omistusmuotoja oikein.",
+          "☐"
+        ],
+        [
+          "Erotan yksikön ja monikon osoituspronominit.",
+          "☐"
+        ]
+      ]
+    },
+    {
+      "id": "b12",
+      "type": "heading",
+      "text": "3. Verbit be, have ja do (Yhteenveto 3/20)",
+      "level": 2
+    },
+    {
+      "id": "b13",
+      "type": "table",
+      "headers": [
+        "Rakenne / tilanne",
+        "Muoto / käyttö"
+      ],
+      "rows": [
+        [
+          "**Be**",
+          "am / is / are; menneessä was / were — olla"
+        ],
+        [
+          "**Have**",
+          "have / has — omistaa, olla; myös perfektiapuverbi"
+        ],
+        [
+          "**Do**",
+          "do / does / did — tehdä; apuverbi kysymyksissä ja kielloissa"
+        ],
+        [
+          "**Apuverbinä**",
+          "be = jatkuvat aikamuodot ja passiivi; have = perfekti; do = kysymykset ja kiellot"
+        ]
+      ]
+    },
+    {
+      "id": "b14",
+      "type": "callout",
+      "text": "Be-verbin kanssa ei käytetä do-apuverbiä: *Are you ready?* *Have you finished?* *Do you have time?*",
+      "variant": "note",
+      "title": "Muista"
+    },
+    {
+      "id": "b15",
+      "type": "table",
+      "headers": [
+        "Mitä osaat tämän luvun jälkeen?",
+        "Osaan"
+      ],
+      "rows": [
+        [
+          "Taivutan be-, have- ja do-verbit.",
+          "☐"
+        ],
+        [
+          "Tunnistan niiden apuverbin käytön.",
+          "☐"
+        ],
+        [
+          "En yhdistä do-apuverbiä be-verbiin.",
+          "☐"
+        ]
+      ]
+    },
+    {
+      "id": "b16",
+      "type": "heading",
+      "text": "4. Preesens: Present Simple ja Present Continuous (Yhteenveto 4/20)",
+      "level": 2
+    },
+    {
+      "id": "b17",
+      "type": "table",
+      "headers": [
+        "Rakenne / tilanne",
+        "Muoto / käyttö"
+      ],
+      "rows": [
+        [
+          "**Present Simple**",
+          "Tavat, rutiinit, faktat ja aikataulut: *I work every day.*"
+        ],
+        [
+          "**Muodostus**",
+          "I/you/we/they work; he/she/it works. Kielto: don't/doesn't + perusmuoto."
+        ],
+        [
+          "**Present Continuous**",
+          "Nyt käynnissä oleva tai tilapäinen toiminta: *I'm working now.*"
+        ],
+        [
+          "**Muodostus**",
+          "am/is/are + verb-ing. Kysymys: *Are you working?*"
+        ],
+        [
+          "**Aikataulu**",
+          "*The train leaves at eight.* (Present Simple)"
+        ]
+      ]
+    },
+    {
+      "id": "b18",
+      "type": "callout",
+      "text": "Muistisääntö: tapa tai fakta → Present Simple. Juuri nyt tai väliaikaisesti → Present Continuous. Tilaverbit (*know, want, understand*) ovat yleensä simple-muodossa.",
+      "variant": "note",
+      "title": "Muista"
+    },
+    {
+      "id": "b19",
+      "type": "table",
+      "headers": [
+        "Mitä osaat tämän luvun jälkeen?",
+        "Osaan"
+      ],
+      "rows": [
+        [
+          "Muodostan molemmat preesensit.",
+          "☐"
+        ],
+        [
+          "Erotan tavan ja juuri nyt tapahtuvan toiminnan.",
+          "☐"
+        ],
+        [
+          "Teen kysymykset ja kiellot.",
+          "☐"
+        ]
+      ]
+    },
+    {
+      "id": "b20",
+      "type": "heading",
+      "text": "5. Menneisyys: Past Simple ja Past Continuous (Yhteenveto 5/20)",
+      "level": 2
+    },
+    {
+      "id": "b21",
+      "type": "table",
+      "headers": [
+        "Rakenne / tilanne",
+        "Muoto / käyttö"
+      ],
+      "rows": [
+        [
+          "**Past Simple**",
+          "Päättynyt mennyt tapahtuma: *I called yesterday.*"
+        ],
+        [
+          "**Muodostus**",
+          "Säännöllinen -ed; epäsäännöllinen 2. muoto. Did/didn't + perusmuoto."
+        ],
+        [
+          "**Past Continuous**",
+          "Menneellä hetkellä käynnissä ollut toiminta: *I was working.*"
+        ],
+        [
+          "**Muodostus**",
+          "was/were + verb-ing"
+        ],
+        [
+          "**Yhdistäminen**",
+          "*I was cooking when he called.* (taustatoiminta + lyhyt tapahtuma)"
+        ]
+      ]
+    },
+    {
+      "id": "b22",
+      "type": "callout",
+      "text": "Yesterday, last week, in 2020 → usein Past Simple. *While* yhdistyy usein jatkuvaan tekemiseen; *when* kertoo tapahtuman ajankohdan.",
+      "variant": "note",
+      "title": "Muista"
+    },
+    {
+      "id": "b23",
+      "type": "table",
+      "headers": [
+        "Mitä osaat tämän luvun jälkeen?",
+        "Osaan"
+      ],
+      "rows": [
+        [
+          "Käytän Past Simpleä päättyneestä tapahtumasta.",
+          "☐"
+        ],
+        [
+          "Muodostan was/were + -ing -rakenteen.",
+          "☐"
+        ],
+        [
+          "Yhdistän taustatoiminnan ja tapahtuman.",
+          "☐"
+        ]
+      ]
+    },
+    {
+      "id": "b24",
+      "type": "heading",
+      "text": "6. Present Perfect (Yhteenveto 6/20)",
+      "level": 2
+    },
+    {
+      "id": "b25",
+      "type": "table",
+      "headers": [
+        "Rakenne / tilanne",
+        "Muoto / käyttö"
+      ],
+      "rows": [
+        [
+          "**Muodostus**",
+          "have/has + past participle: *I have seen; she has gone.*"
+        ],
+        [
+          "**Kokemus**",
+          "*Have you ever visited London?*"
+        ],
+        [
+          "**Nykyhetken tulos**",
+          "*I've lost my keys.* (Ne ovat nyt hukassa.)"
+        ],
+        [
+          "**Kesto**",
+          "for + kesto; since + alkamishetki."
+        ],
+        [
+          "**Vertailu**",
+          "*I saw him yesterday* = Past Simple. *I have seen him* = Present Perfect."
+        ]
+      ]
+    },
+    {
+      "id": "b26",
+      "type": "callout",
+      "text": "Avainsanoja: *ever, never, already, yet, so far*. Tarkka päättynyt mennyt aika (*yesterday, last week, in 2024*) → Past Simple. Avainsana ei yksin ratkaise aikamuotoa; merkitys ratkaisee.",
+      "variant": "note",
+      "title": "Muista"
+    },
+    {
+      "id": "b27",
+      "type": "table",
+      "headers": [
+        "Mitä osaat tämän luvun jälkeen?",
+        "Osaan"
+      ],
+      "rows": [
+        [
+          "Muodostan have/has + partisiipin.",
+          "☐"
+        ],
+        [
+          "Erotan kokemuksen ja tarkasti ajoitetun menneen tapahtuman.",
+          "☐"
+        ],
+        [
+          "Käytän for- ja since-sanoja.",
+          "☐"
+        ]
+      ]
+    },
+    {
+      "id": "b28",
+      "type": "heading",
+      "text": "7. Tulevaisuuden ilmaiseminen (Yhteenveto 7/20)",
+      "level": 2
+    },
+    {
+      "id": "b29",
+      "type": "table",
+      "headers": [
+        "Rakenne / tilanne",
+        "Muoto / käyttö"
+      ],
+      "rows": [
+        [
+          "**will + perusmuoto**",
+          "Hetkessä tehty päätös, lupaus, tarjous tai ennuste: *I'll call you.*"
+        ],
+        [
+          "**be going to**",
+          "Aikomus tai merkkeihin perustuva ennuste: *I'm going to study.*"
+        ],
+        [
+          "**Present Continuous**",
+          "Sovittu henkilökohtainen järjestely: *I'm meeting Anna tomorrow.*"
+        ],
+        [
+          "**Present Simple**",
+          "Aikataulu: *The train leaves at 8.00.*"
+        ],
+        [
+          "**Future Continuous**",
+          "will be + -ing: *I'll be working at noon.*"
+        ]
+      ]
+    },
+    {
+      "id": "b30",
+      "type": "callout",
+      "text": "Valitse rakenne tilanteen mukaan: päätös/lupaus, aikomus, sovittu järjestely vai virallinen aikataulu.",
+      "variant": "note",
+      "title": "Muista"
+    },
+    {
+      "id": "b31",
+      "type": "table",
+      "headers": [
+        "Mitä osaat tämän luvun jälkeen?",
+        "Osaan"
+      ],
+      "rows": [
+        [
+          "Valitsen tilanteeseen sopivan tulevaisuusrakenteen.",
+          "☐"
+        ],
+        [
+          "Muodostan will- ja going to -rakenteet.",
+          "☐"
+        ],
+        [
+          "Erotan suunnitelman ja aikataulun.",
+          "☐"
+        ]
+      ]
+    },
+    {
+      "id": "b32",
+      "type": "heading",
+      "text": "8. Kysymykset, kieltolauseet ja apuverbit (Yhteenveto 8/20)",
+      "level": 2
+    },
+    {
+      "id": "b33",
+      "type": "table",
+      "headers": [
+        "Rakenne / tilanne",
+        "Muoto / käyttö"
+      ],
+      "rows": [
+        [
+          "**Do/does/did**",
+          "*Do you work? Does she work? Did they leave?*"
+        ],
+        [
+          "**Be**",
+          "*Are you ready? Was he there?*"
+        ],
+        [
+          "**Have**",
+          "*Have you finished? Has she called?*"
+        ],
+        [
+          "**Wh-kysymykset**",
+          "*Where do you live? Why did he leave?*"
+        ],
+        [
+          "**Who subjektina**",
+          "*Who called you?* – Ei do-apuverbiä, kun *who* on tekijä."
+        ]
+      ]
+    },
+    {
+      "id": "b34",
+      "type": "callout",
+      "text": "Yleinen rakenne: kysymyssana + apuverbi + subjekti + pääverbi. Kielteisessä lauseessa apuverbi + not; pääverbi perusmuodossa do/does/did-apuverbin jälkeen.",
+      "variant": "note",
+      "title": "Muista"
+    },
+    {
+      "id": "b35",
+      "type": "table",
+      "headers": [
+        "Mitä osaat tämän luvun jälkeen?",
+        "Osaan"
+      ],
+      "rows": [
+        [
+          "Muodostan kyllä/ei-kysymyksiä ja wh-kysymyksiä.",
+          "☐"
+        ],
+        [
+          "Käytän oikeaa apuverbiä.",
+          "☐"
+        ],
+        [
+          "Muodostan kiellot ilman ylimääräistä verbin päätettä.",
+          "☐"
+        ]
+      ]
+    },
+    {
+      "id": "b36",
+      "type": "heading",
+      "text": "9. Modaaliverbit (Yhteenveto 9/20)",
+      "level": 2
+    },
+    {
+      "id": "b37",
+      "type": "table",
+      "headers": [
+        "Rakenne / tilanne",
+        "Muoto / käyttö"
+      ],
+      "rows": [
+        [
+          "**can / could**",
+          "kyky, mahdollisuus, lupa; kohtelias pyyntö"
+        ],
+        [
+          "**may / might**",
+          "mahdollisuus; may myös muodollinen lupa"
+        ],
+        [
+          "**must / have to**",
+          "vahva velvollisuus / pakko"
+        ],
+        [
+          "**should**",
+          "neuvo tai suositus"
+        ],
+        [
+          "**mustn't / don't have to**",
+          "mustn't = ei saa; don't have to = ei tarvitse"
+        ]
+      ]
+    },
+    {
+      "id": "b38",
+      "type": "callout",
+      "text": "Modaaliverbin jälkeen tulee pääverbin perusmuoto ilman *to*-sanaa: *She can swim.* Ei: *She can to swim.*",
+      "variant": "note",
+      "title": "Muista"
+    },
+    {
+      "id": "b39",
+      "type": "table",
+      "headers": [
+        "Mitä osaat tämän luvun jälkeen?",
+        "Osaan"
+      ],
+      "rows": [
+        [
+          "Käytän modaaliverbiä + perusmuoto.",
+          "☐"
+        ],
+        [
+          "Erotan velvollisuuden, neuvon ja mahdollisuuden.",
+          "☐"
+        ],
+        [
+          "Muistan mustn't- ja don't have to -eroa.",
+          "☐"
+        ]
+      ]
+    },
+    {
+      "id": "b40",
+      "type": "heading",
+      "text": "10. Substantiivit, monikko ja laskettavuus (Yhteenveto 10/20)",
+      "level": 2
+    },
+    {
+      "id": "b41",
+      "type": "table",
+      "headers": [
+        "Rakenne / tilanne",
+        "Muoto / käyttö"
+      ],
+      "rows": [
+        [
+          "**Monikko**",
+          "book → books; box → boxes; city → cities; child → children"
+        ],
+        [
+          "**Laskettavat**",
+          "a task, two tasks, many tasks, a few tasks"
+        ],
+        [
+          "**Ei-laskettavat**",
+          "information, advice, furniture, equipment, research"
+        ],
+        [
+          "**Määräyksiköt**",
+          "a piece of information; two pieces of advice"
+        ]
+      ]
+    },
+    {
+      "id": "b42",
+      "type": "callout",
+      "text": "Yksiköllinen laskettava substantiivi tarvitsee yleensä määritteen (a/the/my/this). Ei-laskettavat sanat eivät yleensä saa monikkopäätettä.",
+      "variant": "note",
+      "title": "Muista"
+    },
+    {
+      "id": "b43",
+      "type": "table",
+      "headers": [
+        "Mitä osaat tämän luvun jälkeen?",
+        "Osaan"
+      ],
+      "rows": [
+        [
+          "Muodostan tavallisen ja epäsäännöllisen monikon.",
+          "☐"
+        ],
+        [
+          "Tunnistan laskettavat ja ei-laskettavat substantiivit.",
+          "☐"
+        ],
+        [
+          "Käytän piece of -rakennetta.",
+          "☐"
+        ]
+      ]
+    },
+    {
+      "id": "b44",
+      "type": "heading",
+      "text": "11. Artikkelit a/an, the ja artikkeliton muoto (Yhteenveto 11/20)",
+      "level": 2
+    },
+    {
+      "id": "b45",
+      "type": "table",
+      "headers": [
+        "Rakenne / tilanne",
+        "Muoto / käyttö"
+      ],
+      "rows": [
+        [
+          "**a / an**",
+          "Yksi epämääräinen, yksiköllinen laskettava: *a laptop, an hour*"
+        ],
+        [
+          "**the**",
+          "Tietty tai tunnistettava asia: *I bought a laptop. The laptop is fast.*"
+        ],
+        [
+          "**Ø – ei artikkelia**",
+          "Yleistys monikolla tai ei-laskettavalla: *Computers are useful. Information matters.*"
+        ],
+        [
+          "**Erikoishuomio**",
+          "A/an määräytyy äänteen, ei kirjaimen mukaan: *a university, an hour*."
+        ]
+      ]
+    },
+    {
+      "id": "b46",
+      "type": "callout",
+      "text": "Päätöspuu: onko substantiivi yksiköllinen ja laskettava? Jos kyllä, tarvitset yleensä *a/an* tai *the*. Jos ei, valitse *the* tai artikkeliton muoto merkityksen mukaan.",
+      "variant": "note",
+      "title": "Muista"
+    },
+    {
+      "id": "b47",
+      "type": "table",
+      "headers": [
+        "Mitä osaat tämän luvun jälkeen?",
+        "Osaan"
+      ],
+      "rows": [
+        [
+          "Valitsen *a/an*, *the* tai artikkelittoman muodon.",
+          "☐"
+        ],
+        [
+          "Tunnistan ensimmäisen maininnan ja tarkennetun asian.",
+          "☐"
+        ],
+        [
+          "Käytän artikkeleita yleistävissä lauseissa oikein.",
+          "☐"
+        ]
+      ]
+    },
+    {
+      "id": "b48",
+      "type": "heading",
+      "text": "12. Määränilmaukset (Yhteenveto 12/20)",
+      "level": 2
+    },
+    {
+      "id": "b49",
+      "type": "table",
+      "headers": [
+        "Rakenne / tilanne",
+        "Muoto / käyttö"
+      ],
+      "rows": [
+        [
+          "**some / any**",
+          "some tavallisesti myönteisessä; any kysymyksissä ja kielloissa"
+        ],
+        [
+          "**much / many**",
+          "much + ei-laskettava; many + laskettava monikko"
+        ],
+        [
+          "**a lot of**",
+          "Sopii sekä laskettaville että ei-laskettaville"
+        ],
+        [
+          "**few / a few**",
+          "few = vähän (kielteinen sävy); a few = muutama"
+        ],
+        [
+          "**little / a little**",
+          "little = vähän; a little = hieman"
+        ],
+        [
+          "**too / enough**",
+          "too expensive; fast enough; enough time"
+        ]
+      ]
+    },
+    {
+      "id": "b50",
+      "type": "callout",
+      "text": "Valitse ilmaus substantiivin laskettavuuden ja lauseen merkityksen mukaan.",
+      "variant": "note",
+      "title": "Muista"
+    },
+    {
+      "id": "b51",
+      "type": "table",
+      "headers": [
+        "Mitä osaat tämän luvun jälkeen?",
+        "Osaan"
+      ],
+      "rows": [
+        [
+          "Käytän much/many oikein.",
+          "☐"
+        ],
+        [
+          "Erotan few/a few ja little/a little.",
+          "☐"
+        ],
+        [
+          "Käytän enough- ja too-rakenteita.",
+          "☐"
+        ]
+      ]
+    },
+    {
+      "id": "b52",
+      "type": "heading",
+      "text": "13. Adjektiivit, adverbit ja vertailu (Yhteenveto 13/20)",
+      "level": 2
+    },
+    {
+      "id": "b53",
+      "type": "table",
+      "headers": [
+        "Rakenne / tilanne",
+        "Muoto / käyttö"
+      ],
+      "rows": [
+        [
+          "**Adjektiivi**",
+          "Kuvailee substantiivia: *a useful tool; The tool is useful.*"
+        ],
+        [
+          "**Adverbi**",
+          "Kuvailee tekemistä: *speak clearly; work carefully.*"
+        ],
+        [
+          "**Komparatiivi**",
+          "*faster / more reliable + than*"
+        ],
+        [
+          "**Superlatiivi**",
+          "*the fastest / the most reliable*"
+        ],
+        [
+          "**Epäsäännölliset**",
+          "good–better–the best; bad–worse–the worst"
+        ],
+        [
+          "**Yhtä... kuin**",
+          "*as fast as; not as expensive as*"
+        ]
+      ]
+    },
+    {
+      "id": "b54",
+      "type": "callout",
+      "text": "Adjektiivi ei saa monikkopäätettä. Muista poikkeukset: *good → well* adverbina; *fast* ja *hard* voivat olla sekä adjektiiveja että adverbeja.",
+      "variant": "note",
+      "title": "Muista"
+    },
+    {
+      "id": "b55",
+      "type": "table",
+      "headers": [
+        "Mitä osaat tämän luvun jälkeen?",
+        "Osaan"
+      ],
+      "rows": [
+        [
+          "Erotan adjektiivin ja adverbin.",
+          "☐"
+        ],
+        [
+          "Muodostan komparatiivin ja superlatiivin.",
+          "☐"
+        ],
+        [
+          "Käytän as...as-rakennetta.",
+          "☐"
+        ]
+      ]
+    },
+    {
+      "id": "b56",
+      "type": "heading",
+      "text": "14. Prepositiot (Yhteenveto 14/20)",
+      "level": 2
+    },
+    {
+      "id": "b57",
+      "type": "table",
+      "headers": [
+        "Rakenne / tilanne",
+        "Muoto / käyttö"
+      ],
+      "rows": [
+        [
+          "**Aika: at**",
+          "kellonaika: *at 8; at noon*"
+        ],
+        [
+          "**Aika: on**",
+          "päivä ja päivämäärä: *on Monday; on 5 May*"
+        ],
+        [
+          "**Aika: in**",
+          "kuukausi, vuosi, vuodenaika: *in June; in 2025*"
+        ],
+        [
+          "**Paikka: in / on / at**",
+          "in = sisällä/alueella; on = pinnalla; at = pisteessä/tapahtumassa"
+        ],
+        [
+          "**Verbiyhdistelmät**",
+          "*depend on; listen to; wait for; belong to; focus on*"
+        ],
+        [
+          "**Adjektiiviyhdistelmät**",
+          "*interested in; good at; responsible for; worried about*"
+        ]
+      ]
+    },
+    {
+      "id": "b58",
+      "type": "callout",
+      "text": "Opettele prepositiot kokonaisina ilmauksina. Liikkeessä: *go to work, walk into the room, come from Finland*. Poikkeus: *go home* (ei yleensä *to*).",
+      "variant": "note",
+      "title": "Muista"
+    },
+    {
+      "id": "b59",
+      "type": "table",
+      "headers": [
+        "Mitä osaat tämän luvun jälkeen?",
+        "Osaan"
+      ],
+      "rows": [
+        [
+          "Käytän at/on/in ajanilmauksissa.",
+          "☐"
+        ],
+        [
+          "Erotan paikan *in/on/at*.",
+          "☐"
+        ],
+        [
+          "Muistan tavalliset verbi- ja adjektiiviyhdistelmät.",
+          "☐"
+        ]
+      ]
+    },
+    {
+      "id": "b60",
+      "type": "heading",
+      "text": "15. Infinitiivi ja -ing-muoto (Yhteenveto 15/20)",
+      "level": 2
+    },
+    {
+      "id": "b61",
+      "type": "table",
+      "headers": [
+        "Rakenne / tilanne",
+        "Muoto / käyttö"
+      ],
+      "rows": [
+        [
+          "**to + perusmuoto**",
+          "want, need, decide, hope, plan: *want to learn*"
+        ],
+        [
+          "**-ing**",
+          "enjoy, avoid, finish, suggest, mind: *enjoy reading*"
+        ],
+        [
+          "**Preposition jälkeen**",
+          "*interested in learning; before leaving*"
+        ],
+        [
+          "**Merkitysero**",
+          "*stop doing* = lopettaa; *stop to do* = pysähtyä tekemään"
+        ]
+      ]
+    },
+    {
+      "id": "b62",
+      "type": "callout",
+      "text": "Opettele verbi ja sitä seuraava rakenne yhdessä. Myös: ask/tell/want + henkilö + to-infinitiivi (*She asked me to help*).",
+      "variant": "note",
+      "title": "Muista"
+    },
+    {
+      "id": "b63",
+      "type": "table",
+      "headers": [
+        "Mitä osaat tämän luvun jälkeen?",
+        "Osaan"
+      ],
+      "rows": [
+        [
+          "Tunnistan yleisimmät to-infinitiiviä vaativat verbit.",
+          "☐"
+        ],
+        [
+          "Tunnistan -ing-muotoa vaativat verbit.",
+          "☐"
+        ],
+        [
+          "Käytän -ing-muotoa preposition jälkeen.",
+          "☐"
+        ]
+      ]
+    },
+    {
+      "id": "b64",
+      "type": "heading",
+      "text": "16. Ehtolauseet (Yhteenveto 16/20)",
+      "level": 2
+    },
+    {
+      "id": "b65",
+      "type": "table",
+      "headers": [
+        "Rakenne / tilanne",
+        "Muoto / käyttö"
+      ],
+      "rows": [
+        [
+          "**Zero conditional**",
+          "if + present, present — yleinen totuus"
+        ],
+        [
+          "**First conditional**",
+          "if + present, will + perusmuoto — mahdollinen tulevaisuus"
+        ],
+        [
+          "**Second conditional**",
+          "if + past, would + perusmuoto — kuvitteellinen tilanne"
+        ],
+        [
+          "**unless**",
+          "unless = if not"
+        ],
+        [
+          "**Muista**",
+          "If-lauseessa ei yleensä käytetä *will*-muotoa."
+        ]
+      ]
+    },
+    {
+      "id": "b66",
+      "type": "callout",
+      "text": "Esimerkit: *If you heat ice, it melts.* / *If it rains, we'll stay home.* / *If I were you, I'd wait.*",
+      "variant": "note",
+      "title": "Muista"
+    },
+    {
+      "id": "b67",
+      "type": "table",
+      "headers": [
+        "Mitä osaat tämän luvun jälkeen?",
+        "Osaan"
+      ],
+      "rows": [
+        [
+          "Erotan zero-, first- ja second conditional -rakenteet.",
+          "☐"
+        ],
+        [
+          "Valitsen aikamuodot oikein if-lauseessa.",
+          "☐"
+        ],
+        [
+          "Käytän unless-sanaa.",
+          "☐"
+        ]
+      ]
+    },
+    {
+      "id": "b68",
+      "type": "heading",
+      "text": "17. Passiivi (Yhteenveto 17/20)",
+      "level": 2
+    },
+    {
+      "id": "b69",
+      "type": "table",
+      "headers": [
+        "Rakenne / tilanne",
+        "Muoto / käyttö"
+      ],
+      "rows": [
+        [
+          "**Perusrakenne**",
+          "be + past participle: *The bug was fixed.*"
+        ],
+        [
+          "**Present Simple**",
+          "am/is/are + partisiippi: *The data is stored.*"
+        ],
+        [
+          "**Past Simple**",
+          "was/were + partisiippi: *The issue was reported.*"
+        ],
+        [
+          "**Present Perfect**",
+          "has/have been + partisiippi: *It has been released.*"
+        ],
+        [
+          "**Modaali**",
+          "must/can/should + be + partisiippi"
+        ]
+      ]
+    },
+    {
+      "id": "b70",
+      "type": "callout",
+      "text": "Passiivia käytetään, kun toiminnan kohde on tärkeämpi kuin tekijä tai tekijää ei tiedetä. Be-verbi taipuu; pääverbi on partisiipissa.",
+      "variant": "note",
+      "title": "Muista"
+    },
+    {
+      "id": "b71",
+      "type": "table",
+      "headers": [
+        "Mitä osaat tämän luvun jälkeen?",
+        "Osaan"
+      ],
+      "rows": [
+        [
+          "Muodostan passiivilauseen be + partisiippi -rakenteella.",
+          "☐"
+        ],
+        [
+          "Taivutan be-verbin aikamuodon mukaan.",
+          "☐"
+        ],
+        [
+          "Tunnistan passiivin modaaliverbin ja perfektin yhteydessä.",
+          "☐"
+        ]
+      ]
+    },
+    {
+      "id": "b72",
+      "type": "heading",
+      "text": "18. Sivulauseet, relatiivilauseet ja sidesanat (Yhteenveto 18/20)",
+      "level": 2
+    },
+    {
+      "id": "b73",
+      "type": "table",
+      "headers": [
+        "Rakenne / tilanne",
+        "Muoto / käyttö"
+      ],
+      "rows": [
+        [
+          "**Syy ja seuraus**",
+          "because = koska; so/therefore = joten/siksi"
+        ],
+        [
+          "**Vastakohta**",
+          "although = vaikka; however = kuitenkin"
+        ],
+        [
+          "**Aika**",
+          "when, while, before, after, as soon as"
+        ],
+        [
+          "**Relatiivipronominit**",
+          "who = henkilö; which = asia; that = henkilö/asia rajaavassa lauseessa"
+        ],
+        [
+          "**Omistus ja paikka**",
+          "whose = jonka; where = jossa"
+        ]
+      ]
+    },
+    {
+      "id": "b74",
+      "type": "callout",
+      "text": "Älä käytä *although*- ja *but*-sanoja samassa rakenteessa: *Although it was late, we continued.* Relatiivilause voi olla rajaava tai pilkuilla erotettu lisätieto.",
+      "variant": "note",
+      "title": "Muista"
+    },
+    {
+      "id": "b75",
+      "type": "table",
+      "headers": [
+        "Mitä osaat tämän luvun jälkeen?",
+        "Osaan"
+      ],
+      "rows": [
+        [
+          "Yhdistän lauseita syy-, seuraus- ja vastakohtasanoilla.",
+          "☐"
+        ],
+        [
+          "Valitsen who/which/that/whose/where.",
+          "☐"
+        ],
+        [
+          "Käytän relatiivilauseiden pilkutusta.",
+          "☐"
+        ]
+      ]
+    },
+    {
+      "id": "b76",
+      "type": "heading",
+      "text": "19. Sanajärjestys, epäsuorat kysymykset ja tekstin sidosteisuus (Yhteenveto 19/20)",
+      "level": 2
+    },
+    {
+      "id": "b77",
+      "type": "table",
+      "headers": [
+        "Rakenne / tilanne",
+        "Muoto / käyttö"
+      ],
+      "rows": [
+        [
+          "**Epäsuora kysymys**",
+          "*Could you tell me where the station is?* (tavallinen väitelausejärjestys)"
+        ],
+        [
+          "**Kyllä/ei-kysymys**",
+          "*Do you know if/whether the meeting has started?*"
+        ],
+        [
+          "**Järjestys**",
+          "first, then, after that, finally"
+        ],
+        [
+          "**Lisääminen ja esimerkki**",
+          "also, in addition, for example"
+        ],
+        [
+          "**Vastakohta ja seuraus**",
+          "however, although, therefore, as a result"
+        ]
+      ]
+    },
+    {
+      "id": "b78",
+      "type": "callout",
+      "text": "Epäsuorassa kysymyksessä ei tehdä kysymyssanajärjestystä sivulauseen sisällä: *where he is* (ei *where is he*). Jäsennä kappale pääajatukseen, selitykseen ja esimerkkiin.",
+      "variant": "note",
+      "title": "Muista"
+    },
+    {
+      "id": "b79",
+      "type": "table",
+      "headers": [
+        "Mitä osaat tämän luvun jälkeen?",
+        "Osaan"
+      ],
+      "rows": [
+        [
+          "Muodostan epäsuoran kysymyksen oikein.",
+          "☐"
+        ],
+        [
+          "Käytän sidesanoja tekstin jäsentämiseen.",
+          "☐"
+        ],
+        [
+          "Rakennan selkeän kappaleen.",
+          "☐"
+        ]
+      ]
+    },
+    {
+      "id": "b80",
+      "type": "heading",
+      "text": "20. Tavallisimmat B1-virheet (Yhteenveto 20/20)",
+      "level": 2
+    },
+    {
+      "id": "b81",
+      "type": "table",
+      "headers": [
+        "Rakenne / tilanne",
+        "Muoto / käyttö"
+      ],
+      "rows": [
+        [
+          "**Kolmannen persoonan -s**",
+          "*He works; she studies.*"
+        ],
+        [
+          "**Apuverbi + perusmuoto**",
+          "*doesn't work; didn't go; can swim.*"
+        ],
+        [
+          "**Aikamuoto**",
+          "yesterday → past simple; kokemukset/nyky-yhteys → usein present perfect"
+        ],
+        [
+          "**Artikkelit ja laskettavuus**",
+          "*a car; information* (ei *informations*); *advice* (ei *an advice*)"
+        ],
+        [
+          "**Prepositiot**",
+          "*depend on; interested in; good at; arrive in/at*"
+        ],
+        [
+          "**Luontevat rakenteet**",
+          "*I agree; I'm 30; It depends.*"
+        ]
+      ]
+    },
+    {
+      "id": "b82",
+      "type": "callout",
+      "text": "Korjaa lause ennen kuin viimeistelet tekstin: tarkista subjekti-verbi, apuverbi, aikamuoto, artikkeli, laskettavuus ja prepositio.",
+      "variant": "note",
+      "title": "Muista"
+    },
+    {
+      "id": "b83",
+      "type": "table",
+      "headers": [
+        "Mitä osaat tämän luvun jälkeen?",
+        "Osaan"
+      ],
+      "rows": [
+        [
+          "Muistan kolmannen persoonan -s-päätteen.",
+          "☐"
+        ],
+        [
+          "Osaan käyttää do/does/did.",
+          "☐"
+        ],
+        [
+          "Erotan Past Simple ja Present Perfect.",
+          "☐"
+        ],
+        [
+          "Osaan a/an/the ja artikkelittoman muodon.",
+          "☐"
+        ],
+        [
+          "Tunnistan laskettavat ja ei-laskettavat sanat.",
+          "☐"
+        ],
+        [
+          "Muistan tavalliset prepositiot.",
+          "☐"
+        ],
+        [
+          "Muodostan kysymykset ja kiellot.",
+          "☐"
+        ],
+        [
+          "Osaan perusehtolauseet.",
+          "☐"
+        ],
+        [
+          "Tunnistan ja muodostan passiivin.",
+          "☐"
+        ],
+        [
+          "Käytän modaaliverbejä oikein.",
+          "☐"
+        ]
+      ]
+    },
+    {
+      "id": "b84",
+      "type": "paragraph",
+      "text": "**B1-pikatarkistuslista:** Tarkista, että osaat nämä ilman mallia: kolmannen persoonan -s; do/does/did; aikamuotojen erot; artikkelit; laskettavuus; prepositiot; kysymykset; ehtolauseet; passiivi; modaaliverbit."
+    }
+  ]
+}

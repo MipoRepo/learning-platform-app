@@ -1,0 +1,195 @@
+{
+  "lesson_id": "01-07",
+  "language": "fi",
+  "title": "Kielioppi 7: Sidosteisuus ja tavallisimmat B1-virheet",
+  "estimated_minutes": 30,
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "paragraph",
+      "text": "(Lähde: SRC-0001#moduuli-11)"
+    },
+    {
+      "id": "b2",
+      "type": "paragraph",
+      "text": "Tämä osa sisältää luvut 19–20 täysimittaisina. Luvut etenevät alkuperäisen oppaan järjestyksessä: ensin sääntö ja muodostus, sitten esimerkit ja tavalliset virheet."
+    },
+    {
+      "id": "b3",
+      "type": "heading",
+      "text": "19. Sanajärjestys, epäsuorat kysymykset ja sidosteisuus",
+      "level": 2
+    },
+    {
+      "id": "b4",
+      "type": "paragraph",
+      "text": "B1-tasolla lauseiden oikeellisuuden lisäksi tärkeää on yhdistää ajatukset selkeäksi kokonaisuudeksi."
+    },
+    {
+      "id": "b5",
+      "type": "table",
+      "headers": [
+        "Kohta",
+        "Sääntö ja esimerkki"
+      ],
+      "rows": [
+        [
+          "**Epäsuorat kysymykset**",
+          "Aloitusfraasin jälkeen käytetään tavallista väitelauseen sanajärjestystä: *Could you tell me where the station is?* Ei: *where is the station*."
+        ],
+        [
+          "**If/whether**",
+          "Kyllä/ei-kysymys muuttuu epäsuorassa kysymyksessä *if*- tai *whether*-lauseeksi: *Do you know if the meeting has started?*"
+        ],
+        [
+          "**Konnektorit**",
+          "*First, then, after that, finally* jäsentävät vaiheita. *Also, in addition* lisäävät. *For example* havainnollistaa. *However* ja *although* ilmaisevat vastakohtaa. *Therefore* ja *as a result* ilmaisevat seurausta."
+        ],
+        [
+          "**Kappaleen rakenne**",
+          "Aloita pääajatuksella, lisää selitys tai esimerkki ja päätä kappale tarvittaessa johtopäätökseen. Älä aloita jokaista lausetta samalla sidesanalla."
+        ]
+      ]
+    },
+    {
+      "id": "b6",
+      "type": "heading",
+      "text": "Esimerkkejä",
+      "level": 3
+    },
+    {
+      "id": "b7",
+      "type": "table",
+      "headers": [
+        "Esimerkki"
+      ],
+      "rows": [
+        [
+          "*Could you explain how this works?*"
+        ],
+        [
+          "*Do you know when the next update will be released?*"
+        ],
+        [
+          "*First, we reproduced the issue. Then, we checked the logs. Finally, we deployed a fix.*"
+        ]
+      ]
+    },
+    {
+      "id": "b8",
+      "type": "heading",
+      "text": "Vältä nämä virheet",
+      "level": 3
+    },
+    {
+      "id": "b9",
+      "type": "table",
+      "headers": [
+        "Väärin",
+        "Oikein"
+      ],
+      "rows": [
+        [
+          "*Can you tell me where is he?*",
+          "*Can you tell me where he is?*"
+        ],
+        [
+          "*I was tired. Because I went home.*",
+          "*I went home because I was tired.*"
+        ]
+      ]
+    },
+    {
+      "id": "b10",
+      "type": "heading",
+      "text": "20. Tavallisimmat B1-virheet",
+      "level": 2
+    },
+    {
+      "id": "b11",
+      "type": "paragraph",
+      "text": "Seuraava tarkistuslista kokoaa rakenteita, joissa suomenkieliset opiskelijat usein tekevät virheitä."
+    },
+    {
+      "id": "b12",
+      "type": "table",
+      "headers": [
+        "Kohta",
+        "Sääntö ja esimerkki"
+      ],
+      "rows": [
+        [
+          "**Kolmannen persoonan -s**",
+          "*He works, she studies, it happens.* Muista -s present simple -muodossa."
+        ],
+        [
+          "**Apuverbi + perusmuoto**",
+          "*Doesn't work, didn't go, can swim, should ask.* Apuverbi kantaa aikamuodon tai modaalisuuden."
+        ],
+        [
+          "**Artikkeli**",
+          "*I have a car; she is an engineer; the information* (tietty tieto); *information* (yleisesti)."
+        ],
+        [
+          "**Laskettavuus**",
+          "*Advice, information, equipment* ja *furniture* ovat yleensä ei-laskettavia."
+        ],
+        [
+          "**Aikamuodon aikamääre**",
+          "*Yesterday/last week/in 2020* → past simple. *Ever/never/already/yet/so far* → usein present perfect."
+        ],
+        [
+          "**Prepositiot ja sanaliitot**",
+          "*Depend on; interested in; good at; arrive in a city; arrive at a place.*"
+        ],
+        [
+          "**Suora suomesta kääntäminen**",
+          "*I agree* (ei *I am agree*); *I'm 30* (ei *I have 30*); *it depends* (ei *it depend*)."
+        ]
+      ]
+    },
+    {
+      "id": "b13",
+      "type": "heading",
+      "text": "Esimerkkejä",
+      "level": 3
+    },
+    {
+      "id": "b14",
+      "type": "table",
+      "headers": [
+        "Esimerkki"
+      ],
+      "rows": [
+        [
+          "*I agree with you.*"
+        ],
+        [
+          "*I'm interested in the project.*"
+        ],
+        [
+          "*We arrived in London at noon.*"
+        ],
+        [
+          "*She has worked here for five years.*"
+        ]
+      ]
+    },
+    {
+      "id": "b15",
+      "type": "paragraph",
+      "text": "**B1-pikatarkistuslista:** Tarkista, että osaat nämä ilman mallia: kolmannen persoonan -s; do/does/did; aikamuotojen erot; artikkelit; laskettavuus; prepositiot; kysymykset; ehtolauseet; passiivi; modaaliverbit."
+    },
+    {
+      "id": "b16",
+      "type": "heading",
+      "text": "Kertausharjoitukset ja vastausavain",
+      "level": 2
+    },
+    {
+      "id": "b17",
+      "type": "paragraph",
+      "text": "Kokoavat harjoitukset, vastausavain ja itsearviointitaulukko ovat omalla sivullaan: [Kertausharjoitukset](01-09-kertausharjoitukset.md)."
+    }
+  ]
+}

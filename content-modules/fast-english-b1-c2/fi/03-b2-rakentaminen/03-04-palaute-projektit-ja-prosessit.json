@@ -1,0 +1,386 @@
+{
+  "lesson_id": "03-04",
+  "language": "fi",
+  "title": "Palaute, projektin tila ja ketterät prosessit",
+  "estimated_minutes": 30,
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "heading",
+      "text": "Tavoite",
+      "level": 2
+    },
+    {
+      "id": "b2",
+      "type": "paragraph",
+      "text": "Tämän oppitunnin jälkeen osaat antaa ja vastaanottaa palautetta rakentavasti myös vaikeissa tilanteissa. Osaat kertoa projektin tilasta, riippuvuuksista, riskeistä ja vaihtoehdoista sekä perustella priorisoinnin. Osaat käyttää Agile- ja Scrum-sanastoa tilanteissa etkä vain määritelminä. (SRC-0001#moduuli-21)"
+    },
+    {
+      "id": "b3",
+      "type": "paragraph",
+      "text": "Työelämän vaikeimmat keskustelut eivät yleensä johdu kielestä vaan sävystä. Kun sanot saman asian hyökkäävästi, vastaanottaja puolustautuu eikä kuule sisältöä. Kun sanot sen havaintona ja pyyntönä, yhteistyö säilyy."
+    },
+    {
+      "id": "b4",
+      "type": "heading",
+      "text": "Rakentava palaute",
+      "level": 2
+    },
+    {
+      "id": "b5",
+      "type": "paragraph",
+      "text": "Palaute etenee kolmessa vaiheessa: havainto, vaikutus ja pyyntö. Havainto on konkreettinen ja kuvattu ilman tulkintaa. Vaikutus kertoo, miksi asialla on merkitystä. Pyyntö kertoo, mitä toivot seuraavaksi."
+    },
+    {
+      "id": "b6",
+      "type": "table",
+      "headers": [
+        "Vaihe",
+        "Esimerkki",
+        "Vältä"
+      ],
+      "rows": [
+        [
+          "Havainto",
+          "I noticed the last two reports arrived after the deadline.",
+          "You are always late."
+        ],
+        [
+          "Vaikutus",
+          "This delayed the customer review.",
+          "You don’t care about the team."
+        ],
+        [
+          "Pyyntö",
+          "Could we agree on a check-in on Wednesday?",
+          "You must try harder."
+        ]
+      ]
+    },
+    {
+      "id": "b7",
+      "type": "paragraph",
+      "text": "Suora palaute ei ole sama kuin epäkohtelias palaute. Voit olla suora: `The current approach is not working, and we need to change it`. Tärkeintä on, että sanot havainnon, et luonnehdi henkilöä. `This approach is not working` arvioi työtä. `You are not working` arvioi ihmistä."
+    },
+    {
+      "id": "b8",
+      "type": "table",
+      "headers": [
+        "Suora ja hyökkäävä",
+        "Suora ja rakentava"
+      ],
+      "rows": [
+        [
+          "Your code is a mess.",
+          "The code is hard to review because the functions are very long."
+        ],
+        [
+          "You never listen.",
+          "I’m not sure my point came across. Could I explain it again?"
+        ],
+        [
+          "This is unacceptable.",
+          "This does not meet the agreed quality bar. Let’s discuss how to fix it."
+        ],
+        [
+          "You missed the deadline again.",
+          "The deadline slipped again. What support do you need?"
+        ]
+      ]
+    },
+    {
+      "id": "b9",
+      "type": "paragraph",
+      "text": "Palautteen vastaanottaminen on yhtä tärkeää. Kuuntele ensin loppuun, kysy tarkennus ja vastaa vasta sitten. Älä puolustaudu heti. `Thank you for telling me. Could you give me an example?` antaa sinulle aikaa ymmärtää ja osoittaa, että otat palautteen vakavasti."
+    },
+    {
+      "id": "b10",
+      "type": "heading",
+      "text": "Vaikeat tilanteet ja huolen ilmaisu",
+      "level": 2
+    },
+    {
+      "id": "b11",
+      "type": "paragraph",
+      "text": "Kun esität huolen, sido se työhön ja tavoitteeseen. Älä esitä sitä henkilökohtaisena arviona. `My concern is that the current scope will not fit the sprint` on ammatillinen huoli. `I don’t like this plan` on mielipide ilman perustelua."
+    },
+    {
+      "id": "b12",
+      "type": "table",
+      "headers": [
+        "Tilanne",
+        "Ilmaus",
+        "Seuraava askel"
+      ],
+      "rows": [
+        [
+          "Laatu ei vastaa sovittua",
+          "The delivery does not meet the agreed quality bar.",
+          "Agree on a correction plan."
+        ],
+        [
+          "Aikataulu on epärealistinen",
+          "I’m concerned that the timeline leaves no room for testing.",
+          "Re-estimate the scope."
+        ],
+        [
+          "Viestintä on epäselvää",
+          "I’m not sure I understand the decision. Could you clarify the rationale?",
+          "Document the decision."
+        ],
+        [
+          "Roolit ovat epäselvät",
+          "Who is responsible for the final approval?",
+          "Name an owner."
+        ],
+        [
+          "Odotukset eroavat",
+          "I think we have different expectations about the scope.",
+          "Write down the agreed scope."
+        ]
+      ]
+    },
+    {
+      "id": "b13",
+      "type": "paragraph",
+      "text": "Diplomaattisuus ei tarkoita asian pehmentämistä olemattomaksi. Se tarkoittaa, että jätät toiselle tilan korjata tilanne. `Could we agree on…?` on sekä kohtelias että sitova. Se olettaa, että ratkaisu löytyy yhdessä."
+    },
+    {
+      "id": "b14",
+      "type": "heading",
+      "text": "Projektin tila ja priorisointi",
+      "level": 2
+    },
+    {
+      "id": "b15",
+      "type": "paragraph",
+      "text": "Projektin tilannekuva vastaa neljään kysymykseen: missä ollaan, mikä on seuraava askel, mikä estää ja mitä päätöksiä tarvitaan. Pelkkä prosenttiluku ei riitä. `We are at 70 percent` ei kerro, onko jäljellä oleva työ helppoa vai vaikeaa."
+    },
+    {
+      "id": "b16",
+      "type": "table",
+      "headers": [
+        "Käsite",
+        "Merkitys",
+        "Esimerkki"
+      ],
+      "rows": [
+        [
+          "dependency",
+          "riippuvuus",
+          "The release depends on the identity team’s API."
+        ],
+        [
+          "risk",
+          "riski",
+          "The vendor may miss the integration deadline."
+        ],
+        [
+          "mitigation",
+          "lievennys",
+          "We can use a manual fallback for the first week."
+        ],
+        [
+          "scope",
+          "laajuus",
+          "The scope includes SSO but not SCIM."
+        ],
+        [
+          "trade-off",
+          "kompromissi",
+          "Faster delivery means less test coverage."
+        ],
+        [
+          "blocker",
+          "este",
+          "The missing certificate blocks the deployment."
+        ]
+      ]
+    },
+    {
+      "id": "b17",
+      "type": "paragraph",
+      "text": "Priorisointi on valintaa. Kun perustelet järjestyksen, kerro kriteeri: vaikutus asiakkaaseen, riski, kustannus vai riippuvuus. `This is the highest priority because it blocks the payment release` on perustelu. `This is important` ei ole."
+    },
+    {
+      "id": "b18",
+      "type": "table",
+      "headers": [
+        "Prioriteetti",
+        "Perustelu",
+        "Milloin valitaan"
+      ],
+      "rows": [
+        [
+          "Kriittinen",
+          "Estää julkaisun tai aiheuttaa tietoturvariskin",
+          "Aina ensin"
+        ],
+        [
+          "Korkea",
+          "Vaikuttaa suoraan asiakkaan ydintoimintoon",
+          "Jos kriittisiä ei ole"
+        ],
+        [
+          "Normaali",
+          "Parantaa laatua tai tehokkuutta",
+          "Kapasiteetin mukaan"
+        ],
+        [
+          "Matala",
+          "Kosmeettinen tai harvinainen",
+          "Siirretään tarvittaessa"
+        ]
+      ]
+    },
+    {
+      "id": "b19",
+      "type": "heading",
+      "text": "Ketterät prosessit käytännössä",
+      "level": 2
+    },
+    {
+      "id": "b20",
+      "type": "paragraph",
+      "text": "Scrum-sanasto on helppo opetella ulkoa, mutta vaikeampaa käyttää luontevasti. Tärkeintä on ymmärtää, mitä kukin tilaisuus tuottaa. Sprint planning tuottaa suunnitelman. Daily kertoo esteet. Retrospective tuottaa kokeilun. Refinement tarkentaa työjonoa."
+    },
+    {
+      "id": "b21",
+      "type": "table",
+      "headers": [
+        "Tilaisuus",
+        "Tarkoitus",
+        "Hyödyllinen ilmaus"
+      ],
+      "rows": [
+        [
+          "Sprint planning",
+          "Sopia sprintin tavoite ja työ",
+          "What is the sprint goal?"
+        ],
+        [
+          "Daily",
+          "Jakaa tilanne ja esteet",
+          "What is blocking you?"
+        ],
+        [
+          "Refinement",
+          "Tarkentaa backlogia",
+          "Is this small enough to estimate?"
+        ],
+        [
+          "Review",
+          "Näyttää tulos sidosryhmille",
+          "This is what we delivered."
+        ],
+        [
+          "Retrospective",
+          "Parantaa tapaa tehdä työtä",
+          "What should we try next sprint?"
+        ],
+        [
+          "Incident review",
+          "Löytää juurisyy",
+          "What was the root cause?"
+        ]
+      ]
+    },
+    {
+      "id": "b22",
+      "type": "paragraph",
+      "text": "Retrospektiivissä tärkeintä on sopia yhdestä konkreettisesta kokeilusta. `We should communicate better` ei ole kokeilu. `We will add a five-minute blocker round to every daily for two weeks` on kokeilu, jonka voi arvioida."
+    },
+    {
+      "id": "b23",
+      "type": "callout",
+      "text": "Palaute, riski ja retrospektiivi tarvitsevat aina seuraavan askeleen. Ilman omistajaa ja päivämäärää hyvä keskustelu unohtuu.",
+      "variant": "tip",
+      "title": "Muistisääntö"
+    },
+    {
+      "id": "b24",
+      "type": "heading",
+      "text": "Harjoitus",
+      "level": 2
+    },
+    {
+      "id": "b25",
+      "type": "paragraph",
+      "text": "Kirjoita kolme palautetta, jotka muutat rakentaviksi. Käytä jokaisessa havainto, vaikutus ja pyyntö. Älä käytä sanoja `always`, `never` tai `unacceptable` ilman konkreettista esimerkkiä."
+    },
+    {
+      "id": "b26",
+      "type": "paragraph",
+      "text": "Kirjoita sen jälkeen 150 sanan tilanneraportti projektista, joka on myöhässä. Kerro nykytila, syy, vaikutus, riski ja uusi suunnitelma. Käytä vähintään neljää oppitunnin käsitettä, kuten `dependency`, `mitigation`, `scope` ja `trade-off`."
+    },
+    {
+      "id": "b27",
+      "type": "paragraph",
+      "text": "Valmistele lopuksi retrospektiivin puheenvuoro: yksi asia, joka toimi, yksi asia, joka ei toiminut, ja yksi kokeilu seuraavalle sprintille. Perustele kokeilu yhdellä lauseella."
+    },
+    {
+      "id": "b28",
+      "type": "heading",
+      "text": "Työelämän sovellus",
+      "level": 2
+    },
+    {
+      "id": "b29",
+      "type": "paragraph",
+      "text": "Simuloi palautekeskustelu, jossa toimitus ei vastaa sovittua laatua. Aloita havainnolla, kerro vaikutus asiakkaaseen ja kysy, mitä tukea toinen tarvitsee. Älä syytä. Sovi korjaussuunnitelma, jossa on tekijä ja päivämäärä."
+    },
+    {
+      "id": "b30",
+      "type": "paragraph",
+      "text": "Pidä sen jälkeen lyhden tilannepäivitys, jossa nimeät yhden riippuvuuden, yhden riskin ja yhden lievennyksen (noin 180 sanaa). Kerro, mitä päätöstä tarvitset ja keneltä. Tämä harjoitus valmentaa B2-näytön priorisointia ja vaikean tilanteen käsittelyä. (SRC-0001#moduuli-22)"
+    },
+    {
+      "id": "b31",
+      "type": "heading",
+      "text": "Arviointikriteerit",
+      "level": 2
+    },
+    {
+      "id": "b32",
+      "type": "table",
+      "headers": [
+        "Kohde",
+        "Kriteeri",
+        "Sidottu oppitunnin tavoitteisiin"
+      ],
+      "rows": [
+        [
+          "Rakenne",
+          "Havainto, vaikutus, pyyntö",
+          "Rakentava palaute"
+        ],
+        [
+          "Sanasto",
+          "Riippuvuudet, riskit, lieventymät",
+          "Projektin tilan käsittely"
+        ],
+        [
+          "Viestintä",
+          "Huolen sitominen työhön",
+          "Kohtelias palaute"
+        ]
+      ]
+    },
+    {
+      "id": "b33",
+      "type": "heading",
+      "text": "Yhteenveto",
+      "level": 2
+    },
+    {
+      "id": "b34",
+      "type": "paragraph",
+      "text": "Rakentava palaute etenee havainnosta vaikutukseen ja pyyntöön. Huoli kannattaa sitoa työhön, ei henkilöön. Projektin tila kertoo, missä ollaan, mikä estää ja mitä päätetään. Priorisointi tarvitsee kriteerin. Ketterä prosessi tuottaa päätöksiä ja kokeiluja, ei vain kokouksia."
+    },
+    {
+      "id": "b35",
+      "type": "paragraph",
+      "text": "Seuraavassa oppitunnissa siirrymme tekniseen keskusteluun, tuotteeseen, asiakasviestintään ja B2-näyttöön."
+    }
+  ]
+}

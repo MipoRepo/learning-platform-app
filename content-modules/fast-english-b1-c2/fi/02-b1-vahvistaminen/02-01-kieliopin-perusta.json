@@ -1,0 +1,531 @@
+{
+  "lesson_id": "02-01",
+  "language": "fi",
+  "title": "B1:n kielioppi – aikamuodot, lauserakenne ja artikkelit",
+  "estimated_minutes": 30,
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "heading",
+      "text": "Tavoite",
+      "level": 2
+    },
+    {
+      "id": "b2",
+      "type": "paragraph",
+      "text": "Tämän oppitunnin jälkeen osaat valita aikamuodon sen mukaan, milloin ja miten tapahtuma sijoittuu aikaan. Osaat rakentaa selkeän englanninkielisen lauseen ja kappaleen, käyttää artikkeleita ja prepositioita tavallisimmissa tilanteissa sekä tunnistaa omat toistuvat virheesi. Tavoitteena on B1-tason varma perusta, jolle B2 ja C1 rakentuvat. (SRC-0001#moduuli-2)"
+    },
+    {
+      "id": "b3",
+      "type": "paragraph",
+      "text": "Kielioppi ei ole sääntölista, joka pitää muistaa ulkoa. Se on työkalu, jolla kerrot, tapahtuiko asia eilen, tapahtuuko se nyt vai onko se jo valmis. Kun valinta on tietoinen, kuulija ymmärtää sinut vähemmällä vaivalla."
+    },
+    {
+      "id": "b4",
+      "type": "heading",
+      "text": "Lähtötason kartoitus",
+      "level": 2
+    },
+    {
+      "id": "b5",
+      "type": "paragraph",
+      "text": "Aloita rehellisellä arviolla. Merkitse itsellesi, missä olet vahva ja missä tarvitset kertausta. Kartoitus ei ole koe, eikä sitä tarvitse näyttää kenellekään."
+    },
+    {
+      "id": "b6",
+      "type": "table",
+      "headers": [
+        "Osa-alue",
+        "Vahvuus",
+        "Kehityskohde",
+        "Konkreettinen näyttö"
+      ],
+      "rows": [
+        [
+          "Kuuntelu",
+          "Ymmärrän pääasian",
+          "En erota yksityiskohtia",
+          "Tiivistä lyhyt äänite (noin 250 sanaa) kolmella lauseella"
+        ],
+        [
+          "Lukeminen",
+          "Löydän avainsanat",
+          "En tunnista näkökulmaa",
+          "Kirjoita, kuka väittää ja millä perusteella"
+        ],
+        [
+          "Puhuminen",
+          "Selviän tutuista aiheista",
+          "Artikkelit ja aikamuodot",
+          "Äänitä lyhyt itsekuvaus (noin 150 sanaa)"
+        ],
+        [
+          "Kirjoittaminen",
+          "Saan viestin perille",
+          "Sidosteisuus ja rekisteri",
+          "Kirjoita 150 sanan sähköposti"
+        ],
+        [
+          "Kielioppi",
+          "Perusrakenteet",
+          "Perfect ja passiivi",
+          "Muunna 10 lausetta aikamuodosta toiseen"
+        ],
+        [
+          "Sanasto",
+          "Arkisanasto",
+          "Työelämän kollokaatiot",
+          "Kirjaa 10 ilmausta käyttöyhteyksineen"
+        ]
+      ]
+    },
+    {
+      "id": "b7",
+      "type": "heading",
+      "text": "Aikamuodot ja niiden merkitys",
+      "level": 2
+    },
+    {
+      "id": "b8",
+      "type": "paragraph",
+      "text": "Englannin aikamuoto kertoo enemmän kuin pelkän ajan. Se kertoo myös, onko toiminta valmis, jatkuva vai toistuva. Vertaa kahta lausetta: `I write reports` tarkoittaa, että kirjoitat raportteja toistuvasti, kun taas `I am writing a report` tarkoittaa, että kirjoitat sitä juuri nyt."
+    },
+    {
+      "id": "b9",
+      "type": "table",
+      "headers": [
+        "Aikamuoto",
+        "Käyttö",
+        "Esimerkki",
+        "Suomennos"
+      ],
+      "rows": [
+        [
+          "Present simple",
+          "Toistuva tapa, pysyvä tilanne",
+          "I usually start at nine.",
+          "Aloitan yleensä yhdeksältä."
+        ],
+        [
+          "Present continuous",
+          "Juuri nyt, väliaikainen",
+          "I am testing the new build.",
+          "Testaan parhaillaan uutta buildia."
+        ],
+        [
+          "Past simple",
+          "Päättynyt tapahtuma",
+          "We released version 2.1 yesterday.",
+          "Julkaisimme version 2.1 eilen."
+        ],
+        [
+          "Past continuous",
+          "Tausta menneisyydessä",
+          "I was reviewing the logs when it crashed.",
+          "Olin katsomassa lokeja, kun se kaatui."
+        ],
+        [
+          "Present perfect",
+          "Yhteys nykyhetkeen, kokemus",
+          "I have already fixed the bug.",
+          "Olen jo korjannut bugin."
+        ],
+        [
+          "Present perfect continuous",
+          "Kestänyt toiminta, näkyvä seuraus",
+          "I have been debugging since morning.",
+          "Olen debugannut aamusta asti."
+        ],
+        [
+          "Future with will",
+          "Päätös, lupaus, ennuste",
+          "I will send the summary today.",
+          "Lähetän yhteenvedon tänään."
+        ],
+        [
+          "Future with going to",
+          "Suunnitelma, aikomus",
+          "We are going to refactor the module.",
+          "Aiomme refaktoroida moduulin."
+        ]
+      ]
+    },
+    {
+      "id": "b10",
+      "type": "paragraph",
+      "text": "Perfect ei kerro pelkästään menneisyydestä. Se kertoo, että menneisyyden tapahtumalla on merkitys nyt. Siksi `I have fixed the bug` sopii tilanteeseen, jossa bugi on nyt korjattu ja voit jatkaa. `I fixed the bug yesterday` taas kertoo vain eilisestä tapahtumasta."
+    },
+    {
+      "id": "b11",
+      "type": "heading",
+      "text": "Lauseen ja kappaleen rakenne",
+      "level": 2
+    },
+    {
+      "id": "b12",
+      "type": "paragraph",
+      "text": "Englannin väitelauseen perusjärjestys on subjekti, verbi, objekti. Kun lauseessa on useita määreitä, järjestys on yleensä tapa, paikka ja aika: `We deployed the fix to production yesterday`. Suomen kielestä poiketen aikamääre tulee yleensä lauseen loppuun, ei alkuun."
+    },
+    {
+      "id": "b13",
+      "type": "table",
+      "headers": [
+        "Rakenne",
+        "Esimerkki",
+        "Huomio"
+      ],
+      "rows": [
+        [
+          "Väitelause",
+          "The team updated the documentation.",
+          "Subjekti + verbi + objekti"
+        ],
+        [
+          "Kysymys",
+          "Did the team update the documentation?",
+          "Apuverbi siirtyy alkuun"
+        ],
+        [
+          "Sivulause",
+          "I think that the plan is realistic.",
+          "`That` voidaan jättää pois puhekielessä"
+        ],
+        [
+          "Relatiivilause",
+          "The bug, which affected login, is fixed.",
+          "`Which` viittaa koko edelliseen asiaan"
+        ],
+        [
+          "Syy-seuraus",
+          "The build failed because the token expired.",
+          "`Because` + täydellinen lause"
+        ],
+        [
+          "Myönnytys",
+          "Although the build failed, we met the deadline.",
+          "`Although` + täydellinen lause"
+        ]
+      ]
+    },
+    {
+      "id": "b14",
+      "type": "paragraph",
+      "text": "Kappale syntyy, kun lauseet liittyvät toisiinsa. Käytä sidossanoja näyttämään, miten ajatukset etenevät. `First`, `then` ja `finally` kertovat järjestyksestä. `However` kertoo vastakohdasta. `Therefore` kertoo seurauksesta. `In addition` lisää uuden kohdan."
+    },
+    {
+      "id": "b15",
+      "type": "table",
+      "headers": [
+        "Sidossana",
+        "Merkitys",
+        "Esimerkki"
+      ],
+      "rows": [
+        [
+          "however",
+          "kuitenkin",
+          "The fix was small; however, its impact was large."
+        ],
+        [
+          "therefore",
+          "siksi",
+          "The API changed; therefore, we updated the client."
+        ],
+        [
+          "although",
+          "vaikka",
+          "Although the test passed, we found a regression."
+        ],
+        [
+          "unless",
+          "ellei",
+          "We will ship on Friday unless testing finds a blocker."
+        ],
+        [
+          "in addition",
+          "lisäksi",
+          "In addition, we documented the workaround."
+        ]
+      ]
+    },
+    {
+      "id": "b16",
+      "type": "heading",
+      "text": "Artikkelit, määrät ja prepositiot",
+      "level": 2
+    },
+    {
+      "id": "b17",
+      "type": "paragraph",
+      "text": "Suomen kielessä ei ole artikkeleita, joten ne ovat yksi yleisimmistä virhekohdista. `A` ja `an` tarkoittavat yhtä, uutta tai määrittelemätöntä asiaa. `The` tarkoittaa tunnettua tai aiemmin mainittua asiaa. Nollatartikkeliä käytetään monikollisten ja abstraktien asioiden kanssa."
+    },
+    {
+      "id": "b18",
+      "type": "table",
+      "headers": [
+        "Sääntö",
+        "Esimerkki",
+        "Tyypillinen virhe"
+      ],
+      "rows": [
+        [
+          "Ensimmäinen maininta",
+          "We need a developer.",
+          "We need developer."
+        ],
+        [
+          "Uusi tunnettu asia",
+          "The developer is on holiday.",
+          "A developer is on holiday."
+        ],
+        [
+          "Ainutlaatuinen asia",
+          "The production environment is down.",
+          "Production environment is down."
+        ],
+        [
+          "Monikko yleisesti",
+          "Developers need clear requirements.",
+          "The developers need clear requirements."
+        ],
+        [
+          "Abstrakti asia",
+          "Information is missing.",
+          "An information is missing."
+        ],
+        [
+          "Laskematon määrä",
+          "We need more information.",
+          "We need more informations."
+        ]
+      ]
+    },
+    {
+      "id": "b19",
+      "type": "paragraph",
+      "text": "Prepositiot kannattaa opetella kokonaisina ilmauksina, ei irrallaan. Et voi päätellä suomesta, käytetäänkö `in`, `on` vai `at`. Siksi kirjaa aina koko yhteys: `responsible for`, `interested in`, `depend on`, `arrive at` ja `work on`."
+    },
+    {
+      "id": "b20",
+      "type": "table",
+      "headers": [
+        "Ilmaus",
+        "Oikea muoto",
+        "Väärä muoto"
+      ],
+      "rows": [
+        [
+          "Vastuussa",
+          "responsible for the release",
+          "responsible of the release"
+        ],
+        [
+          "Kiinnostunut",
+          "interested in the topic",
+          "interested on the topic"
+        ],
+        [
+          "Riippuu",
+          "it depends on the context",
+          "it depends of the context"
+        ],
+        [
+          "Saapua",
+          "arrive at the office",
+          "arrive to the office"
+        ],
+        [
+          "Työskennellä",
+          "work on a feature",
+          "work in a feature"
+        ],
+        [
+          "Kappale tietoa",
+          "a piece of information",
+          "a piece of informations"
+        ]
+      ]
+    },
+    {
+      "id": "b21",
+      "type": "callout",
+      "text": "Älä käytä `the`-artikkelia silloin, kun puhut asiasta yleisesti. `I like coffee` on oikein, `I like the coffee` tarkoittaa tiettyä kahvia. Sama sääntö koskee usein myös sanoja `information`, `advice` ja `feedback`: ne ovat laskemattomia, eivätkä ne ota monikkoa.",
+      "variant": "warning",
+      "title": "Yleisin suomenkielisen oppijan virhe"
+    },
+    {
+      "id": "b22",
+      "type": "heading",
+      "text": "Used to ja would",
+      "level": 2
+    },
+    {
+      "id": "b23",
+      "type": "paragraph",
+      "text": "Used to kuvaa menneessä toistuvaa tilannetta, joka ei enää ole voimassa: `I used to take the bus to work`. Would kuvaa samaa, mutta sopii erityisen hyvin tarinalliseen kerronnassa: `Every morning, he would arrive early and make coffee`."
+    },
+    {
+      "id": "b24",
+      "type": "table",
+      "headers": [
+        "Rakenne",
+        "Muodostus",
+        "Esimerkki"
+      ],
+      "rows": [
+        [
+          "Used to",
+          "used to + verbi",
+          "We used to deploy manually."
+        ],
+        [
+          "Would",
+          "would + verbi",
+          "Before automation, we would deploy manually every Friday."
+        ],
+        [
+          "Virhe",
+          "~~I used to going~~",
+          "I used to go to the gym. (infinitiivi, ei -ing-muotoa)"
+        ]
+      ]
+    },
+    {
+      "id": "b25",
+      "type": "heading",
+      "text": "Harjoitus",
+      "level": 2
+    },
+    {
+      "id": "b26",
+      "type": "paragraph",
+      "text": "Kirjoita 180–220 sanan kuvaus omasta työpäivästäsi englanniksi. Käytä vähintään kuutta eri aikamuotoa ja merkitse ne alleviivaamalla tai lihavoimalla. Kerro, mitä teet yleensä, mitä teit eilen, mitä olet saanut valmiiksi ja mitä aiot tehdä huomenna."
+    },
+    {
+      "id": "b27",
+      "type": "paragraph",
+      "text": "Muunna sen jälkeen seuraavat kymmenen lausetta niin, että merkitys muuttuu tarkoituksenmukaisesti. Esimerkiksi `I write the report` voidaan muuttaa muotoon `I am writing the report` tai `I have written the report`. Selitä jokaisen muutoksen kohdalla, mitä uusi muoto kertoo ajasta tai tilanteesta."
+    },
+    {
+      "id": "b28",
+      "type": "table",
+      "headers": [
+        "Alkuperäinen lause",
+        "Muutettava muoto"
+      ],
+      "rows": [
+        [
+          "We test the feature.",
+          "Present continuous"
+        ],
+        [
+          "The build fails.",
+          "Past simple"
+        ],
+        [
+          "I review the code.",
+          "Present perfect"
+        ],
+        [
+          "They deploy the service.",
+          "Past continuous"
+        ],
+        [
+          "She fixes the bug.",
+          "Future with going to"
+        ],
+        [
+          "We discuss the risk.",
+          "Present perfect continuous"
+        ],
+        [
+          "The client asks a question.",
+          "Past simple"
+        ],
+        [
+          "The team plans the sprint.",
+          "Future with will"
+        ],
+        [
+          "I write the summary.",
+          "Present perfect"
+        ],
+        [
+          "The tests pass.",
+          "Past simple"
+        ]
+      ]
+    },
+    {
+      "id": "b29",
+      "type": "heading",
+      "text": "Työelämän sovellus",
+      "level": 2
+    },
+    {
+      "id": "b30",
+      "type": "paragraph",
+      "text": "Pidä seuraavan sprintin alussa lyhyt tilannepäivitys englanniksi (noin 180 sanaa). Kerro kolme asiaa: mitä teit edellisessä sprintissä, mitä teet nyt ja mitä olet saanut valmiiksi. Käytä rakennetta `I worked on…`, `I am currently…` ja `I have already…`."
+    },
+    {
+      "id": "b31",
+      "type": "paragraph",
+      "text": "Kirjoita sen jälkeen sama päivitys sähköpostiksi. Tiivistä puhe noin 80 sanaan ja käytä vähintään kolmea sidossanaa. Vertaa puhetta ja sähköpostia: kumpi oli selkeämpi ja miksi. Tämä harjoitus valmentaa B1-näyttöä, jossa arvioidaan sekä suullista että kirjallista viestintää. (SRC-0001#moduuli-12)"
+    },
+    {
+      "id": "b32",
+      "type": "heading",
+      "text": "Arviointikriteerit",
+      "level": 2
+    },
+    {
+      "id": "b33",
+      "type": "table",
+      "headers": [
+        "Kohde",
+        "Kriteeri",
+        "Sidottu oppitunnin tavoitteisiin"
+      ],
+      "rows": [
+        [
+          "Rakenne",
+          "Käytä oikeaa aikamuotoa kuvatulle tilanteelle",
+          "Kyky valita puhuttuun tilanteeseen sopiva muoto"
+        ],
+        [
+          "Sanasto",
+          "Käytä arkisanastoa ja työelämän kokonaisuuksia",
+          "Oikea sanavalinta kontekstissa"
+        ],
+        [
+          "Viestintä",
+          "Kerro yleisiä toimista, eilistä ja tulevaisuutta",
+          "Selkeä ja ymmärrettävä viesti"
+        ]
+      ]
+    },
+    {
+      "id": "b34",
+      "type": "heading",
+      "text": "Yhteenveto",
+      "level": 2
+    },
+    {
+      "id": "b35",
+      "type": "paragraph",
+      "text": "Aikamuoto valitaan sen mukaan, mitä haluat sanoa ajasta ja tilanteesta. Perfect yhdistää menneen nykyhetkeen, continuous korostaa jatkuvuutta ja future-muodot erottavat päätöksen suunnitelmasta. Rakenna lause subjektista, verbistä ja objektista, ja liitä kappaleet sidossanoilla. Artikkelit ja prepositiot opitaan kokonaisina ilmauksina."
+    },
+    {
+      "id": "b36",
+      "type": "paragraph",
+      "text": "Muista kolme asiaa: valitse aikamuoto merkityksen mukaan, kirjoita prepositio ja artikkeli aina sanan yhteyteen ja lue oma teksti ääneen ennen palautusta. Seuraavassa oppitunnissa siirrymme modaalisuuteen, ehdollisiin rakenteisiin ja arjen keskustelutilanteisiin."
+    },
+    {
+      "id": "b37",
+      "type": "callout",
+      "text": "Kertaa tämän oppitunnin aikamuodot, lauserakenteet, artikkelit ja prepositiot [kielioppikirjan luvuista 1–14](../kielioppi/index.md). Kirjassa on säännöt, esimerkit, tavalliset virheet ja harjoitukset vastausavaimineen.",
+      "variant": "tip",
+      "title": "Kielioppikirja"
+    }
+  ]
+}

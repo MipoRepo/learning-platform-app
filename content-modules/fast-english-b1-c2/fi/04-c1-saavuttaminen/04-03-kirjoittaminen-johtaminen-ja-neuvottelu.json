@@ -1,0 +1,342 @@
+{
+  "lesson_id": "04-03",
+  "language": "fi",
+  "title": "C1-kirjoittaminen, muutosviestintä ja neuvottelu",
+  "estimated_minutes": 30,
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "heading",
+      "text": "Tavoite",
+      "level": 2
+    },
+    {
+      "id": "b2",
+      "type": "paragraph",
+      "text": "Tämän oppitunnin jälkeen osaat kirjoittaa täsmällisen ja hyvin jäsennellyn C1-tason tekstin, kuten päätösmuistion tai strategisen ehdotuksen. Osaat viestiä muutoksesta niin, että kuulija ymmärtää syyn, vaikutuksen ja seuraavan askeleen. Osaat myös neuvotella intressien pohjalta, käsitellä vastustusta ja säilyttää yhteistyösuhteen. (SRC-0001#moduuli-34)"
+    },
+    {
+      "id": "b3",
+      "type": "paragraph",
+      "text": "Johtaminen on kieltä. Muutos epäonnistuu usein siksi, että sen syytä ei selitetä ymmärrettävästi. Neuvottelu epäonnistuu siksi, että osapuolet neuvottelevat kannoista eivätkä tarpeista. C1-tasolla sinun pitää hallita sekä kirjallinen että suullinen vaikuttaminen."
+    },
+    {
+      "id": "b4",
+      "type": "heading",
+      "text": "C1-kirjoittaminen",
+      "level": 2
+    },
+    {
+      "id": "b5",
+      "type": "paragraph",
+      "text": "C1-teksti on tiivis, täsmällinen ja lukijalle suunnattu. Se ei näytä kaikkea, mitä tiedät, vaan sen, mitä lukijan pitää tietää päättääkseen. Päätösmuistio on hyvä esimerkki: se alkaa päätöksellä, perustelee sen ja kertoo seuraukset."
+    },
+    {
+      "id": "b6",
+      "type": "table",
+      "headers": [
+        "Osa",
+        "Tehtävä",
+        "Esimerkki"
+      ],
+      "rows": [
+        [
+          "Executive summary",
+          "Tiivistää päätöksen ja suosituksen",
+          "We recommend a phased migration starting in Q2."
+        ],
+        [
+          "Tausta",
+          "Kertoo miksi päätös tarvitaan",
+          "Release lead time has doubled in six months."
+        ],
+        [
+          "Vaihtoehdot",
+          "Esittää realistiset vaihtoehdot",
+          "Full rewrite, phased migration or no change."
+        ],
+        [
+          "Arvio",
+          "Vertaa kustannusta, riskiä ja hyötyä",
+          "Phased migration balances risk and delivery speed."
+        ],
+        [
+          "Suositus",
+          "Kertoo selkeän kannan",
+          "We recommend the phased migration."
+        ],
+        [
+          "Seuraukset",
+          "Kertoo vaikutuksen ja seuraavan askeleen",
+          "Two teams will need temporary capacity in Q2."
+        ]
+      ]
+    },
+    {
+      "id": "b7",
+      "type": "paragraph",
+      "text": "Tiiviys syntyy siitä, että poistat toiston ja tarkennat väitteet. `The system is quite slow and does not work very well` on epämääräinen. `The checkout API responds in 1.8 seconds at the 95th percentile` on täsmällinen. Mittari tekee väitteestä tarkistettavan."
+    },
+    {
+      "id": "b8",
+      "type": "table",
+      "headers": [
+        "Epämääräinen",
+        "Täsmällinen"
+      ],
+      "rows": [
+        [
+          "We have many issues.",
+          "We have three open P1 incidents."
+        ],
+        [
+          "The team is busy.",
+          "The team has 20 percent unplanned work this sprint."
+        ],
+        [
+          "Customers are unhappy.",
+          "Support tickets about checkout increased by 30 percent."
+        ],
+        [
+          "The release was late.",
+          "The release slipped by four working days."
+        ],
+        [
+          "It will take some time.",
+          "The migration will take two sprints."
+        ]
+      ]
+    },
+    {
+      "id": "b9",
+      "type": "heading",
+      "text": "Muutosviestintä",
+      "level": 2
+    },
+    {
+      "id": "b10",
+      "type": "paragraph",
+      "text": "Muutosviesti vastaa neljään kysymykseen: miksi muutos tehdään, mitä muuttuu, mitä ei vielä tiedetä ja miten edetään. Jos yksikin puuttuu, kuulija täyttää aukon omalla tulkinnallaan, usein negatiivisella."
+    },
+    {
+      "id": "b11",
+      "type": "table",
+      "headers": [
+        "Kysymys",
+        "Mitä kerrot",
+        "Esimerkki"
+      ],
+      "rows": [
+        [
+          "Miksi?",
+          "Syy ja hyöty",
+          "We need to reduce release risk before the peak season."
+        ],
+        [
+          "Mitä muuttuu?",
+          "Konkreettinen vaikutus",
+          "Two teams will move to a shared release train."
+        ],
+        [
+          "Mitä ei tiedetä?",
+          "Rehellinen epävarmuus",
+          "The exact schedule will be confirmed in two weeks."
+        ],
+        [
+          "Miten edetään?",
+          "Seuraava askel ja tuki",
+          "We will hold a Q&A on Thursday and publish a FAQ."
+        ]
+      ]
+    },
+    {
+      "id": "b12",
+      "type": "paragraph",
+      "text": "Epävarmuuden myöntäminen ei heikennä johtajuutta. Se vahvistaa luottamusta, jos samalla kerrot, miten asia selvitetään. `We don’t know yet, but we will decide by Friday` on parempi kuin tekaistu varmuus. Ihmiset sietävät epävarmuutta, jos he tietävät, milloin tietoa tulee."
+    },
+    {
+      "id": "b13",
+      "type": "table",
+      "headers": [
+        "Heikko muutosviesti",
+        "Vahva muutosviesti"
+      ],
+      "rows": [
+        [
+          "We are reorganising to improve efficiency.",
+          "We are combining two teams to reduce handoffs in the release process."
+        ],
+        [
+          "There will be some changes.",
+          "The release schedule will move from weekly to biweekly."
+        ],
+        [
+          "We will share more later.",
+          "We will share the final plan on 15 May."
+        ],
+        [
+          "This will be good for everyone.",
+          "This reduces risk, but it will require temporary extra work."
+        ]
+      ]
+    },
+    {
+      "id": "b14",
+      "type": "paragraph",
+      "text": "Fasilitointi on muutosviestinnän jatke. Hyvä fasilitaattori ei kerro vastausta vaan auttaa ryhmää löytämään sen. Hän kysyy, tiivistää ja varmistaa, että jokainen on tullut kuulluksi. `What would success look like for you?` avaa keskustelun. `Let me check that I understood you correctly` estää väärinymmärryksen."
+    },
+    {
+      "id": "b15",
+      "type": "heading",
+      "text": "Neuvottelu ja konfliktinratkaisu",
+      "level": 2
+    },
+    {
+      "id": "b16",
+      "type": "paragraph",
+      "text": "Neuvottelussa on kaksi tasoa: kanta ja intressi. Kanta on se, mitä osapuoli sanoo haluavansa. Intressi on se, miksi hän haluaa sen. `We need the feature by June` on kanta. `We need to show progress to the board in June` on intressi. Intressin löytäminen avaa ratkaisuja, joita kanta ei paljasta."
+    },
+    {
+      "id": "b17",
+      "type": "table",
+      "headers": [
+        "Kanta",
+        "Mahdollinen intressi",
+        "Ratkaisu"
+      ],
+      "rows": [
+        [
+          "We need the full feature by June.",
+          "Näyttää edistymistä hallitukselle",
+          "Toimita ydintoiminto kesäkuussa, loput myöhemmin"
+        ],
+        [
+          "We cannot change the scope.",
+          "Pelko aikataulun pettämisestä",
+          "Sovi kiinteä vaiheistus ja välitavoitteet"
+        ],
+        [
+          "We need more testing.",
+          "Laatuvastuu ja maineriski",
+          "Rajaa julkaisua ja lisää automaatiota"
+        ],
+        [
+          "We need a lower price.",
+          "Budjettirajoite",
+          "Muuta laajuutta tai maksuaikataulua"
+        ]
+      ]
+    },
+    {
+      "id": "b18",
+      "type": "paragraph",
+      "text": "Neuvottelijan tärkein taito on kysyminen. `What would make this work for you?` ja `What is the consequence if we don’t decide today?` paljastavat prioriteetit. Älä hyväksy ensimmäistä ehdotusta, mutta älä myöskään torju sitä. `I can work with that if we adjust the timeline` pitää keskustelun liikkeessä."
+    },
+    {
+      "id": "b19",
+      "type": "table",
+      "headers": [
+        "Vaihe",
+        "Ilmaus",
+        "Tarkoitus"
+      ],
+      "rows": [
+        [
+          "Avaa",
+          "What would a good outcome look like for you?",
+          "Selvitä intressi"
+        ],
+        [
+          "Rajaa",
+          "What is non-negotiable?",
+          "Tunnista rajat"
+        ],
+        [
+          "Tarjoa",
+          "We could offer X in exchange for Y.",
+          "Luo vaihtokauppa"
+        ],
+        [
+          "Testaa",
+          "How would that work for your team?",
+          "Varmista realistisuus"
+        ],
+        [
+          "Myönnä",
+          "I can accept that if…",
+          "Jousta ehdollisesti"
+        ],
+        [
+          "Sulje",
+          "Let’s confirm what we agreed.",
+          "Kirjaa lopputulos"
+        ]
+      ]
+    },
+    {
+      "id": "b20",
+      "type": "paragraph",
+      "text": "Konfliktinratkaisussa tavoite ei ole voitto vaan toimiva ratkaisu. Jos toinen osapuoli kokee häviävänsä, sopimus ei kestä. Siksi hyvä neuvottelija etsii ratkaisun, jossa molemmat voivat perustella lopputuloksen omalle yhteisölleen."
+    },
+    {
+      "id": "b21",
+      "type": "callout",
+      "text": "Älä neuvottele vain kannoista. Jos molemmat toistavat vaatimuksiaan, keskustelu jumittuu. Kysy `miksi` ja `mitä seuraa, jos emme sovi`. Se avaa intressit ja mahdollistaa kompromissin.",
+      "variant": "warning",
+      "title": "Yleinen virhe"
+    },
+    {
+      "id": "b22",
+      "type": "heading",
+      "text": "Harjoitus",
+      "level": 2
+    },
+    {
+      "id": "b23",
+      "type": "paragraph",
+      "text": "Kirjoita 250–300 sanan päätösmuistio, jossa on tiivistelmä, tausta, kaksi vaihtoehtoa, arvio, suositus ja seuraukset. Käytä vähintään kolmea täsmällistä mittaria. Vältä sanoja `quite`, `many` ja `some` ilman lukua tai rajausta."
+    },
+    {
+      "id": "b24",
+      "type": "paragraph",
+      "text": "Kirjoita sen jälkeen muutosviestin runko: miksi, mitä muuttuu, mitä ei tiedetä ja miten edetään. Pidä se 150 sanassa. Lue se ääneen ja tarkista, kuulostaako se rehelliseltä vai kierrätetyltä."
+    },
+    {
+      "id": "b25",
+      "type": "paragraph",
+      "text": "Valmistele lopuksi neuvottelu, jossa vastapuoli vaatii laajempaa toimitusta kuin aikataulu sallii. Kirjoita itsellesi kolme kysymystä intressien selvittämiseksi ja kaksi mahdollista vaihtokauppaa. Älä kirjoita valmista vastausta."
+    },
+    {
+      "id": "b26",
+      "type": "heading",
+      "text": "Työelämän sovellus",
+      "level": 2
+    },
+    {
+      "id": "b27",
+      "type": "paragraph",
+      "text": "Pidä 4 minuutin muutospuhe tiimille. Kerro, miksi prioriteetit muuttuvat, mitä se tarkoittaa jokaisen työlle ja mitä ei vielä tiedetä. Vastaa sen jälkeen kolmeen vaikeaan kysymykseen: `Does this affect our jobs?`, `Why now?` ja `What if the plan fails?`."
+    },
+    {
+      "id": "b28",
+      "type": "paragraph",
+      "text": "Vastaa rehellisesti etkä lupaa enempää kuin voit. Jos et tiedä, kerro, milloin ja miten selvität. Tämä harjoitus valmentaa C1-näytön johtotason viestintää ja muutoksen käsittelyä. (SRC-0001#moduuli-35)"
+    },
+    {
+      "id": "b29",
+      "type": "heading",
+      "text": "Yhteenveto",
+      "level": 2
+    },
+    {
+      "id": "b30",
+      "type": "paragraph",
+      "text": "C1-kirjoittaminen on tiivistä ja lukijalähtöistä. Päätösmuistio alkaa päätöksellä ja päättyy seurauksiin. Muutosviesti kertoo syyn, vaikutuksen, epävarmuuden ja seuraavan askeleen. Neuvottelussa etsitään intressejä, ei vain kantoja. Konfliktin tavoite on toimiva ratkaisu, joka kestää molempien arvioinnin."
+    },
+    {
+      "id": "b31",
+      "type": "paragraph",
+      "text": "Seuraavassa oppitunnissa käsittelemme teknistä strategiaa, arkkitehtuuria ja tuotejohtamista."
+    }
+  ]
+}

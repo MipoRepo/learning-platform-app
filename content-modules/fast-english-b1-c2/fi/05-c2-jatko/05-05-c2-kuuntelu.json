@@ -1,0 +1,67 @@
+{
+  "lesson_id": "05-05",
+  "language": "fi",
+  "title": "C2-kuuntelu ja ymmärtäminen",
+  "estimated_minutes": 30,
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "paragraph",
+      "text": "(Lähde: SRC-0014, SRC-0016)"
+    },
+    {
+      "id": "b2",
+      "type": "heading",
+      "text": "Tavoite",
+      "level": 2
+    },
+    {
+      "id": "b3",
+      "type": "paragraph",
+      "text": "Tämän oppitunnin jälkeen osaat kuulla nopeaa, monimuotoista puhetta ja ymmärtää implisiittisia viestejä ilman vaivaa. Osaat erottaa havainnot, oletukset ja vahvistamat hypoteesit. (SRC-0014, SRC-0016)"
+    },
+    {
+      "id": "b4",
+      "type": "heading",
+      "text": "Selitys",
+      "level": 2
+    },
+    {
+      "id": "b5",
+      "type": "paragraph",
+      "text": "C2-kuuntelu edellyttää joustavaa koristamista. Keskimäärin ajattele havainto, merkitys ja seuraava askel. Älä tulkaa virheitä todellisiksi tilanteista, joita ei ole vielä varmistettu."
+    },
+    {
+      "id": "b6",
+      "type": "heading",
+      "text": "Esimerkkejä kuuntelusta",
+      "level": 2
+    },
+    {
+      "id": "b7",
+      "type": "paragraph",
+      "text": "**Harjoitus 1: Nopea puhe** Ymmärtää ilmaisujen merkitykset ilman pidennystä. Kuuntele ääni- tai tekstitiedoston kertomus ja kuuntele sen kerran."
+    },
+    {
+      "id": "b8",
+      "type": "paragraph",
+      "text": "**Harjoitus 2: Implisiittinen viesti** Tunnista tärkeimmät viesti ja varoit epävarmuudesta. Valitse ääni- tai tekstitiedoston kertomus ja kuuntele sen kerran."
+    },
+    {
+      "id": "b9",
+      "type": "paragraph",
+      "text": "**Harjoitus 3: Eritaseminen** Erota havainnot ja oletukset. Kirjoita muistiinpanot yhdestä toisistaan erottuvista merkityksistä ja tehtävästä (havainnot / oletus / vahvistettu)."
+    },
+    {
+      "id": "b10",
+      "type": "heading",
+      "text": "Yhteenveto",
+      "level": 2
+    },
+    {
+      "id": "b11",
+      "type": "paragraph",
+      "text": "C2-kuuntelu vaatii joustavaa koristamista ja erottamista havainnoista, oletuksista ja vahvistamattumisista. Keskimäärin ajattele havainto, merkitys ja seuraava askel."
+    }
+  ]
+}

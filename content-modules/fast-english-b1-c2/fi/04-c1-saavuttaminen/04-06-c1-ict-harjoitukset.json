@@ -1,0 +1,188 @@
+{
+  "lesson_id": "04-06",
+  "language": "fi",
+  "title": "C1 ICT-harjoitukset",
+  "estimated_minutes": 30,
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "paragraph",
+      "text": "(Lähde: SRC-0008, SRC-0009, SRC-0010, SRC-0011)"
+    },
+    {
+      "id": "b2",
+      "type": "heading",
+      "text": "Tavoite",
+      "level": 2
+    },
+    {
+      "id": "b3",
+      "type": "paragraph",
+      "text": "Tämän oppitunnin jälkeen osaat kuvata teknisiä ja ammatillisia tilanteita C1-tasoisesti englanniksi. Osaat perustella valintoja, tuottaa selkeää dokumentaatiota ja osallistua sujuvasti vaativissa kokouksissa. Osaat myös käyttää raportointia ja perustelutaitoa vaativissa tilanteissa. (SRC-0008, SRC-0009, SRC-0010, SRC-0011)"
+    },
+    {
+      "id": "b4",
+      "type": "heading",
+      "text": "Selitys",
+      "level": 2
+    },
+    {
+      "id": "b5",
+      "type": "paragraph",
+      "text": "C1-tason ICT-harjoitukset perustuvat lähteiden ohjeisiin: keskity perusteluun, selkeään rakennetta ja kohderyhmän huomioimiseen. Tehtävät tehdään ilman käännösohjelmaa, käyttäen sanakirjaa yksittäisten sanojen tarkistamiseen. Vertaa lopuksi tuotoksesi mallivastauksiin ymmärtääksesi omia vahvuuksiasi ja kehityskohteitasi. C1-tasolla kieli on oltava täsmällistä, vivahteikasta ja tilanteeseen sopivaa."
+    },
+    {
+      "id": "b6",
+      "type": "heading",
+      "text": "Esimerkit",
+      "level": 2
+    },
+    {
+      "id": "b7",
+      "type": "table",
+      "headers": [
+        "Esimerkki",
+        "Kuvaus"
+      ],
+      "rows": [
+        [
+          "\"Kahden ratkaisun vertailu\"",
+          "Vertaa kahta ratkaisua hyöty/haittapainotteisesti."
+        ],
+        [
+          "\"Tekninen raportti\"",
+          "Kirjoita lyhyt tekninen raportti: ongelma → analyysi → ratkaisu → seuranta."
+        ],
+        [
+          "\"Sähköpostiketju\"",
+          "Kirjoita 3–5 viestin sähköpostiketju: ongelma → ehdotus → neuvottelu → päätös."
+        ],
+        [
+          "\"C1-kielioppi käytännössä\"",
+          "Käytä mixed conditionals, cleft sentences ja inversion for emphasis -rakenteita."
+        ]
+      ]
+    },
+    {
+      "id": "b8",
+      "type": "heading",
+      "text": "Harjoitus",
+      "level": 2
+    },
+    {
+      "id": "b9",
+      "type": "paragraph",
+      "text": "Valitse aihe, johon liittyy ohjelmistotuotanto tai ICT-työelämä, ja kirjoita kaksi C1-tasoista tekstiä:"
+    },
+    {
+      "id": "b10",
+      "type": "table",
+      "headers": [
+        "Teksti",
+        "Tehtävä"
+      ],
+      "rows": [
+        [
+          "Tekninen raportti",
+          "Kirjoita 200–300 sanan raportti, jossa kuvataan ongelma, analyysi ja ratkaisu."
+        ],
+        [
+          "Sähköpostiketju",
+          "Kirjoita 3–5 viestiä, jotka kuvaavat työtilannetta alusta loppuun (alustus, ehdotus, neuvottelu, päätös)."
+        ]
+      ]
+    },
+    {
+      "id": "b11",
+      "type": "paragraph",
+      "text": "Vertaa tuotoksiasi mallivastauksiin ja merkitse, mitkä C1-kielioppiraitteet (esim. mixed conditionals, inversio) käytit."
+    },
+    {
+      "id": "b12",
+      "type": "heading",
+      "text": "Yhteenveto",
+      "level": 2
+    },
+    {
+      "id": "b13",
+      "type": "paragraph",
+      "text": "C1-tason ICT-harjoituksissa kuvataan teknisiä ja ammatillisia tilanteita täsmällisesti ja vivahteikkaasti. Keskity perusteluun, rakenteeseen ja kohderyhmän huomioimiseen. Vertaa omaa tuotoksesi mallivastauksiin ja merkitse käytetyt C1-kielioppiraitteet."
+    },
+    {
+      "id": "b14",
+      "type": "heading",
+      "text": "Mallivastaukset",
+      "level": 2
+    },
+    {
+      "id": "b15",
+      "type": "table",
+      "headers": [
+        "Harjoitus",
+        "Mallivastauksen keskeinen sisältö"
+      ],
+      "rows": [
+        [
+          "1. Muuta epämääräinen viesti täsmälliseksi",
+          "\"We have identified intermittent performance issues affecting the reporting service. Some users experience delayed page loads, and a small number of requests fail before the report is displayed. Initial monitoring data indicates that database response times may be contributing to the issue, although the root cause has not yet been confirmed. The team is reviewing application traces and database metrics to establish where the delay occurs. We will share a further update once we have a clearer picture of the impact and the available remediation options.\""
+        ],
+        [
+          "2. Sama viesti kolmelle kohderyhmälle",
+          "Kehitystiimille: \"The release is currently blocked by inconsistent response times from the external API. The latency appears to increase under peak load, which is affecting our end-to-end response time. Could we review the request traces and confirm whether retries are contributing to the delay? We should also check the provider's rate limits before changing our timeout settings.\" Johdolle: \"The release is likely to be delayed because a third-party service is responding inconsistently. The team is assessing the impact and working with the provider to identify a reliable mitigation. We will confirm the revised delivery estimate once the technical investigation is complete.\" Asiakkaalle: \"We are completing additional checks before releasing the update. One of the external services we rely on has been responding more slowly than expected, so we are validating the best way to ensure a stable experience. We will let you know as soon as the release schedule has been confirmed.\""
+        ],
+        [
+          "3. Kollokaatiot ja tekninen sanasto",
+          "make a rollback → roll back a release / perform a rollback: \"We may need to roll back the release if the error rate continues to rise.\" explain about the issue → explain the issue: \"Could you explain the issue in more detail?\" discuss about the solution → discuss the solution: \"We should discuss the solution with the platform team.\" strong amount of requests → a high volume of requests: \"The service receives a high volume of requests during peak hours.\" depend of the provider → depend on the provider: \"The integration depends on the provider's availability.\" do a decision → make a decision: \"We need to make a decision before the planning meeting.\" solve a risk → mitigate / address a risk: \"The proposed control should mitigate the security risk.\" give visibility of the process → provide visibility into the process: \"The dashboard provides visibility into deployment status.\""
+        ],
+        [
+          "4. Tiivistä ilman tiedon katoamista",
+          "\"The team is investigating performance issues affecting the search feature. Database latency and excessive processing within individual requests are among the current hypotheses; however, neither has been confirmed. Further testing is needed to identify the root cause.\""
+        ],
+        [
+          "5. Teknisen vaihtoehdon perustelu",
+          "\"For a small e-commerce business, I would recommend improving the existing monolithic application before considering a move to microservices. The current architecture is likely to be easier for a small team to develop, test and operate. Incremental improvements, such as clearer module boundaries, better automated testing and targeted performance optimisation, could address the most pressing issues without introducing substantial operational complexity. Microservices would offer independent deployment and scaling, but they would also introduce additional network communication, service discovery, monitoring and deployment requirements. These costs may outweigh the benefits at the company's current scale.\""
+        ],
+        [
+          "7. Tee päätöksestä ymmärrettävä – ADR",
+          "Context: \"Application logs are currently stored across several services and environments. This makes it difficult to correlate events, investigate incidents and establish a consistent retention policy. The team also spends unnecessary time switching between tools during troubleshooting.\" Decision: \"We will introduce a centralised log management service for production workloads, starting with the customer-facing application and its supporting services.\" Options considered: \"The team considered extending the existing logging setup, adopting a managed platform and operating a self-hosted solution. Extending the current setup would require less initial change but would not fully address cross-service visibility. A self-hosted platform would provide flexibility but increase operational responsibility. A managed service offers faster adoption, subject to a review of cost and data-handling requirements.\" Consequences: \"The decision should improve incident investigation and provide more consistent access controls. The organisation will incur subscription costs and must define retention periods, access roles and ownership. Sensitive data must be filtered before ingestion, and the platform team will maintain the integration.\""
+        ],
+        [
+          "8. Teknisen vaihtoehdon perustelu",
+          "Recommendation: Improve the existing monolith incrementally. See #5 above for full text."
+        ],
+        [
+          "9. Käyttökatko ja häiriöviestintä",
+          "Sisäinen: \"We have an active incident affecting payment transactions for a subset of users. We're investigating failed payment requests and checking recent changes and logs right now. Let's do a quick sync in 20 minutes to review findings and decide on next steps.\" Asiakas: \"Some customers are currently experiencing failed payment attempts when checking out. Our team is actively investigating the issue to restore normal service as quickly as possible. Please rest assured we are working on this with high priority, and we will share another update shortly.\""
+        ],
+        [
+          "10. Tietoturva- ja tietosuojariski",
+          "\"We identified a data protection issue where a copy of production customer data was used in the testing environment. This could potentially expose personal or account details to a wider group of users than intended, as test environments typically have broader access and weaker controls than production. As an immediate corrective step, we have removed or restricted access to the dataset and are verifying whether any unauthorized access occurred. To prevent this in the future, we should enforce a strict rule against copying production data to test environments, use anonymized or synthetic test data instead, and add automated checks to our data pipelines.\""
+        ],
+        [
+          "12. Käyttäjäpalaute ja UX-parannus",
+          "\"User feedback shows that finding settings on mobile is confusing because options are spread across different menus and some labels aren't clear enough. To improve usability and streamline the user flow, I suggest grouping account, notification and privacy settings under one clear 'Settings' item in the main navigation, using plain and consistent labels, and testing the updated flow with a few mobile users.\""
+        ],
+        [
+          "13. Aikataulu, riippuvuudet ja priorisointi",
+          "\"A delay in the third-party API is blocking one part of our sprint goal. If we wait on that endpoint, that specific item will likely slip past the sprint end. To keep momentum, I suggest we re-prioritize and complete the independent UI and internal logic tasks first, use mock data where possible so testing isn't blocked, and confirm with you which item should move to the next sprint if the API isn't ready in time.\""
+        ],
+        [
+          "14. Kokous ja kohtelias eri mieltä oleminen",
+          "1. \"I see why that approach is appealing, though I'm concerned it might add too much complexity at this stage.\" 2. \"Just to make sure I'm following, how much extra maintenance would that require right now?\" 3. \"What if we start with a simpler version for this release and revisit the fuller setup later once we see how it's used?\""
+        ],
+        [
+          "15. Käyttöohje loppukäyttäjälle",
+          "Setting up two-factor authentication (2FA): 1. Open your account settings and go to the Security section. 2. Select \"Enable two-factor authentication\" and choose your preferred method (authenticator app or SMS). 3. Scan the QR code or enter your phone number as prompted. 4. Enter the verification code you receive to confirm and activate 2FA. 5. If you don't receive the code: Check your signal or spam folder, wait a minute and request a new code, or use a backup option / contact support if you're still locked out."
+        ],
+        [
+          "16. Spontaani puheenvuoro ja kysymyksiin vastaaminen",
+          "\"When two tasks both feel urgent, I start by clarifying the real impact of each—such as whether there's a customer blocker, a security or data risk, or a firm external deadline. Next, I check how much effort each task takes: sometimes a quick fix can be done first without delaying the bigger item. If both are genuinely critical and conflict in time, I flag the trade-off early to the product owner or lead rather than silently dropping one. Two follow-up questions I'd ask are: 'Which one has a harder deadline or bigger impact on users if delayed?' and 'Is there anything we can defer or scope down for now?'\""
+        ],
+        [
+          "C1-tason loppukoe",
+          "Katso SRC-0011 mallivastaukset osioista A–E. Sisältää reading comprehension -tehtävän, spoken summaryn, writing-osan ja vuoropuhelun."
+        ]
+      ]
+    }
+  ]
+}

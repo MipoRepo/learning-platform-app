@@ -137,14 +137,13 @@
               "    pm.expect(course.modules).to.be.an(\"array\").that.is.not.empty;",
               "});",
               "",
-              "pm.test(\"Kielet fi ja en ovat tuettuja\", function () {",
-              "    pm.expect(course.available_languages).to.include.members([\"fi\", \"en\"]);",
-              "});",
+             "pm.test(\"Kieli fi on tuettu\", function () {",
+             "    pm.expect(course.available_languages).to.include(\"fi\");",
+             "});",
               "",
               "pm.test(\"Oppitunnilla on kielitiedostot\", function () {",
-              "    const lesson = course.modules[0].lessons[0];",
+              "    const lesson = course.modules.flatMap((m) => m.lessons).find((l) => l.lesson_id === \"01-01\");",
               "    pm.expect(lesson.files).to.have.property(\"fi\");",
-              "    pm.expect(lesson.files).to.have.property(\"en\");",
               "    pm.collectionVariables.set(\"lessonId\", lesson.lesson_id);",
               "});"
             ]
@@ -246,42 +245,15 @@
       "response": []
     },
     {
-      "name": "05 Lesson en",
+      "name": "05 Lesson en puuttuu (404)",
       "event": [
         {
           "listen": "test",
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Status 200\", function () {",
-              "    pm.response.to.have.status(200);",
-              "});",
-              "",
-              "const lesson = pm.response.json();",
-              "",
-              "pm.test(\"Kieli on en\", function () {",
-              "    pm.expect(lesson.language).to.eql(\"en\");",
-              "});",
-              "",
-              "pm.test(\"lesson_id vastaa pyyntoa\", function () {",
-              "    pm.expect(lesson.lesson_id).to.eql(",
-              "        pm.collectionVariables.get(\"lessonId\")",
-              "    );",
-              "});",
-              "",
-              "pm.test(\"Otsikko ei ole tyhja\", function () {",
-              "    pm.expect(lesson.title).to.be.a(\"string\").and.not.empty;",
-              "});",
-              "",
-              "pm.test(\"Lohkot ovat ei-tyhja lista\", function () {",
-              "    pm.expect(lesson.blocks).to.be.an(\"array\").that.is.not.empty;",
-              "});",
-              "",
-              "pm.test(\"Jokaisella lohkolla on id ja type\", function () {",
-              "    lesson.blocks.forEach(function (block) {",
-              "        pm.expect(block).to.have.property(\"id\");",
-              "        pm.expect(block).to.have.property(\"type\");",
-              "    });",
+              "pm.test(\"Status 404 kun käännös puuttuu\", function () {",
+              "    pm.response.to.have.status(404);",
               "});"
             ]
           }

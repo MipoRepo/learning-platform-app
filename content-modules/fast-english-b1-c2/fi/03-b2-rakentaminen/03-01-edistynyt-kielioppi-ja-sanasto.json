@@ -1,0 +1,500 @@
+{
+  "lesson_id": "03-01",
+  "language": "fi",
+  "title": "Edistynyt kielioppi ja sanasto – tarkkuutta B2-tasolle",
+  "estimated_minutes": 30,
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "heading",
+      "text": "Tavoite",
+      "level": 2
+    },
+    {
+      "id": "b2",
+      "type": "paragraph",
+      "text": "Tämän oppitunnin jälkeen osaat käyttää perfect- ja continuous-muotoja sekä passiivia merkityksen tarkentamiseen. Osaat välittää toisen henkilön puheen reported speech -rakenteella ja ilmaista menneitä tilanteita modaaliverbeillä. Lisäksi osaat käyttää kollokaatioita, phrasal verbejä ja rekisteriä niin, että kielesi kuulostaa luonnollisemmalta. (SRC-0001#moduuli-13)"
+    },
+    {
+      "id": "b3",
+      "type": "paragraph",
+      "text": "B2-tasolla kielioppi ei enää riitä, että lause on oikein. Sen pitää kertoa täsmälleen oikea sävy ja aikajärjestys. Tässä oppitunnissa rakennamme kerroksia B1:n perustan päälle."
+    },
+    {
+      "id": "b4",
+      "type": "heading",
+      "text": "Perfect- ja continuous-muodot",
+      "level": 2
+    },
+    {
+      "id": "b5",
+      "type": "paragraph",
+      "text": "Present perfect kertoo, että mennyt tapahtuma liittyy nykyhetkeen. Past perfect kertoo, että tapahtuma oli valmis ennen toista mennyttä tapahtumaa. Future perfect kertoo, että tapahtuma on valmis tiettyyn tulevaan hetkeen mennessä."
+    },
+    {
+      "id": "b6",
+      "type": "table",
+      "headers": [
+        "Muoto",
+        "Käyttö",
+        "Esimerkki",
+        "Aikajärjestys"
+      ],
+      "rows": [
+        [
+          "Present perfect",
+          "Tulos näkyy nyt",
+          "We have completed the migration.",
+          "Menneisyys → nyt"
+        ],
+        [
+          "Past perfect",
+          "Ennen toista mennyttä",
+          "The build had failed before we deployed.",
+          "Menneisyys 1 → menneisyys 2"
+        ],
+        [
+          "Future perfect",
+          "Valmis tulevaan hetkeen",
+          "By Friday, we will have finished testing.",
+          "Nyt → tulevaisuus"
+        ],
+        [
+          "Present perfect continuous",
+          "Kestänyt, näkyvä seuraus",
+          "I have been reviewing logs all morning.",
+          "Alku → nyt"
+        ],
+        [
+          "Past perfect continuous",
+          "Kestänyt ennen mennyttä",
+          "She had been working on it for weeks.",
+          "Alku → menneisyys"
+        ]
+      ]
+    },
+    {
+      "id": "b7",
+      "type": "paragraph",
+      "text": "Aikajärjestys on tärkeä erityisesti raportoinnissa. Jos kerrot, että bugi oli korjattu ennen julkaisua, käytä past perfectiä: `We had fixed the bug before the release`. Jos käytät past simplea, kuulija voi ymmärtää, että korjaus tapahtui julkaisun jälkeen."
+    },
+    {
+      "id": "b8",
+      "type": "heading",
+      "text": "Passiivi ja tekijän häivyttäminen",
+      "level": 2
+    },
+    {
+      "id": "b9",
+      "type": "paragraph",
+      "text": "Passiivi korostaa tekemistä, ei tekijää. Sitä käytetään, kun tekijä on tuntematon, itsestään selvä tai vähemmän tärkeä kuin tulos. Teknisessä kirjoittamisessa passiivi on yleinen, koska prosessi on usein tärkeämpi kuin yksittäinen henkilö."
+    },
+    {
+      "id": "b10",
+      "type": "table",
+      "headers": [
+        "Aktiivi",
+        "Passiivi",
+        "Milloin passiivi sopii"
+      ],
+      "rows": [
+        [
+          "The team deployed the service.",
+          "The service was deployed.",
+          "Raportissa tulos ratkaisee"
+        ],
+        [
+          "Someone found a vulnerability.",
+          "A vulnerability was found.",
+          "Tekijä ei ole tiedossa"
+        ],
+        [
+          "We are testing the new build.",
+          "The new build is being tested.",
+          "Prosessi on käynnissä"
+        ],
+        [
+          "They will review the design.",
+          "The design will be reviewed.",
+          "Vastuuhenkilö ei ole olennainen"
+        ],
+        [
+          "The developer had fixed the bug.",
+          "The bug had been fixed.",
+          "Aikajärjestys tärkeä"
+        ]
+      ]
+    },
+    {
+      "id": "b11",
+      "type": "paragraph",
+      "text": "Passiivia ei pidä käyttää joka lauseessa. Jos vastuu on tärkeä, kerro tekijä. `The release was delayed` ei kerro, kuka päätti viivästyksestä. `The product team delayed the release` kertoo."
+    },
+    {
+      "id": "b12",
+      "type": "heading",
+      "text": "Reported speech ja menneet modaalit",
+      "level": 2
+    },
+    {
+      "id": "b13",
+      "type": "paragraph",
+      "text": "Reported speech siirtää puheen toiseen hetkeen. Yleensä aikamuoto siirtyy taaksepäin: present → past, past → past perfect, will → would. Pronominit ja aikamääreet muuttuvat tilanteen mukaan."
+    },
+    {
+      "id": "b14",
+      "type": "table",
+      "headers": [
+        "Suora lainaus",
+        "Reported speech",
+        "Huomio"
+      ],
+      "rows": [
+        [
+          "“I will review it today.”",
+          "She said she would review it that day.",
+          "will → would, today → that day"
+        ],
+        [
+          "“We are testing now.”",
+          "They said they were testing then.",
+          "present continuous → past continuous"
+        ],
+        [
+          "“I have finished.”",
+          "He said he had finished.",
+          "present perfect → past perfect"
+        ],
+        [
+          "“Can you help?”",
+          "She asked if I could help.",
+          "Kysymys → if-lause"
+        ],
+        [
+          "“Don’t deploy on Friday.”",
+          "He told us not to deploy on Friday.",
+          "Kieltolause → not to"
+        ]
+      ]
+    },
+    {
+      "id": "b15",
+      "type": "paragraph",
+      "text": "Menneen ajan modaalit ilmaisevat arviota tai jälkiviisautta. `Should have` tarkoittaa, että jotain olisi pitänyt tehdä. `Might have` tarkoittaa, että jotain on saattanut tapahtua. `Could have` tarkoittaa, että jotain olisi ollut mahdollista tehdä."
+    },
+    {
+      "id": "b16",
+      "type": "table",
+      "headers": [
+        "Ilmaus",
+        "Merkitys",
+        "Esimerkki"
+      ],
+      "rows": [
+        [
+          "should have + partisiipi",
+          "olisi pitänyt",
+          "We should have tested the migration."
+        ],
+        [
+          "might have + partisiipi",
+          "on saattanut",
+          "The token might have expired."
+        ],
+        [
+          "could have + partisiipi",
+          "olisi voinut",
+          "We could have caught it earlier."
+        ],
+        [
+          "must have + partisiipi",
+          "on täytynyt",
+          "The config must have changed."
+        ],
+        [
+          "needn’t have + partisiipi",
+          "ei olisi tarvinnut",
+          "You needn’t have rewritten the whole file."
+        ]
+      ]
+    },
+    {
+      "id": "b17",
+      "type": "callout",
+      "text": "Älä käytä `should have` -rakenteessa menneen ajan muotoa. Oikein on `should have gone`, ei `should have went`. Sama koskee kaikkia perfect-rakenteita: pääverbi on partisiipissa, ei imperfektissä.",
+      "variant": "warning",
+      "title": "Yleinen virhe"
+    },
+    {
+      "id": "b18",
+      "type": "heading",
+      "text": "Kollokaatiot ja phrasal verbs",
+      "level": 2
+    },
+    {
+      "id": "b19",
+      "type": "paragraph",
+      "text": "Kollokaatio on sanojen vakiintunut yhdistelmä. `Make a decision` on oikein, `do a decision` on väärin. `Meet a deadline` on oikein, `reach a deadline` kuulostaa oudolta. Kun opit sanan, opi samalla sen tyypillinen kumppani."
+    },
+    {
+      "id": "b20",
+      "type": "table",
+      "headers": [
+        "Yleinen ilmaus",
+        "Merkitys",
+        "Väärä tai epäluonteva"
+      ],
+      "rows": [
+        [
+          "meet a deadline",
+          "saavuttaa määräaika",
+          "do a deadline"
+        ],
+        [
+          "raise a concern",
+          "tuoda huoli esiin",
+          "put a concern up"
+        ],
+        [
+          "carry out a review",
+          "toteuttaa katselmus",
+          "make a review"
+        ],
+        [
+          "roll out a feature",
+          "ottaa ominaisuus käyttöön",
+          "roll a feature out (harvoin)"
+        ],
+        [
+          "take ownership",
+          "ottaa vastuu",
+          "make ownership"
+        ],
+        [
+          "reach an agreement",
+          "päästä sopimukseen",
+          "arrive to an agreement"
+        ],
+        [
+          "run a test",
+          "suorittaa testi",
+          "do a test (arkikielessä mahdollinen)"
+        ],
+        [
+          "address an issue",
+          "käsitellä ongelmaa",
+          "solve an issue (eri merkitys)"
+        ]
+      ]
+    },
+    {
+      "id": "b21",
+      "type": "paragraph",
+      "text": "Phrasal verb koostuu verbistä ja partikkelista, ja merkitys voi olla täysin erilainen kuin osiensa summa. `Carry out` tarkoittaa toteuttaa, `carry on` jatkaa ja `carry over` siirtää seuraavaan jaksoon. Opettele ne lauseissa."
+    },
+    {
+      "id": "b22",
+      "type": "table",
+      "headers": [
+        "Phrasal verb",
+        "Merkitys",
+        "Esimerkki"
+      ],
+      "rows": [
+        [
+          "carry out",
+          "toteuttaa",
+          "We carried out a security review."
+        ],
+        [
+          "roll out",
+          "ottaa käyttöön",
+          "We rolled out the feature to all users."
+        ],
+        [
+          "follow up",
+          "seurata",
+          "I’ll follow up with the vendor."
+        ],
+        [
+          "bring up",
+          "ottaa puheeksi",
+          "She brought up a valid concern."
+        ],
+        [
+          "sort out",
+          "selvittää",
+          "We need to sort out the permissions."
+        ],
+        [
+          "back up",
+          "varmuuskopioida",
+          "Back up the database before the migration."
+        ]
+      ]
+    },
+    {
+      "id": "b23",
+      "type": "paragraph",
+      "text": "ICT-kollokaatiot liittyvät teknisiin työkaluihin. Ne ovat vakiintuneita yhdistelmiä, joita käytetään tyypillisesti toimintaan liittyvissä tilanteissa."
+    },
+    {
+      "id": "b24",
+      "type": "table",
+      "headers": [
+        "ICT-kollokaatio",
+        "Merkitys",
+        "Esimerkki"
+      ],
+      "rows": [
+        [
+          "provision infrastructure",
+          "varmistaa infrastruktuurin",
+          "We provisioned the new production environment."
+        ],
+        [
+          "debug a production issue",
+          "korjata tuotteen ongelman",
+          "We debugged a production issue this week."
+        ],
+        [
+          "refactor legacy code",
+          "uudelleenrakentaa vanha koodi",
+          "The team refactored legacy code."
+        ],
+        [
+          "review a pull request",
+          "katsella pull requestin",
+          "I review a pull request every Friday."
+        ]
+      ]
+    },
+    {
+      "id": "b25",
+      "type": "heading",
+      "text": "Rekisteri",
+      "level": 2
+    },
+    {
+      "id": "b26",
+      "type": "paragraph",
+      "text": "Rekisteri tarkoittaa kielen muodollisuuden tasoa. Sama asia voidaan sanoa arkitilanteessa, asiakasviestissä tai johtoryhmälle. B2-tasolla sinun pitää tunnistaa ero ja valita tilanteeseen sopiva muoto."
+    },
+    {
+      "id": "b27",
+      "type": "table",
+      "headers": [
+        "Arkikielinen",
+        "Ammatillinen",
+        "Muodollinen"
+      ],
+      "rows": [
+        [
+          "We’ll fix it soon.",
+          "We’ll address the issue this week.",
+          "The issue will be resolved during the current sprint."
+        ],
+        [
+          "Can you send it?",
+          "Could you share the document?",
+          "We would appreciate receiving the document by Friday."
+        ],
+        [
+          "It’s a big problem.",
+          "It’s a significant risk.",
+          "The issue represents a material risk to the timeline."
+        ],
+        [
+          "I think it’s wrong.",
+          "I’m not sure that’s accurate.",
+          "I would question the accuracy of that statement."
+        ]
+      ]
+    },
+    {
+      "id": "b28",
+      "type": "heading",
+      "text": "Harjoitus",
+      "level": 2
+    },
+    {
+      "id": "b29",
+      "type": "paragraph",
+      "text": "Kirjoita 200–250 sanan tapahtumaketju työtilanteesta, jossa jokin meni pieleen ja korjattiin. Käytä vähintään kahta past perfect -rakennetta, yhtä passiivia ja yhtä menneen ajan modaalia. Erottele tekstissä tausta, tapahtuma ja seuraus."
+    },
+    {
+      "id": "b30",
+      "type": "paragraph",
+      "text": "Muunna sen jälkeen viisi kollegan kommenttia reported speech -muotoon. Käytä sekä `said that` että `asked if` -rakenteita. Tarkista, että aikamuodot ja pronominit siirtyvät oikein."
+    },
+    {
+      "id": "b31",
+      "type": "paragraph",
+      "text": "Kirjoita lopuksi kahdeksan omaa lausetta, joissa käytät kahdeksaa eri kollokaatiota tai phrasal verbiä. Käytä jokaista sanaa työkontekstissa, ei irrallisena."
+    },
+    {
+      "id": "b32",
+      "type": "heading",
+      "text": "Työelämän sovellus",
+      "level": 2
+    },
+    {
+      "id": "b33",
+      "type": "paragraph",
+      "text": "Kirjoita 180 sanan kuvaus siitä, miten ominaisuus viedään tuotantoon. Käytä passiivia prosessin kuvaamiseen ja aktiivia vastuiden nimeämiseen. Kerro, mitä testataan, kuka hyväksyy julkaisun ja miten käyttöönottoa seurataan."
+    },
+    {
+      "id": "b34",
+      "type": "paragraph",
+      "text": "Pidä sen jälkeen lyhden suullisen selitys samasta prosessista (noin 180 sanaa). Käytä ilmauksia `is tested`, `is reviewed`, `is rolled out` ja `is monitored`. Vastaa lopuksi kysymykseen, mitä olisi pitänyt tehdä toisin. Tämä harjoitus valmentaa B2-näytön teknistä selitystä. (SRC-0001#moduuli-14)"
+    },
+    {
+      "id": "b35",
+      "type": "heading",
+      "text": "Arviointikriteerit",
+      "level": 2
+    },
+    {
+      "id": "b36",
+      "type": "table",
+      "headers": [
+        "Kohde",
+        "Kriteeri",
+        "Sidottu oppitunnin tavoitteisiin"
+      ],
+      "rows": [
+        [
+          "Rakenne",
+          "Välitä tärkeät aikajuon merkit",
+          "Past perfect ja passiivi rakennetta tarvitaan"
+        ],
+        [
+          "Sanasto",
+          "Käytä oikeita kollokaatioita",
+          "ICT-kollokaatiot käytössä"
+        ],
+        [
+          "Viestintä",
+          "Erot telemaattinen ja kirjallinen viesti",
+          "Välillinen selkeys"
+        ]
+      ]
+    },
+    {
+      "id": "b37",
+      "type": "heading",
+      "text": "Yhteenveto",
+      "level": 2
+    },
+    {
+      "id": "b38",
+      "type": "paragraph",
+      "text": "Perfect-muodot kertovat aikajärjestyksestä, passiivi korostaa tulosta ja reported speech siirtää puheen toiseen hetkeen. Menneet modaalit ilmaisevat arviota jälkikäteen. Kollokaatiot ja phrasal verbit tekevät kielestä luonnollista, ja rekisteri kertoo, ymmärrätkö tilanteen vaatimukset."
+    },
+    {
+      "id": "b39",
+      "type": "paragraph",
+      "text": "Seuraavassa oppitunnissa siirrymme yhteiskunnallisiin aiheisiin, eri aksentteihin ja lähteiden arviointiin."
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+{
+  "lesson_id": "01-01",
+  "language": "fi",
+  "title": "Kielioppi 1: Lauseet, pronominit ja perusverbit",
+  "estimated_minutes": 30,
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "paragraph",
+      "text": "(Lähde: SRC-0001#moduuli-1)"
+    },
+    {
+      "id": "b2",
+      "type": "paragraph",
+      "text": "Tämä osa sisältää luvut 1–3 täysimittaisina. Luvut etenevät alkuperäisen oppaan järjestyksessä: ensin sääntö ja muodostus, sitten esimerkit, tavalliset virheet ja harjoitukset."
+    },
+    {
+      "id": "b3",
+      "type": "heading",
+      "text": "1. Lauseen perusrakenne ja sanajärjestys",
+      "level": 2
+    },
+    {
+      "id": "b4",
+      "type": "paragraph",
+      "text": "Englannin tavallinen väitelause noudattaa järjestystä **SUBJEKTI + VERBI + OBJEKTI/TÄYDENNYS**. Suomen joustavampi sanajärjestys ei yleensä siirry suoraan englantiin."
+    },
+    {
+      "id": "b5",
+      "type": "table",
+      "headers": [
+        "Kohta",
+        "Sääntö ja esimerkki"
+      ],
+      "rows": [
+        [
+          "**Perusjärjestys**",
+          "Subject + verb + object: *I read the report.* (Minä luen raportin.) Ajan tai paikan ilmaus tulee usein lauseen loppuun: *I work from home on Fridays.*"
+        ],
+        [
+          "**Adverbin paikka**",
+          "Yleisyysadverbi tulee tavallisesti pääverbin eteen, mutta be-verbin jälkeen: *I usually start at nine.* / *She is always busy.*"
+        ],
+        [
+          "**Kielteinen lause**",
+          "Tavallisissa preesens- ja imperfektilauseissa käytetään `do/does/did + not + verbin perusmuotoa`: *I don't know.* / *He doesn't work here.* / *We didn't call.*"
+        ],
+        [
+          "**Objekti ja epäsuora objekti**",
+          "*Give me the file.* / *Give the file to me.* Molemmat ovat mahdollisia; jälkimmäisessä käytetään usein prepositiota *to* tai *for*."
+        ]
+      ]
+    },
+    {
+      "id": "b6",
+      "type": "heading",
+      "text": "Esimerkkejä",
+      "level": 3
+    },
+    {
+      "id": "b7",
+      "type": "table",
+      "headers": [
+        "Esimerkki"
+      ],
+      "rows": [
+        [
+          "*The team fixed the bug yesterday.*"
+        ],
+        [
+          "*I don't usually work late.*"
+        ],
+        [
+          "*She is working on the new feature.*"
+        ]
+      ]
+    },
+    {
+      "id": "b8",
+      "type": "heading",
+      "text": "Vältä nämä virheet",
+      "level": 3
+    },
+    {
+      "id": "b9",
+      "type": "table",
+      "headers": [
+        "Väärin",
+        "Oikein"
+      ],
+      "rows": [
+        [
+          "*I every day work.*",
+          "*I work every day.*"
+        ],
+        [
+          "*He doesn't works.*",
+          "*He doesn't work.*"
+        ]
+      ]
+    },
+    {
+      "id": "b10",
+      "type": "heading",
+      "text": "Harjoittele",
+      "level": 3
+    },
+    {
+      "id": "b11",
+      "type": "table",
+      "headers": [
+        "Nro",
+        "Tehtävä"
+      ],
+      "rows": [
+        [
+          "1",
+          "Muodosta englanniksi: *Työskentelen yleensä kotona maanantaisin.*"
+        ],
+        [
+          "2",
+          "Muuta kielteiseksi: *She likes the new design.*"
+        ],
+        [
+          "3",
+          "Korjaa: *We not understand the question.*"
+        ]
+      ]
+    },
+    {
+      "id": "b12",
+      "type": "heading",
+      "text": "2. Pronominit ja omistus",
+      "level": 2
+    },
+    {
+      "id": "b13",
+      "type": "paragraph",
+      "text": "Pronomini korvaa substantiivin. Englannissa on tärkeää erottaa subjektimuoto, objektimuoto sekä omistusmuodot."
+    },
+    {
+      "id": "b14",
+      "type": "table",
+      "headers": [
+        "Kohta",
+        "Sääntö ja esimerkki"
+      ],
+      "rows": [
+        [
+          "**Subjekti- ja objektipronominit**",
+          "I–me, you–you, he–him, she–her, it–it, we–us, they–them. Subjekti tekee verbin toiminnan; objekti vastaanottaa sen."
+        ],
+        [
+          "**Omistusmuodot**",
+          "my, your, his, her, its, our, their + substantiivi. Itsenäiset omistuspronominit: mine, yours, his, hers, ours, theirs."
+        ],
+        [
+          "**Refleksiivipronominit**",
+          "myself, yourself, himself, herself, itself, ourselves, yourselves, themselves. Käytetään, kun tekijä ja kohde ovat sama henkilö, tai painotuksessa."
+        ],
+        [
+          "**This/that/these/those**",
+          "*This/these* viittaa lähellä olevaan; *that/those* kauempana olevaan. *This/that* ovat yksikköä, *these/those* monikkoa."
+        ]
+      ]
+    },
+    {
+      "id": "b15",
+      "type": "heading",
+      "text": "Esimerkkejä",
+      "level": 3
+    },
+    {
+      "id": "b16",
+      "type": "table",
+      "headers": [
+        "Esimerkki"
+      ],
+      "rows": [
+        [
+          "*She sent me the document.*"
+        ],
+        [
+          "*This is our office. The office is ours.*"
+        ],
+        [
+          "*He taught himself to code.*"
+        ],
+        [
+          "*These files are new, but those are old.*"
+        ]
+      ]
+    },
+    {
+      "id": "b17",
+      "type": "heading",
+      "text": "Vältä nämä virheet",
+      "level": 3
+    },
+    {
+      "id": "b18",
+      "type": "table",
+      "headers": [
+        "Väärin",
+        "Oikein"
+      ],
+      "rows": [
+        [
+          "*Me and John went.*",
+          "Tavallisessa neutraalissa kielessä: *John and I went.*"
+        ],
+        [
+          "*This are my keys.*",
+          "*These are my keys.*"
+        ]
+      ]
+    },
+    {
+      "id": "b19",
+      "type": "heading",
+      "text": "3. Verbit be, have ja do",
+      "level": 2
+    },
+    {
+      "id": "b20",
+      "type": "paragraph",
+      "text": "Nämä kolme verbiä ovat englannin perusrakenteiden ydin. *Be* toimii myös apuverbinä jatkuvissa aikamuodoissa ja passiivissa; *have* muodostaa perfektiä; *do* auttaa kysymyksissä ja kielloissa."
+    },
+    {
+      "id": "b21",
+      "type": "table",
+      "headers": [
+        "Kohta",
+        "Sääntö ja esimerkki"
+      ],
+      "rows": [
+        [
+          "**Be**",
+          "am/is/are (preesens), was/were (imperfekti), been (partisiippi). Be-verbin kanssa ei käytetä do-apuverbiä: *Are you ready?* / *She isn't here.*"
+        ],
+        [
+          "**Have**",
+          "Have/has tarkoittaa omistamista tai kokemista: *I have a laptop.* Have toimii apuverbinä perfektissä: *I have finished.*"
+        ],
+        [
+          "**Do**",
+          "Do/does preesensissä ja did menneessä ajassa muodostavat kysymyksiä ja kieltoja muiden verbien kanssa: *Do you work?* *Did they arrive?*"
+        ],
+        [
+          "**Pääverbi vai apuverbi**",
+          "*Do you have time?* (*do* = apuverbi, *have* = pääverbi). *Have you finished?* (*have* = apuverbi)."
+        ]
+      ]
+    },
+    {
+      "id": "b22",
+      "type": "heading",
+      "text": "Esimerkkejä",
+      "level": 3
+    },
+    {
+      "id": "b23",
+      "type": "table",
+      "headers": [
+        "Kysymys",
+        "Vastaus"
+      ],
+      "rows": [
+        [
+          "*Is he at work?*",
+          "*Yes, he is.*"
+        ],
+        [
+          "*Does she have access?*",
+          "*No, she doesn't.*"
+        ],
+        [
+          "*Did you see the message?*",
+          "*Yes, I did.*"
+        ]
+      ]
+    },
+    {
+      "id": "b24",
+      "type": "heading",
+      "text": "Vältä nämä virheet",
+      "level": 3
+    },
+    {
+      "id": "b25",
+      "type": "table",
+      "headers": [
+        "Väärin",
+        "Oikein"
+      ],
+      "rows": [
+        [
+          "*Do you are tired?*",
+          "*Are you tired?*"
+        ],
+        [
+          "*Did you went?*",
+          "*Did you go?*"
+        ]
+      ]
+    }
+  ]
+}

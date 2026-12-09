@@ -1,0 +1,159 @@
+{
+  "lesson_id": "05-03",
+  "language": "fi",
+  "title": "C2-näyttö ja tyylinhallinta",
+  "estimated_minutes": 30,
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "paragraph",
+      "text": "(Lähde: SRC-0001#osa-5)"
+    },
+    {
+      "id": "b2",
+      "type": "heading",
+      "text": "Tavoite",
+      "level": 2
+    },
+    {
+      "id": "b3",
+      "type": "paragraph",
+      "text": "Tämän oppitunnin jälkeen osaat valita vivahteikkaan tyylin ja rytmin tilanteeseen sopivaksi. Viestisi erottuu työelämän viestinnässä, ja kuulija ymmärtää sen merkityksen ensimmäisellä kerralla."
+    },
+    {
+      "id": "b4",
+      "type": "heading",
+      "text": "Selitys",
+      "level": 2
+    },
+    {
+      "id": "b5",
+      "type": "paragraph",
+      "text": "Kielentason muutos ulottuu myös muotoon: sama viesti voi olla suora, neutraali tai muodollinen tilanteesta riippuen. Tyyliä valitaan rekisterin kautta eli oikean tilanteen ja sävyn mukaan, sanapainolla eli sillä, kuinka vahvasti sana kuulostaa, suoraa, neutraalia tai muodollista ilmaisutapaa käyttäen sekä intonaatiolla, joka voi olla laskeva, nouseva tai varausta ilmaiseva."
+    },
+    {
+      "id": "b6",
+      "type": "heading",
+      "text": "Virheanalyysi",
+      "level": 2
+    },
+    {
+      "id": "b7",
+      "type": "table",
+      "headers": [
+        "Väärin",
+        "Oikein",
+        "Selitys"
+      ],
+      "rows": [
+        [
+          "I think the new architecture is better.",
+          "I recommend the new architecture because it scales without downtime.",
+          "Selitys rakentuu perusteluista ja tulokseen."
+        ],
+        [
+          "We must use the new tool.",
+          "Please use the new tool for the next sprint; the old tool cannot support the required scale.",
+          "Suositus tunnistaa ajankohta ja rajoitukset."
+        ],
+        [
+          "The migration is risky.",
+          "The migration is risky, but the phased approach limits blast radius.",
+          "Riskin arvio ja ehdotus."
+        ],
+        [
+          "The data is unclear.",
+          "The data is unclear because acceptance criteria were not defined; let us define them first.",
+          "Syy ja ratkaisu."
+        ]
+      ]
+    },
+    {
+      "id": "b8",
+      "type": "heading",
+      "text": "Sanasto",
+      "level": 2
+    },
+    {
+      "id": "b9",
+      "type": "table",
+      "headers": [
+        "Termi",
+        "Suomennos",
+        "Kollokaatio",
+        "Esimerkkilause"
+      ],
+      "rows": [
+        [
+          "scale",
+          "mittari",
+          "scale up / scale down",
+          "The design scales well."
+        ],
+        [
+          "risk",
+          "riski",
+          "manage the risk",
+          "We manage the risk with phased deployment."
+        ],
+        [
+          "impact",
+          "vaikutus",
+          "have an impact",
+          "The change has no impact on other services."
+        ],
+        [
+          "requirement",
+          "vaatimus",
+          "clarify the requirement",
+          "Clear requirements prevent ambiguity."
+        ],
+        [
+          "flexibility",
+          "joustavuus",
+          "maximize flexibility",
+          "Maximize flexibility within constraints."
+        ],
+        [
+          "constraint",
+          "rajoitus",
+          "respect the constraint",
+          "We respect the constraint."
+        ]
+      ]
+    },
+    {
+      "id": "b10",
+      "type": "heading",
+      "text": "Harjoitus",
+      "level": 2
+    },
+    {
+      "id": "b11",
+      "type": "paragraph",
+      "text": "Valitse oma tyylintunnus: kirjoita yksi lause omasta työelämästä, jossa on vähintään yksi vaativista kohdasta. Kirjoita sen jälkeen kolme varianttia samalla sisällöllä eri tyyleillä (arka, ammatillinen, muodollinen tai vivahteinen) ja valitse yksi, joka viestii yleisölle ymmärrettävästi."
+    },
+    {
+      "id": "b12",
+      "type": "heading",
+      "text": "Työelämän sovellus",
+      "level": 2
+    },
+    {
+      "id": "b13",
+      "type": "paragraph",
+      "text": "Pidä lyhyt yhteenveto viestistäsi itsenäisestä tai työelämän esityksestä. Äänitä se ja kuuntele. Arvioi, välittyykö viestisi merkitys yleisölle."
+    },
+    {
+      "id": "b14",
+      "type": "heading",
+      "text": "Yhteenveto",
+      "level": 2
+    },
+    {
+      "id": "b15",
+      "type": "paragraph",
+      "text": "Tyylinhallinta tarkoittaa, että viestisi välittyy yleisölle merkityksellisesti. C2-tason taito näkyy siinä, että valitset oikean sävyn ja sanaston tilanteen mukaan. Tämä on viimeinen C2-tason oppitunti."
+    }
+  ]
+}

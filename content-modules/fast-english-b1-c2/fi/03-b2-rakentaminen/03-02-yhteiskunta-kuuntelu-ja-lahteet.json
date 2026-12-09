@@ -1,0 +1,365 @@
+{
+  "lesson_id": "03-02",
+  "language": "fi",
+  "title": "Yhteiskunta, vaativa kuuntelu ja lähteiden arviointi",
+  "estimated_minutes": 30,
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "heading",
+      "text": "Tavoite",
+      "level": 2
+    },
+    {
+      "id": "b2",
+      "type": "paragraph",
+      "text": "Tämän oppitunnin jälkeen osaat perustella näkemyksiä abstrakteista arjen ja yhteiskunnan aiheista. Osaat kuunnella luonnollista puhetta eri aksenteilla ja tunnistaa puhujan asenteen sekä vihjatun viestin. Osaat myös lukea pidempiä tekstejä kriittisesti ja erottaa väitteen, perustelun, oletuksen ja näkökulman. (SRC-0001#moduuli-15)"
+    },
+    {
+      "id": "b3",
+      "type": "paragraph",
+      "text": "B2-tasolla aiheet muuttuvat konkreettisista abstrakteiksi. Et enää kerro vain, mitä tapahtui, vaan miksi sillä on merkitystä ja mitä siitä seuraa. Tämä vaatii sekä sanastoa että kykyä seurata argumenttia."
+    },
+    {
+      "id": "b4",
+      "type": "heading",
+      "text": "Abstraktien aiheiden käsittely",
+      "level": 2
+    },
+    {
+      "id": "b5",
+      "type": "paragraph",
+      "text": "Yhteiskunnallinen keskustelu rakentuu vertailusta, myönnytyksistä ja johtopäätöksistä. Harvoin yksi näkökulma riittää. Hyvä vastaus osoittaa, että ymmärrät myös vastakkaisen kannan."
+    },
+    {
+      "id": "b6",
+      "type": "table",
+      "headers": [
+        "Tarkoitus",
+        "Ilmaus",
+        "Esimerkki"
+      ],
+      "rows": [
+        [
+          "Vertailu",
+          "whereas",
+          "Remote work improves focus, whereas office work supports spontaneous collaboration."
+        ],
+        [
+          "Myönnytys",
+          "to some extent",
+          "To some extent, the criticism is justified."
+        ],
+        [
+          "Varovainen väite",
+          "arguably",
+          "Arguably, the biggest impact is on junior employees."
+        ],
+        [
+          "Vaikutus",
+          "impact",
+          "The policy has a direct impact on hiring."
+        ],
+        [
+          "Rajoitus",
+          "however",
+          "However, the data covers only one year."
+        ],
+        [
+          "Johtopäätös",
+          "on balance",
+          "On balance, the benefits outweigh the risks."
+        ]
+      ]
+    },
+    {
+      "id": "b7",
+      "type": "paragraph",
+      "text": "Kun esität mielipiteen, rakenna se kolmeen osaan: väite, perustelu ja esimerkki. `I think remote work is effective` on väite. `Because it reduces commuting time` on perustelu. `For example, our team gained two hours per day` on esimerkki. Ilman perustelua mielipide jää irralliseksi."
+    },
+    {
+      "id": "b8",
+      "type": "heading",
+      "text": "Kuuntelu eri aksenteilla",
+      "level": 2
+    },
+    {
+      "id": "b9",
+      "type": "paragraph",
+      "text": "Luonnollisessa puheessa aksentti, nopeus ja täytesanat vaihtelevat. Et voi hallita kuulijan puhetta, mutta voit hallita omaa strategiaasi. Keskity ensin pääajatukseen, sitten asenteeseen ja vasta lopuksi yksityiskohtiin."
+    },
+    {
+      "id": "b10",
+      "type": "table",
+      "headers": [
+        "Kuuntelun taso",
+        "Mitä kuuntelet",
+        "Apukysymys"
+      ],
+      "rows": [
+        [
+          "Pääajatus",
+          "Mistä puhuja puhuu?",
+          "What is the main point?"
+        ],
+        [
+          "Yksityiskohdat",
+          "Mitä lukuja, nimiä ja esimerkkejä?",
+          "What evidence is given?"
+        ],
+        [
+          "Asenne",
+          "Onko puhuja varma, epäilevä vai kriittinen?",
+          "How does the speaker feel?"
+        ],
+        [
+          "Vihjattu viesti",
+          "Mitä ei sanota suoraan?",
+          "What is implied?"
+        ],
+        [
+          "Epävarmuus",
+          "Mistä puhuja ei ole varma?",
+          "What remains open?"
+        ]
+      ]
+    },
+    {
+      "id": "b11",
+      "type": "paragraph",
+      "text": "Asenne näkyy sävyssä, painotuksessa ja varauksissa. `That’s an interesting idea` voi olla myönteinen tai kohtelias tyrmäys. `I suppose so` kertoo haluttomuudesta sitoutua. `To be fair` ennakoi vastakkaista näkökulmaa. Nämä signaalit ovat tärkeämpiä kuin yksittäiset sanat."
+    },
+    {
+      "id": "b12",
+      "type": "table",
+      "headers": [
+        "Signaali",
+        "Mahdollinen merkitys",
+        "Esimerkki"
+      ],
+      "rows": [
+        [
+          "Actually",
+          "Korjaus tai eriävä näkemys",
+          "Actually, the data says otherwise."
+        ],
+        [
+          "To be fair",
+          "Myönnytys ennen kritiikkiä",
+          "To be fair, the team had limited time."
+        ],
+        [
+          "I suppose",
+          "Varaus, ei vahva sitoutuminen",
+          "I suppose we could try it."
+        ],
+        [
+          "That said",
+          "Vastakohta edelliselle",
+          "That said, the cost is still high."
+        ],
+        [
+          "You could argue",
+          "Varovainen väite",
+          "You could argue that the timing was wrong."
+        ]
+      ]
+    },
+    {
+      "id": "b13",
+      "type": "heading",
+      "text": "Lukeminen ja lähteiden arviointi",
+      "level": 2
+    },
+    {
+      "id": "b14",
+      "type": "paragraph",
+      "text": "Kriittinen lukija kysyy neljä asiaa: mitä väitetään, millä näytöllä, mitä oletetaan ja kenen näkökulmasta. Väite ilman näyttöä on mielipide. Näyttö ilman lähdettä on epäilyttävä. Oletus voi olla piilossa ja silti ohjata koko argumenttia."
+    },
+    {
+      "id": "b15",
+      "type": "table",
+      "headers": [
+        "Käsite",
+        "Kysymys",
+        "Esimerkki"
+      ],
+      "rows": [
+        [
+          "Claim",
+          "Mitä kirjoittaja väittää?",
+          "Remote work reduces productivity."
+        ],
+        [
+          "Evidence",
+          "Millä väite perustellaan?",
+          "A survey of 200 employees."
+        ],
+        [
+          "Assumption",
+          "Mitä pidetään itsestään selvänä?",
+          "That survey results generalize to all industries."
+        ],
+        [
+          "Perspective",
+          "Kuka puhuu ja kenelle?",
+          "A manager writing to other managers."
+        ],
+        [
+          "Limitation",
+          "Mitä aineisto ei kata?",
+          "The survey covers only knowledge work."
+        ],
+        [
+          "Counterargument",
+          "Mikä vastaväite on?",
+          "Office work may improve onboarding."
+        ]
+      ]
+    },
+    {
+      "id": "b16",
+      "type": "paragraph",
+      "text": "Lähdekritiikki ei tarkoita kaiken kyseenalaistamista. Se tarkoittaa, että erotat, mihin voit luottaa ja mihin et. Jos kaksi lähdettä ovat ristiriidassa, älä valitse mieluisampaa. Kerro, missä ne eroavat ja miksi."
+    },
+    {
+      "id": "b17",
+      "type": "heading",
+      "text": "Synteesi",
+      "level": 2
+    },
+    {
+      "id": "b18",
+      "type": "paragraph",
+      "text": "Synteesi yhdistää useita lähteitä yhdeksi jäsennellyksi kokonaisuudeksi. Se ei ole tiivistelmä lähteestä toisensa jälkeen, vaan uusi rakenne, jossa samankaltaisuudet, erot ja johtopäätökset näkyvät."
+    },
+    {
+      "id": "b19",
+      "type": "table",
+      "headers": [
+        "Vaihe",
+        "Tehtävä",
+        "Esimerkkikysymys"
+      ],
+      "rows": [
+        [
+          "1. Rajaa",
+          "Valitse teema",
+          "Mistä kaikki lähteet puhuvat?"
+        ],
+        [
+          "2. Ryhmittele",
+          "Jaa näkökulmiin",
+          "Mitkä tukevat ja mitkä vastustavat?"
+        ],
+        [
+          "3. Vertaa",
+          "Etsi erot",
+          "Missä lähteet ovat eri mieltä?"
+        ],
+        [
+          "4. Arvioi",
+          "Testaa näyttö",
+          "Kumpi perustelu on vahvempi?"
+        ],
+        [
+          "5. Johtopäätös",
+          "Muodosta oma kanta",
+          "Mitä kokonaisuudesta seuraa?"
+        ]
+      ]
+    },
+    {
+      "id": "b20",
+      "type": "callout",
+      "text": "Hyvä synteesi vastaa kysymykseen `mitä tästä seuraa`, ei kysymykseen `mitä kukin lähde sanoi`. Käytä lähteitä perusteluna, älä luettelona.",
+      "variant": "tip",
+      "title": "Muistisääntö"
+    },
+    {
+      "id": "b21",
+      "type": "heading",
+      "text": "Harjoitus",
+      "level": 2
+    },
+    {
+      "id": "b22",
+      "type": "paragraph",
+      "text": "Valitse kaksi lyhyttä englanninkielistä tekstiä samasta yhteiskunnallisesta aiheesta, esimerkiksi etätyöstä, tekoälystä tai koulutuksesta. Täytä vertailutaulukko, jossa on jokaisesta tekstistä väite, näyttö, oletus ja näkökulma."
+    },
+    {
+      "id": "b23",
+      "type": "paragraph",
+      "text": "Kirjoita sen jälkeen 150–180 sanan synteesi, jossa yhdistät molemmat tekstit. Älä kirjoita peräkkäisiä tiivistelmiä. Erottele, mistä lähteet ovat samaa mieltä, mistä eri mieltä ja mikä on oma johtopäätöksesi."
+    },
+    {
+      "id": "b24",
+      "type": "paragraph",
+      "text": "Kuuntele lopuksi lyhden englanninkielisen keskustelun tai haastattelun (noin 400 sanaa). Kirjaa pääajatus, kaksi yksityiskohtaa, puhujan asenne ja yksi asia, joka jäi epäselväksi. Palaa kohtaan, jossa tulkintasi oli epävarma."
+    },
+    {
+      "id": "b25",
+      "type": "heading",
+      "text": "Työelämän sovellus",
+      "level": 2
+    },
+    {
+      "id": "b26",
+      "type": "paragraph",
+      "text": "Kuvittele, että kaksi tiimiä on eri mieltä arkkitehtuuriratkaisusta. Toinen puolustaa nopeaa julkaisua, toinen pitkän aikavälin ylläpidettävyyttä. Kuuntele tai lue molempien perustelut ja kirjoita synteesi, jossa erotat faktat, oletukset ja riskit."
+    },
+    {
+      "id": "b27",
+      "type": "paragraph",
+      "text": "Pidä sen jälkeen lyhden puheen, jossa esität oman suosituksesi (noin 180 sanaa). Käytä vähintään kahta myönnytystä ja yhtä varovaista väitettä. Vastaa lopuksi kolmeen jatkokysymykseen. Tämä harjoitus valmentaa B2-näytön keskustelua ja teknistä perustelua. (SRC-0001#moduuli-17)"
+    },
+    {
+      "id": "b28",
+      "type": "heading",
+      "text": "Arviointikriteerit",
+      "level": 2
+    },
+    {
+      "id": "b29",
+      "type": "table",
+      "headers": [
+        "Kohde",
+        "Kriteeri",
+        "Sidottu oppitunnin tavoitteisiin"
+      ],
+      "rows": [
+        [
+          "Rakenne",
+          "Väite, perustelu, esimerkki",
+          "Abstraktien aiheiden käsittely"
+        ],
+        [
+          "Sanasto",
+          "Aksenttien ja asenteiden tunnistaminen",
+          "Kuuntelustrategioiden soveltaminen"
+        ],
+        [
+          "Viestintä",
+          "Kriittinen lukeminen ja synteesi",
+          "Lähteiden vertailu ja oman kannan muodostaminen"
+        ]
+      ]
+    },
+    {
+      "id": "b30",
+      "type": "heading",
+      "text": "Yhteenveto",
+      "level": 2
+    },
+    {
+      "id": "b31",
+      "type": "paragraph",
+      "text": "Abstrakteista aiheista keskustellaan vertaamalla, myöntämällä ja tekemällä johtopäätös. Kuuntelussa erota pääajatus, asenne ja vihjattu viesti. Lukemisessa testaa väite, näyttö, oletus ja näkökulma. Synteesi yhdistää lähteet uudeksi kokonaisuudeksi, ei peräkkäisiksi tiivistelmiksi."
+    },
+    {
+      "id": "b32",
+      "type": "paragraph",
+      "text": "Seuraavassa oppitunnissa harjoittelemme ammatillista kirjoittamista, argumentointia ja kokousten fasilitointia."
+    }
+  ]
+}

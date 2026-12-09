@@ -1,0 +1,473 @@
+{
+  "lesson_id": "01-09",
+  "language": "fi",
+  "title": "Kielioppi 21–22: Kertausharjoitukset ja vastausavain",
+  "estimated_minutes": 30,
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "paragraph",
+      "text": "(Lähde: SRC-0001#osa-4)"
+    },
+    {
+      "id": "b2",
+      "type": "heading",
+      "text": "21. Kertausharjoitukset",
+      "level": 2
+    },
+    {
+      "id": "b3",
+      "type": "paragraph",
+      "text": "Tee tehtävät ilman muistiinpanoja. Kirjoita vastaukset erilliselle paperille. Tarkista vastausavaimesta ja merkitse aiheet, joissa tarvitset lisäharjoitusta."
+    },
+    {
+      "id": "b4",
+      "type": "heading",
+      "text": "A. Valitse oikea aikamuoto",
+      "level": 3
+    },
+    {
+      "id": "b5",
+      "type": "table",
+      "headers": [
+        "Nro",
+        "Tehtävä"
+      ],
+      "rows": [
+        [
+          "1",
+          "She usually (works / is working) from home."
+        ],
+        [
+          "2",
+          "I (read / was reading) when you called."
+        ],
+        [
+          "3",
+          "We (have finished / finished) the task yesterday."
+        ],
+        [
+          "4",
+          "They (have lived / lived) here since 2021."
+        ],
+        [
+          "5",
+          "Look at the sky! It (will rain / is going to rain)."
+        ]
+      ]
+    },
+    {
+      "id": "b6",
+      "type": "heading",
+      "text": "B. Muodosta kysymys tai kielto",
+      "level": 3
+    },
+    {
+      "id": "b7",
+      "type": "table",
+      "headers": [
+        "Nro",
+        "Tehtävä"
+      ],
+      "rows": [
+        [
+          "6",
+          "He works in Helsinki. (kysymys)"
+        ],
+        [
+          "7",
+          "They saw the message. (kielto)"
+        ],
+        [
+          "8",
+          "She is ready. (kysymys)"
+        ],
+        [
+          "9",
+          "You have completed the form. (kysymys)"
+        ]
+      ]
+    },
+    {
+      "id": "b8",
+      "type": "heading",
+      "text": "C. Artikkelit ja määrät",
+      "level": 3
+    },
+    {
+      "id": "b9",
+      "type": "table",
+      "headers": [
+        "Nro",
+        "Tehtävä"
+      ],
+      "rows": [
+        [
+          "10",
+          "I need ______ information about the course."
+        ],
+        [
+          "11",
+          "She bought ______ new laptop."
+        ],
+        [
+          "12",
+          "There aren't ______ people here."
+        ],
+        [
+          "13",
+          "We have ______ time, so let's start."
+        ],
+        [
+          "14",
+          "______ software is updated regularly. (yleistävä artikkeli?)"
+        ]
+      ]
+    },
+    {
+      "id": "b10",
+      "type": "heading",
+      "text": "D. Modaalit ja ehtolauseet",
+      "level": 3
+    },
+    {
+      "id": "b11",
+      "type": "table",
+      "headers": [
+        "Nro",
+        "Tehtävä"
+      ],
+      "rows": [
+        [
+          "15",
+          "You ______ share your password. (kielto/sääntö)"
+        ],
+        [
+          "16",
+          "You ______ see a doctor. (neuvo)"
+        ],
+        [
+          "17",
+          "If it ______ (rain), we'll stay home."
+        ],
+        [
+          "18",
+          "If I ______ (be) you, I'd wait."
+        ],
+        [
+          "19",
+          "You ______ come tomorrow; the meeting is optional. (ei ole pakko)"
+        ]
+      ]
+    },
+    {
+      "id": "b12",
+      "type": "heading",
+      "text": "E. Prepositiot ja verbimuodot",
+      "level": 3
+    },
+    {
+      "id": "b13",
+      "type": "table",
+      "headers": [
+        "Nro",
+        "Tehtävä"
+      ],
+      "rows": [
+        [
+          "20",
+          "The meeting is ______ Friday ______ 9 o'clock."
+        ],
+        [
+          "21",
+          "It depends ______ the budget."
+        ],
+        [
+          "22",
+          "I'm interested ______ learning English."
+        ],
+        [
+          "23",
+          "We decided ______ (leave) early."
+        ],
+        [
+          "24",
+          "She enjoys ______ (read) technical articles."
+        ]
+      ]
+    },
+    {
+      "id": "b14",
+      "type": "heading",
+      "text": "F. Passiivi ja sivulauseet",
+      "level": 3
+    },
+    {
+      "id": "b15",
+      "type": "table",
+      "headers": [
+        "Nro",
+        "Tehtävä"
+      ],
+      "rows": [
+        [
+          "25",
+          "Muuta passiiviksi: *The team released the update.*"
+        ],
+        [
+          "26",
+          "Yhdistä *because*: *We stayed home. It was snowing.*"
+        ],
+        [
+          "27",
+          "Korjaa: *Could you tell me where is the office?*"
+        ],
+        [
+          "28",
+          "Valitse: *The colleague (who/which) helped me was very kind.*"
+        ]
+      ]
+    },
+    {
+      "id": "b16",
+      "type": "heading",
+      "text": "G. Käännä englanniksi",
+      "level": 3
+    },
+    {
+      "id": "b17",
+      "type": "table",
+      "headers": [
+        "Nro",
+        "Tehtävä"
+      ],
+      "rows": [
+        [
+          "29",
+          "Olen työskennellyt täällä kolme vuotta."
+        ],
+        [
+          "30",
+          "En yleensä juo kahvia iltaisin."
+        ],
+        [
+          "31",
+          "Jos meillä olisi enemmän aikaa, testaisimme ratkaisun."
+        ],
+        [
+          "32",
+          "Raportti lähetettiin eilen."
+        ],
+        [
+          "33",
+          "Voisitko kertoa, milloin kokous alkaa?"
+        ]
+      ]
+    },
+    {
+      "id": "b18",
+      "type": "heading",
+      "text": "22. Vastausavain",
+      "level": 2
+    },
+    {
+      "id": "b19",
+      "type": "table",
+      "headers": [
+        "Nro",
+        "Vastaus"
+      ],
+      "rows": [
+        [
+          "1",
+          "works"
+        ],
+        [
+          "2",
+          "was reading"
+        ],
+        [
+          "3",
+          "finished"
+        ],
+        [
+          "4",
+          "have lived"
+        ],
+        [
+          "5",
+          "is going to rain"
+        ],
+        [
+          "6",
+          "Does he work in Helsinki?"
+        ],
+        [
+          "7",
+          "They didn't see the message."
+        ],
+        [
+          "8",
+          "Is she ready?"
+        ],
+        [
+          "9",
+          "Have you completed the form?"
+        ],
+        [
+          "10",
+          "some (tai no article ennen yleistä ei-laskettavaa)"
+        ],
+        [
+          "11",
+          "a"
+        ],
+        [
+          "12",
+          "many"
+        ],
+        [
+          "13",
+          "little / a little (merkityksen mukaan)"
+        ],
+        [
+          "14",
+          "No article: *Software is updated regularly.*"
+        ],
+        [
+          "15",
+          "mustn't"
+        ],
+        [
+          "16",
+          "should"
+        ],
+        [
+          "17",
+          "rains"
+        ],
+        [
+          "18",
+          "were"
+        ],
+        [
+          "19",
+          "don't have to"
+        ],
+        [
+          "20",
+          "on, at"
+        ],
+        [
+          "21",
+          "on"
+        ],
+        [
+          "22",
+          "in"
+        ],
+        [
+          "23",
+          "to leave"
+        ],
+        [
+          "24",
+          "reading"
+        ],
+        [
+          "25",
+          "The update was released by the team."
+        ],
+        [
+          "26",
+          "We stayed home because it was snowing."
+        ],
+        [
+          "27",
+          "Could you tell me where the office is?"
+        ],
+        [
+          "28",
+          "who"
+        ],
+        [
+          "29",
+          "I have worked here for three years."
+        ],
+        [
+          "30",
+          "I don't usually drink coffee in the evenings."
+        ],
+        [
+          "31",
+          "If we had more time, we would test the solution."
+        ],
+        [
+          "32",
+          "The report was sent yesterday."
+        ],
+        [
+          "33",
+          "Could you tell me when the meeting starts?"
+        ]
+      ]
+    },
+    {
+      "id": "b20",
+      "type": "heading",
+      "text": "Osaamisen itsearviointi",
+      "level": 3
+    },
+    {
+      "id": "b21",
+      "type": "table",
+      "headers": [
+        "Taito",
+        "Osaan itsenäisesti",
+        "Tarvitsen kertausta"
+      ],
+      "rows": [
+        [
+          "Muodostan kysymykset ja kiellot",
+          "☐",
+          "☐"
+        ],
+        [
+          "Erotan present simple / continuous",
+          "☐",
+          "☐"
+        ],
+        [
+          "Erotan past simple / present perfect",
+          "☐",
+          "☐"
+        ],
+        [
+          "Käytän artikkeleita ja määränilmauksia",
+          "☐",
+          "☐"
+        ],
+        [
+          "Käytän prepositioita tavallisissa ilmauksissa",
+          "☐",
+          "☐"
+        ],
+        [
+          "Käytän modaaliverbeja ja ehtolauseita",
+          "☐",
+          "☐"
+        ],
+        [
+          "Muodostan passiivilauseita",
+          "☐",
+          "☐"
+        ],
+        [
+          "Yhdistän lauseita sivulauseilla ja sidesanoilla",
+          "☐",
+          "☐"
+        ]
+      ]
+    }
+  ]
+}

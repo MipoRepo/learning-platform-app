@@ -1,0 +1,850 @@
+{
+  "lesson_id": "01-10",
+  "language": "fi",
+  "title": "Epäsäännölliset verbit – yhteinen taulukko",
+  "estimated_minutes": 30,
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "paragraph",
+      "text": "(Lähde: SRC-0001#moduuli-1)"
+    },
+    {
+      "id": "b2",
+      "type": "heading",
+      "text": "Tavoite",
+      "level": 2
+    },
+    {
+      "id": "b3",
+      "type": "paragraph",
+      "text": "Tämän oppitunnin jälkeen tunnet kurssilla käytetyt epäsäännölliset verbit ja osaat käyttää niitä oikeissa aikamuodoissa (preesens, imperfekti ja perfekti). Voit tarkistaa taulukosta verbin muodon tarvittaessa missä tahansa oppitunnissa."
+    },
+    {
+      "id": "b4",
+      "type": "heading",
+      "text": "Selitys",
+      "level": 2
+    },
+    {
+      "id": "b5",
+      "type": "paragraph",
+      "text": "Englannissa valtaosa verbeistä on säännöllisiä: imperfekti ja perfekti muodostetaan lisäämällä perusmuotoon `-ed`. Epäsäännölliset verbit noudattavat omia kaavojaan, ja niitä käytetään koko kurssin ajan työelämässä ja ohjelmistotyön tilanteissa."
+    },
+    {
+      "id": "b6",
+      "type": "paragraph",
+      "text": "Taulukko kokoaa kurssin keskeiset epäsäännölliset verbit. Ryhmä-sarake kuvaa kaavaa. Ryhmä A tarkoittaa, että kaikki kolme muotoa ovat erilaisia: perusmuoto, imperfekti ja perfekti eroavat toisistaan, kuten do–did–done, forget–forgot–forgotten, go–went–gone ja know–knew–known. Ryhmä B tarkoittaa, että imperfekti ja perfekti ovat samat mutta erilaiset kuin perusmuoto, kuten bring–brought–brought. Ryhmä C tarkoittaa, että kaikki kolme muotoa ovat samat, kuten put–put–put, hit–hit–hit, hurt–hurt–hurt, let–let–let, set–set–set ja shut–shut–shut. Ryhmä D tarkoittaa, että verbillä on vaihtoehtoisia muotoja, esimerkiksi get–got–gotten tai got; vaihtelu liittyy usein murteisiin ja alueellisiin eroihin."
+    },
+    {
+      "id": "b7",
+      "type": "paragraph",
+      "text": "Jokaisesta verbistä on esimerkkilause ohjelmistotyön tai arjen kontekstissa."
+    },
+    {
+      "id": "b8",
+      "type": "paragraph",
+      "text": "Erikoistapauksena ryhmään A kuuluvat myös verbit become–became–become, come–came–come ja run–ran–run. Niissä imperfekti eroaa kahdesta muusta, mutta perusmuoto ja perfekti ovat keskenään samat. Ne merkitään ryhmään A, koska ne eivät täytä B-ryhmän määritelmää (imperfekti ja perfekti eivät ole samat) eivätkä C-ryhmän määritelmää (kaikki kolme muotoa eivät ole samat)."
+    },
+    {
+      "id": "b9",
+      "type": "paragraph",
+      "text": "Taulukon lie-rivin suomennos on \"maata\": lie–lay–lain tarkoittaa makaamista tai jonkin paikallaan olemista. Huomaa, että valehdella-verbi on eri verbi: lie–lied–lied on säännöllinen ja tarkoittaa valehtelemista, ei makaamista."
+    },
+    {
+      "id": "b10",
+      "type": "heading",
+      "text": "Epäsäännöllisten verbien taulukko",
+      "level": 2
+    },
+    {
+      "id": "b11",
+      "type": "table",
+      "headers": [
+        "Perusmuoto",
+        "Imperfekti",
+        "Perfekti",
+        "Suomennos",
+        "Esimerkkilause (ICT-konteksti)",
+        "Ryhmä"
+      ],
+      "rows": [
+        [
+          "be",
+          "was/were",
+          "been",
+          "olla",
+          "She is the lead developer.",
+          "A"
+        ],
+        [
+          "become",
+          "became",
+          "become",
+          "tulla",
+          "The system became slow after the update.",
+          "A"
+        ],
+        [
+          "begin",
+          "began",
+          "begun",
+          "aloittaa",
+          "They began testing the new feature yesterday.",
+          "A"
+        ],
+        [
+          "break",
+          "broke",
+          "broken",
+          "rikkoa",
+          "The build broke after the last commit.",
+          "A"
+        ],
+        [
+          "bring",
+          "brought",
+          "brought",
+          "tuoda",
+          "She brought the laptop to the meeting.",
+          "B"
+        ],
+        [
+          "build",
+          "built",
+          "built",
+          "rakentaa",
+          "The team built a new API in two sprints.",
+          "B"
+        ],
+        [
+          "buy",
+          "bought",
+          "bought",
+          "ostaa",
+          "We bought licenses for the whole department.",
+          "B"
+        ],
+        [
+          "catch",
+          "caught",
+          "caught",
+          "kiinni jäädä",
+          "The bug was caught during code review.",
+          "B"
+        ],
+        [
+          "choose",
+          "chose",
+          "chosen",
+          "valita",
+          "He chose the fastest cloud provider.",
+          "A"
+        ],
+        [
+          "come",
+          "came",
+          "come",
+          "tulla",
+          "The feature came with unexpected bugs.",
+          "A"
+        ],
+        [
+          "do",
+          "did",
+          "done",
+          "tehdä",
+          "We did not notice the error in time.",
+          "A"
+        ],
+        [
+          "draw",
+          "drew",
+          "drawn",
+          "piirtää",
+          "She drew the architecture diagram.",
+          "A"
+        ],
+        [
+          "drink",
+          "drank",
+          "drunk",
+          "juoda",
+          "They drank coffee during the stand-up.",
+          "A"
+        ],
+        [
+          "drive",
+          "drove",
+          "driven",
+          "ajaa",
+          "He drove the project forward alone.",
+          "A"
+        ],
+        [
+          "fall",
+          "fell",
+          "fallen",
+          "pudota",
+          "The server fell over during the launch.",
+          "A"
+        ],
+        [
+          "feel",
+          "felt",
+          "felt",
+          "tuntea",
+          "The team felt confident after the release.",
+          "B"
+        ],
+        [
+          "fight",
+          "fought",
+          "fought",
+          "taistella",
+          "We fought against tight deadlines.",
+          "B"
+        ],
+        [
+          "find",
+          "found",
+          "found",
+          "löytää",
+          "We found a critical bug in production.",
+          "B"
+        ],
+        [
+          "fly",
+          "flew",
+          "flown",
+          "lentää",
+          "She flew to the customer meeting.",
+          "A"
+        ],
+        [
+          "forget",
+          "forgot",
+          "forgotten",
+          "unohtaa",
+          "He forgot to push the branch.",
+          "A"
+        ],
+        [
+          "freeze",
+          "froze",
+          "frozen",
+          "jäätyä",
+          "The screen froze during the demo.",
+          "A"
+        ],
+        [
+          "get",
+          "got",
+          "got/gotten",
+          "saada",
+          "We got feedback from the client.",
+          "D"
+        ],
+        [
+          "give",
+          "gave",
+          "given",
+          "antaa",
+          "The manager gave clear instructions.",
+          "A"
+        ],
+        [
+          "go",
+          "went",
+          "gone",
+          "mennä",
+          "The deployment went smoothly.",
+          "A"
+        ],
+        [
+          "grow",
+          "grew",
+          "grown",
+          "kasvaa",
+          "The company grew fast last year.",
+          "A"
+        ],
+        [
+          "have",
+          "had",
+          "had",
+          "omata",
+          "We had a meeting at 9 AM.",
+          "B"
+        ],
+        [
+          "hear",
+          "heard",
+          "heard",
+          "kuulla",
+          "Did you hear about the outage?",
+          "B"
+        ],
+        [
+          "hide",
+          "hid",
+          "hidden",
+          "piilottaa",
+          "They hid the error messages.",
+          "A"
+        ],
+        [
+          "hit",
+          "hit",
+          "hit",
+          "osua",
+          "The deadline hit us unexpectedly.",
+          "C"
+        ],
+        [
+          "hold",
+          "held",
+          "held",
+          "pitää",
+          "We held a retrospective after the sprint.",
+          "B"
+        ],
+        [
+          "hurt",
+          "hurt",
+          "hurt",
+          "satuttaa",
+          "The bug hurt user experience.",
+          "C"
+        ],
+        [
+          "keep",
+          "kept",
+          "kept",
+          "pitää",
+          "Keep the branch up to date.",
+          "B"
+        ],
+        [
+          "know",
+          "knew",
+          "known",
+          "tietää",
+          "She knew the answer immediately.",
+          "B"
+        ],
+        [
+          "lay",
+          "laid",
+          "laid",
+          "laskea",
+          "He laid the foundation for the project.",
+          "A"
+        ],
+        [
+          "lead",
+          "led",
+          "led",
+          "johtaa",
+          "She led the development team.",
+          "B"
+        ],
+        [
+          "leave",
+          "left",
+          "left",
+          "lähteä / jättää",
+          "They left the bug unfixed.",
+          "B"
+        ],
+        [
+          "lend",
+          "lent",
+          "lent",
+          "lainata",
+          "He lent me his headphones.",
+          "B"
+        ],
+        [
+          "let",
+          "let",
+          "let",
+          "antaa / sallia",
+          "Let's test this before release.",
+          "C"
+        ],
+        [
+          "lie",
+          "lay",
+          "lain",
+          "makaamaan",
+          "The report lay on the desk.",
+          "A"
+        ],
+        [
+          "lose",
+          "lost",
+          "lost",
+          "menettää",
+          "We lost connection during the call.",
+          "A"
+        ],
+        [
+          "make",
+          "made",
+          "made",
+          "tehdä",
+          "We made a backup before the update.",
+          "A"
+        ],
+        [
+          "mean",
+          "meant",
+          "meant",
+          "tarkoittaa",
+          "He meant well with the suggestion.",
+          "A"
+        ],
+        [
+          "meet",
+          "met",
+          "met",
+          "tavata",
+          "We met the client at the conference.",
+          "B"
+        ],
+        [
+          "pay",
+          "paid",
+          "paid",
+          "maksaa",
+          "We paid for the premium plan.",
+          "B"
+        ],
+        [
+          "put",
+          "put",
+          "put",
+          "laittaa",
+          "Put the ticket in the backlog.",
+          "C"
+        ],
+        [
+          "read",
+          "read",
+          "read",
+          "lukea",
+          "She read the documentation twice.",
+          "C"
+        ],
+        [
+          "ride",
+          "rode",
+          "ridden",
+          "ratsastaa",
+          "He rode his bike to the office.",
+          "A"
+        ],
+        [
+          "ring",
+          "rang",
+          "rung",
+          "soittaa",
+          "The phone rang during the meeting.",
+          "A"
+        ],
+        [
+          "rise",
+          "rose",
+          "risen",
+          "nousta",
+          "The error rate rose after the update.",
+          "A"
+        ],
+        [
+          "run",
+          "ran",
+          "run",
+          "ajaa / suorittaa",
+          "We ran the tests in the pipeline.",
+          "A"
+        ],
+        [
+          "say",
+          "said",
+          "said",
+          "sanoa",
+          "He said the fix was ready.",
+          "A"
+        ],
+        [
+          "see",
+          "saw",
+          "seen",
+          "nähdä",
+          "We saw the problem in the logs.",
+          "A"
+        ],
+        [
+          "seek",
+          "sought",
+          "sought",
+          "etsiä",
+          "They sought a better solution.",
+          "A"
+        ],
+        [
+          "sell",
+          "sold",
+          "sold",
+          "myydä",
+          "The company sold the product worldwide.",
+          "A"
+        ],
+        [
+          "send",
+          "sent",
+          "sent",
+          "lähettää",
+          "She sent the report to the team.",
+          "A"
+        ],
+        [
+          "set",
+          "set",
+          "set",
+          "asettaa",
+          "We set the deadline for Friday.",
+          "A"
+        ],
+        [
+          "shake",
+          "shook",
+          "shaken",
+          "ravistaa",
+          "He shook hands with the client.",
+          "A"
+        ],
+        [
+          "shine",
+          "shone",
+          "shone",
+          "loistaa",
+          "Her idea shone during the presentation.",
+          "A"
+        ],
+        [
+          "shoot",
+          "shot",
+          "shot",
+          "ampua",
+          "The rocket shot into space.",
+          "A"
+        ],
+        [
+          "show",
+          "showed",
+          "shown/showed",
+          "näyttää",
+          "We showed the demo to stakeholders.",
+          "A"
+        ],
+        [
+          "shrink",
+          "shrank",
+          "shrunk",
+          "kutistua",
+          "The budget shrank after the cuts.",
+          "A"
+        ],
+        [
+          "shut",
+          "shut",
+          "shut",
+          "sulkea",
+          "They shut down the old server.",
+          "A"
+        ],
+        [
+          "sing",
+          "sang",
+          "sung",
+          "laulaa",
+          "She sang the company song.",
+          "A"
+        ],
+        [
+          "sink",
+          "sank",
+          "sunk",
+          "upota",
+          "The project sank without support.",
+          "A"
+        ],
+        [
+          "sit",
+          "sat",
+          "sat",
+          "istua",
+          "We sat in the back row.",
+          "A"
+        ],
+        [
+          "sleep",
+          "slept",
+          "slept",
+          "nukkua",
+          "He slept through the alert.",
+          "A"
+        ],
+        [
+          "speak",
+          "spoke",
+          "spoken",
+          "puhua",
+          "She spoke clearly at the conference.",
+          "A"
+        ],
+        [
+          "spend",
+          "spent",
+          "spent",
+          "viettää / käyttää",
+          "We spent two weeks on testing.",
+          "A"
+        ],
+        [
+          "stand",
+          "stood",
+          "stood",
+          "seisoa",
+          "He stood up to present the idea.",
+          "A"
+        ],
+        [
+          "steal",
+          "stole",
+          "stolen",
+          "varastaa",
+          "Someone stole the laptop from the desk.",
+          "A"
+        ],
+        [
+          "stick",
+          "stuck",
+          "stuck",
+          "jumittua",
+          "The feature stuck in review for weeks.",
+          "A"
+        ],
+        [
+          "strike",
+          "struck",
+          "struck",
+          "iskeä",
+          "The bug struck at the worst moment.",
+          "A"
+        ],
+        [
+          "swim",
+          "swam",
+          "swum",
+          "uida",
+          "He swam across the lake yesterday.",
+          "A"
+        ],
+        [
+          "take",
+          "took",
+          "taken",
+          "ottaa",
+          "We took a break after the sprint.",
+          "A"
+        ],
+        [
+          "teach",
+          "taught",
+          "taught",
+          "opettaa",
+          "She taught the team the new tool.",
+          "A"
+        ],
+        [
+          "tell",
+          "told",
+          "told",
+          "kertoa",
+          "He told us the release date.",
+          "A"
+        ],
+        [
+          "think",
+          "thought",
+          "thought",
+          "ajatella",
+          "We thought the fix was permanent.",
+          "A"
+        ],
+        [
+          "throw",
+          "threw",
+          "thrown",
+          "heittää",
+          "They threw away the old code.",
+          "A"
+        ],
+        [
+          "understand",
+          "understood",
+          "understood",
+          "ymmärtää",
+          "She understood the requirements at once.",
+          "A"
+        ],
+        [
+          "wake",
+          "woke",
+          "woken",
+          "herätä",
+          "He woke up early for the meeting.",
+          "A"
+        ],
+        [
+          "wear",
+          "wore",
+          "worn",
+          "käyttää (vaatteita)",
+          "She wore a suit to the interview.",
+          "A"
+        ],
+        [
+          "win",
+          "won",
+          "won",
+          "voittaa",
+          "We won the customer contract.",
+          "A"
+        ],
+        [
+          "write",
+          "wrote",
+          "written",
+          "kirjoittaa",
+          "He wrote the technical documentation.",
+          "A"
+        ]
+      ]
+    },
+    {
+      "id": "b12",
+      "type": "heading",
+      "text": "Yleiset virheet",
+      "level": 2
+    },
+    {
+      "id": "b13",
+      "type": "table",
+      "headers": [
+        "Väärin",
+        "Oikein",
+        "Selitys"
+      ],
+      "rows": [
+        [
+          "I goed to the meeting.",
+          "I went to the meeting.",
+          "`go` on epäsäännöllinen: went, gone."
+        ],
+        [
+          "She writed the report.",
+          "She wrote the report.",
+          "`write` on epäsäännöllinen: wrote, written."
+        ],
+        [
+          "We sended the email.",
+          "We sent the email.",
+          "`send` on epäsäännöllinen: sent, sent."
+        ],
+        [
+          "He buyed a laptop.",
+          "He bought a laptop.",
+          "`buy` on epäsäännöllinen: bought, bought."
+        ],
+        [
+          "They runned the tests.",
+          "They ran the tests.",
+          "`run` on epäsäännöllinen: ran, run."
+        ]
+      ]
+    },
+    {
+      "id": "b14",
+      "type": "heading",
+      "text": "Harjoitus",
+      "level": 2
+    },
+    {
+      "id": "b15",
+      "type": "paragraph",
+      "text": "Tee nämä tehtävät ilman muistiinpanoja. Kirjoita vastaukset erilliselle paperille tai dokumenttiin ja tarkista taulukosta."
+    },
+    {
+      "id": "b16",
+      "type": "table",
+      "headers": [
+        "Tehtävä",
+        "Aihe",
+        "Ohje"
+      ],
+      "rows": [
+        [
+          "1",
+          "Aikamuodot",
+          "Kirjoita lause imperfektissä: *I forgot to push the branch.*"
+        ],
+        [
+          "2",
+          "Aikamuodot",
+          "Kirjoita lause perfektissä: *We have fixed the bug.*"
+        ],
+        [
+          "3",
+          "Korjaus",
+          "Korjaa: *She drawed the diagram.*"
+        ],
+        [
+          "4",
+          "Korjaus",
+          "Korjaa: *He sended the pull request.*"
+        ],
+        [
+          "5",
+          "Oma lause",
+          "Kirjoita lause verbillä *deploy* (säännöllinen) ja *break* (epäsäännöllinen)."
+        ]
+      ]
+    },
+    {
+      "id": "b17",
+      "type": "heading",
+      "text": "Työelämän sovellus",
+      "level": 2
+    },
+    {
+      "id": "b18",
+      "type": "paragraph",
+      "text": "Kirjoita bugiraportti englanniksi (3–5 lausetta). Käytä vähintään kolmea epäsäännöllistä verbiä taulukosta (esim. *find, break, send*). Kerro, mikä meni pieleen, mitä teit ja miten tilanne korjattiin."
+    },
+    {
+      "id": "b19",
+      "type": "heading",
+      "text": "Yhteenveto",
+      "level": 2
+    },
+    {
+      "id": "b20",
+      "type": "paragraph",
+      "text": "Epäsäännölliset verbit oppii parhaiten käyttämällä niitä lauseissa. Palaa tähän taulukkoon aina, kun et ole varma verbimuodosta. Seuraavassa moduulissa (B1-vahvistaminen) nämä verbit toistuvat aikamuoto- ja työelämän harjoituksissa."
+    }
+  ]
+}

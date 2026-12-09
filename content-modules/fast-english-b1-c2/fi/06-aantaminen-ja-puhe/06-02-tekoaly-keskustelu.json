@@ -1,0 +1,121 @@
+{
+  "lesson_id": "06-02",
+  "language": "fi",
+  "title": "Tekoälypuhekumppani – keskustele englanniksi",
+  "estimated_minutes": 30,
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "paragraph",
+      "text": "(Lähde: SRC-0001#osa-4)"
+    },
+    {
+      "id": "b2",
+      "type": "heading",
+      "text": "Tavoite",
+      "level": 2
+    },
+    {
+      "id": "b3",
+      "type": "paragraph",
+      "text": "Tämän oppitunnin jälkeen osaat aloittaa englanninkielisen keskustelun tekoälyn kanssa, käyttää skenaariopromptteja eri työelämän tilanteisiin ja hyödyntää tekoälyn palautetta ääntämisen ja lauserakenteen tarkistamiseen."
+    },
+    {
+      "id": "b4",
+      "type": "heading",
+      "text": "Selitys",
+      "level": 2
+    },
+    {
+      "id": "b5",
+      "type": "paragraph",
+      "text": "Tekoäly sopii harjoituskumppaniksi, koska se on aina saatavilla, ei väsy ja voi muuttaa vaikeustasoa nopeasti. Tärkeintä on, että annat tekoälylle tarkat ohjeet (prompti), joissa kerrot tason, roolin ja haluamasi palautteen muodon. Tekstipohjaisessa chatissa tekoäly ei kuule ääntämistäsi — se tarkistaa vain lauserakenteen ja sanaston. Ääntämisen tarkistus vaatii erillistä puheentunnistusta tai äänitiedostoa."
+    },
+    {
+      "id": "b6",
+      "type": "heading",
+      "text": "Aloitusprompti",
+      "level": 2
+    },
+    {
+      "id": "b7",
+      "type": "paragraph",
+      "text": "Kopioi tämä tekoälykeskusteluun ja täydennä sulkeissa olevat kohdat:"
+    },
+    {
+      "id": "b8",
+      "type": "paragraph",
+      "text": "Ole englannin keskustelukumppani [B1/B2/C1]-tasolle. Keskustele aiheesta [aihe, esim. päivittäinen stand-up]. Korjaa virheet vastauksesi lopussa kolmella rivillä: korjattu lause, syy ja yksi parannusehdotus. Älä keskeytä puhettani. Käytä selkeää, neutraalia englantia."
+    },
+    {
+      "id": "b9",
+      "type": "heading",
+      "text": "Skenaariopromptit eri tasoille",
+      "level": 2
+    },
+    {
+      "id": "b10",
+      "type": "table",
+      "headers": [
+        "Taso",
+        "Skenaario",
+        "Promptin ydin"
+      ],
+      "rows": [
+        [
+          "B1 (Mod. 2)",
+          "Daily stand-up",
+          "\"Ole tiiminjäsen daily stand-upissa. Kerro kolme asiaa: mitä teit eilen, mitä teet tänään ja mikä estää. Kysy minulta palautetta.\""
+        ],
+        [
+          "B2 (Mod. 3)",
+          "Bugiraportti ja code review",
+          "\"Ole kollega, joka tarkistaa koodiani. Selitä bugi ja ehdota korjausta. Kysy minulta perusteluja.\""
+        ],
+        [
+          "C1 (Mod. 4)",
+          "Incident-puhelu ja neuvottelu",
+          "\"Ole tekninen johtaja. Neuvottele prioriteeteista ja resursseista. Käytä ammattimaista sävyä.\""
+        ],
+        [
+          "C2 (Mod. 6)",
+          "Konferenssiesitys ja väittely",
+          "\"Ole konferenssiyleisö. Haasta väitteitäni ja kysy kriittisiä kysymyksiä.\""
+        ]
+      ]
+    },
+    {
+      "id": "b11",
+      "type": "heading",
+      "text": "Harjoitus",
+      "level": 2
+    },
+    {
+      "id": "b12",
+      "type": "paragraph",
+      "text": "Valitse yksi skenaario ja aloita keskustelu tekoälyn kanssa aloituspromptilla. Kirjoita vastauksesi ja lue ne ääneen. Pyydä tekoälyltä palautetta lauserakenteesta ja sanastosta."
+    },
+    {
+      "id": "b13",
+      "type": "heading",
+      "text": "Työelämän sovellus",
+      "level": 2
+    },
+    {
+      "id": "b14",
+      "type": "paragraph",
+      "text": "Käytä tekoälypuhekumppania harjoitellaksesi tulevaa kokousta tai esitystä. Kirjoita keskustelusta ylös kolme asiaa, joita haluat parantaa seuraavalla kerralla."
+    },
+    {
+      "id": "b15",
+      "type": "heading",
+      "text": "Yhteenveto",
+      "level": 2
+    },
+    {
+      "id": "b16",
+      "type": "paragraph",
+      "text": "Tekoäly on hyödyllinen harjoituskumppani, mutta sen palaute on ehdotus, ei totuus. Varmista tärkeät asiat ihmisen opettajan tai oppikirjan avulla. Älä jaa luottamuksellisia työtekstejä tekoälylle."
+    }
+  ]
+}
