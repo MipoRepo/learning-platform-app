@@ -254,6 +254,7 @@ def get_course_progress(course_id: str):
             "preferred_course_language", course_data.get("default_language", "fi")
         ),
         completed_lessons=completed,
+        in_progress_lessons=course_entry.get("in_progress_lessons", []),
         last_accessed_lesson=course_entry.get("last_accessed_lesson"),
         completion_percentage=calculate_completion_percentage(len(completed), total_lessons),
     )
@@ -288,6 +289,77 @@ def mark_lesson_completed(course_id: str, lesson_id: str):
             "preferred_course_language", course_data.get("default_language", "fi")
         ),
         completed_lessons=completed,
+        in_progress_lessons=course_entry.get("in_progress_lessons", []),
+        last_accessed_lesson=course_entry.get("last_accessed_lesson"),
+        completion_percentage=calculate_completion_percentage(len(completed), total_lessons),
+    )
+
+
+# Merkitsee oppitunnin kesken (aloitetuksi, ei vielä suoritetuksi)
+@app.post("/api/progress/{course_id}/{lesson_id}/in-progress", response_model=CourseProgress)
+def mark_lesson_in_progress(course_id: str, lesson_id: str):
+    manifest_path = CONTENT_DIR / course_id / "course.json"
+    course_data = read_json_file(
+        manifest_path,
+        f"Kurssia '{course_id}' ei löytynyt.",
+    )
+
+    # Varmistetaan, että oppitunti on olemassa kurssissa ennen merkintää
+    if find_lesson_reference(course_data, lesson_id) is None:
+        raise HTTPException(
+            status_code=404,
+            detail=f"Oppituntia '{lesson_id}' ei löytynyt kurssista '{course_id}'.",
+        )
+
+    total_lessons = count_course_lessons(course_data)
+
+    progress_store = get_progress_repository()
+    course_entry = progress_store.mark_in_progress(
+        course_id, lesson_id, course_data.get("default_language", "fi")
+    )
+
+    completed = course_entry.get("completed_lessons", [])
+    return CourseProgress(
+        preferred_course_language=course_entry.get(
+            "preferred_course_language", course_data.get("default_language", "fi")
+        ),
+        completed_lessons=completed,
+        in_progress_lessons=course_entry.get("in_progress_lessons", []),
+        last_accessed_lesson=course_entry.get("last_accessed_lesson"),
+        completion_percentage=calculate_completion_percentage(len(completed), total_lessons),
+    )
+
+
+# Poistaa oppitunnin kesken-merkinnän
+@app.delete("/api/progress/{course_id}/{lesson_id}/in-progress", response_model=CourseProgress)
+def unmark_lesson_in_progress(course_id: str, lesson_id: str):
+    manifest_path = CONTENT_DIR / course_id / "course.json"
+    course_data = read_json_file(
+        manifest_path,
+        f"Kurssia '{course_id}' ei löytynyt.",
+    )
+
+    # Varmistetaan, että oppitunti on olemassa kurssissa ennen poistoa
+    if find_lesson_reference(course_data, lesson_id) is None:
+        raise HTTPException(
+            status_code=404,
+            detail=f"Oppituntia '{lesson_id}' ei löytynyt kurssista '{course_id}'.",
+        )
+
+    total_lessons = count_course_lessons(course_data)
+
+    progress_store = get_progress_repository()
+    course_entry = progress_store.unmark_in_progress(
+        course_id, lesson_id, course_data.get("default_language", "fi")
+    )
+
+    completed = course_entry.get("completed_lessons", [])
+    return CourseProgress(
+        preferred_course_language=course_entry.get(
+            "preferred_course_language", course_data.get("default_language", "fi")
+        ),
+        completed_lessons=completed,
+        in_progress_lessons=course_entry.get("in_progress_lessons", []),
         last_accessed_lesson=course_entry.get("last_accessed_lesson"),
         completion_percentage=calculate_completion_percentage(len(completed), total_lessons),
     )
@@ -322,6 +394,7 @@ def unmark_lesson_completed(course_id: str, lesson_id: str):
             "preferred_course_language", course_data.get("default_language", "fi")
         ),
         completed_lessons=completed,
+        in_progress_lessons=course_entry.get("in_progress_lessons", []),
         last_accessed_lesson=course_entry.get("last_accessed_lesson"),
         completion_percentage=calculate_completion_percentage(len(completed), total_lessons),
     )

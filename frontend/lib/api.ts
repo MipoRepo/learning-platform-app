@@ -128,3 +128,25 @@ export function unmarkLessonCompleted(
         { method: "DELETE" },
     );
 }
+
+// Merkitsee oppitunnin kesken (aloitetuksi).
+export function markLessonInProgress(
+    courseId: string,
+    lessonId: string,
+): Promise<CourseProgress> {
+    return fetchJson<CourseProgress>(
+        `/api/progress/${encodeURIComponent(courseId)}/${encodeURIComponent(lessonId)}/in-progress`,
+        { method: "POST" },
+    );
+}
+
+// Poistaa oppitunnin kesken-merkinnän.
+export function unmarkLessonInProgress(
+    courseId: string,
+    lessonId: string,
+): Promise<CourseProgress> {
+    return fetchJson<CourseProgress>(
+        `/api/progress/${encodeURIComponent(courseId)}/${encodeURIComponent(lessonId)}/in-progress`,
+        { method: "DELETE" },
+    );
+}

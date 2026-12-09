@@ -68,6 +68,7 @@ export type LessonDetail = {
 export type CourseProgress = {
     preferred_course_language: Language;
     completed_lessons: string[];
+    in_progress_lessons: string[];
     last_accessed_lesson: string | null;
     completion_percentage: number;
 };

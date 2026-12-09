@@ -85,6 +85,20 @@ completed_lessons_table = Table(
     Column("completed_at", String(32), nullable=False),
 )
 
+# Kesken olevat oppitunnit. Yhdistetty pääavain estää duplikaatit.
+in_progress_lessons_table = Table(
+    "in_progress_lessons",
+    metadata,
+    Column(
+        "course_id",
+        String(128),
+        ForeignKey("courses.course_id", ondelete="CASCADE"),
+        primary_key=True,
+    ),
+    Column("lesson_id", String(128), primary_key=True),
+    Column("started_at", String(32), nullable=False),
+)
+
 # Sisäinen kirjanpito siitä, onko JSON-migraatio jo tehty.
 storage_meta_table = Table(
     "storage_meta",
@@ -165,6 +179,20 @@ class ProgressRepository(ABC):
     ) -> Dict[str, Any]:
         raise NotImplementedError
 
+    # Merkitsee oppitunnin kesken (aloitetuksi).
+    @abstractmethod
+    def mark_in_progress(
+        self, course_id: str, lesson_id: str, default_language: str = "fi"
+    ) -> Dict[str, Any]:
+        raise NotImplementedError
+
+    # Poistaa oppitunnin kesken-merkinnän.
+    @abstractmethod
+    def unmark_in_progress(
+        self, course_id: str, lesson_id: str, default_language: str = "fi"
+    ) -> Dict[str, Any]:
+        raise NotImplementedError
+
     # Siirtää vanhan JSON-tiedoston sisällön tähän tallennukseen.
     @abstractmethod
     def import_from_json(self, json_path: Path) -> Dict[str, int]:
@@ -185,6 +213,7 @@ def _default_course_progress(default_language: str) -> Dict[str, Any]:
     return {
         "preferred_course_language": default_language,
         "completed_lessons": [],
+        "in_progress_lessons": [],
         "last_accessed_lesson": None,
     }
 
@@ -241,6 +270,7 @@ class JsonProgressRepository(ProgressRepository):
                 "preferred_course_language", default_language
             ),
             "completed_lessons": list(entry.get("completed_lessons", [])),
+            "in_progress_lessons": list(entry.get("in_progress_lessons", [])),
             "last_accessed_lesson": entry.get("last_accessed_lesson"),
         }
 
@@ -253,6 +283,12 @@ class JsonProgressRepository(ProgressRepository):
         )
         if lesson_id not in entry["completed_lessons"]:
             entry["completed_lessons"].append(lesson_id)
+        # Suoritus poistaa kesken-merkinnän samasta oppitunnista.
+        entry["in_progress_lessons"] = [
+            lid
+            for lid in entry.get("in_progress_lessons", [])
+            if lid != lesson_id
+        ]
         entry["last_accessed_lesson"] = lesson_id
         self._write(data)
         return self.get_course_progress(course_id, default_language)
@@ -266,6 +302,36 @@ class JsonProgressRepository(ProgressRepository):
         )
         if lesson_id in entry["completed_lessons"]:
             entry["completed_lessons"].remove(lesson_id)
+        self._write(data)
+        return self.get_course_progress(course_id, default_language)
+
+    def mark_in_progress(
+        self, course_id: str, lesson_id: str, default_language: str = "fi"
+    ) -> Dict[str, Any]:
+        data = self._read()
+        entry = data["courses"].setdefault(
+            course_id, _default_course_progress(default_language)
+        )
+        in_progress = entry.setdefault("in_progress_lessons", [])
+        if (
+            lesson_id not in in_progress
+            and lesson_id not in entry["completed_lessons"]
+        ):
+            in_progress.append(lesson_id)
+        entry["last_accessed_lesson"] = lesson_id
+        self._write(data)
+        return self.get_course_progress(course_id, default_language)
+
+    def unmark_in_progress(
+        self, course_id: str, lesson_id: str, default_language: str = "fi"
+    ) -> Dict[str, Any]:
+        data = self._read()
+        entry = data["courses"].setdefault(
+            course_id, _default_course_progress(default_language)
+        )
+        in_progress = entry.setdefault("in_progress_lessons", [])
+        if lesson_id in in_progress:
+            in_progress.remove(lesson_id)
         self._write(data)
         return self.get_course_progress(course_id, default_language)
 
@@ -335,9 +401,18 @@ class DatabaseProgressRepository(ProgressRepository):
                 completed_lessons_table.c.lesson_id,
             )
         ).scalars().all()
+        progress_rows = connection.execute(
+            select(in_progress_lessons_table.c.lesson_id)
+            .where(in_progress_lessons_table.c.course_id == course_id)
+            .order_by(
+                in_progress_lessons_table.c.started_at,
+                in_progress_lessons_table.c.lesson_id,
+            )
+        ).scalars().all()
         return {
             "preferred_course_language": course_row["preferred_course_language"],
             "completed_lessons": list(lesson_rows),
+            "in_progress_lessons": list(progress_rows),
             "last_accessed_lesson": course_row["last_accessed_lesson"],
         }
 
@@ -428,6 +503,13 @@ class DatabaseProgressRepository(ProgressRepository):
                         )
                 except IntegrityError:
                     pass
+            # Suoritus poistaa oppitunnin kesken-merkinnän.
+            connection.execute(
+                in_progress_lessons_table.delete().where(
+                    in_progress_lessons_table.c.course_id == course_id,
+                    in_progress_lessons_table.c.lesson_id == lesson_id,
+                )
+            )
             return self._read_course(connection, course_id, default_language)
 
     def unmark_completed(
@@ -439,6 +521,59 @@ class DatabaseProgressRepository(ProgressRepository):
                 completed_lessons_table.delete().where(
                     completed_lessons_table.c.course_id == course_id,
                     completed_lessons_table.c.lesson_id == lesson_id,
+                )
+            )
+            return self._read_course(connection, course_id, default_language)
+
+    def mark_in_progress(
+        self, course_id: str, lesson_id: str, default_language: str = "fi"
+    ) -> Dict[str, Any]:
+        with self.engine.begin() as connection:
+            self._ensure_course(connection, course_id, default_language)
+            connection.execute(
+                courses_table.update()
+                .where(courses_table.c.course_id == course_id)
+                .values(last_accessed_lesson=lesson_id)
+            )
+            # Valmis oppitunti ei voi olla samalla kesken-tilassa.
+            already_completed = connection.execute(
+                select(completed_lessons_table.c.lesson_id).where(
+                    completed_lessons_table.c.course_id == course_id,
+                    completed_lessons_table.c.lesson_id == lesson_id,
+                )
+            ).first()
+            if already_completed is None:
+                exists = connection.execute(
+                    select(in_progress_lessons_table.c.lesson_id).where(
+                        in_progress_lessons_table.c.course_id == course_id,
+                        in_progress_lessons_table.c.lesson_id == lesson_id,
+                    )
+                ).first()
+                if exists is None:
+                    try:
+                        # Savepoint sallii virheen käsittelyn myös
+                        # PostgreSQL:ssä rinnakkaispyyntöjen varalta.
+                        with connection.begin_nested():
+                            connection.execute(
+                                in_progress_lessons_table.insert().values(
+                                    course_id=course_id,
+                                    lesson_id=lesson_id,
+                                    started_at=datetime.now(timezone.utc).isoformat(),
+                                )
+                            )
+                    except IntegrityError:
+                        pass
+            return self._read_course(connection, course_id, default_language)
+
+    def unmark_in_progress(
+        self, course_id: str, lesson_id: str, default_language: str = "fi"
+    ) -> Dict[str, Any]:
+        with self.engine.begin() as connection:
+            self._ensure_course(connection, course_id, default_language)
+            connection.execute(
+                in_progress_lessons_table.delete().where(
+                    in_progress_lessons_table.c.course_id == course_id,
+                    in_progress_lessons_table.c.lesson_id == lesson_id,
                 )
             )
             return self._read_course(connection, course_id, default_language)
@@ -525,6 +660,21 @@ class DatabaseProgressRepository(ProgressRepository):
                                 )
                             )
                             lesson_count += 1
+                    for lesson_id in entry.get("in_progress_lessons", []):
+                        exists = connection.execute(
+                            select(in_progress_lessons_table.c.lesson_id).where(
+                                in_progress_lessons_table.c.course_id == course_id,
+                                in_progress_lessons_table.c.lesson_id == lesson_id,
+                            )
+                        ).first()
+                        if exists is None:
+                            connection.execute(
+                                in_progress_lessons_table.insert().values(
+                                    course_id=course_id,
+                                    lesson_id=lesson_id,
+                                    started_at=datetime.now(timezone.utc).isoformat(),
+                                )
+                            )
                 connection.execute(
                     storage_meta_table.insert().values(
                         key="json_import_completed", value="1"

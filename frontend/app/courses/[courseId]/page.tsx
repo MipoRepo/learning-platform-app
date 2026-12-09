@@ -10,7 +10,7 @@ import { ModuleList } from "@/components/courses/ModuleList";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { TranslatedText } from "@/components/ui/TranslatedText";
-import { ApiError, getCourse } from "@/lib/api";
+import { ApiError, getCourse, getProgress } from "@/lib/api";
 import { resolveCourseLanguage } from "@/lib/progress";
 import type { CourseManifest } from "@/lib/types";
 
@@ -61,6 +61,20 @@ async function CourseContent({
     // Käyttöliittymän kieli on erillinen React-kontekstin asia.
     const language = resolveCourseLanguage(course, requestedLanguage);
 
+    // Edistyminen haetaan moduulien tilamerkintöjä (aloittamatta / kesken /
+    // suoritettu) varten. Jos haku epäonnistuu, moduulit näytetään
+    // aloittamattomina.
+    let completedLessons: string[] = [];
+    let inProgressLessons: string[] = [];
+    try {
+        const progress = await getProgress(courseId);
+        completedLessons = progress.completed_lessons;
+        inProgressLessons = progress.in_progress_lessons ?? [];
+    } catch {
+        completedLessons = [];
+        inProgressLessons = [];
+    }
+
     return (
         <>
             <CourseLanguageSync
@@ -94,7 +108,12 @@ async function CourseContent({
                         <TranslatedText translationKey="modulesHeading" />
                     </h2>
                     <div className="mt-4">
-                        <ModuleList course={course} language={language} />
+                        <ModuleList
+                            course={course}
+                            language={language}
+                            completedLessons={completedLessons}
+                            inProgressLessons={inProgressLessons}
+                        />
                     </div>
                 </section>
 

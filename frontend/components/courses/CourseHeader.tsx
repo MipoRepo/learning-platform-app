@@ -37,13 +37,6 @@ export function CourseHeader({ course, language }: CourseHeaderProps) {
                         </span>
                     ))}
                 </div>
-                <span aria-hidden="true">·</span>
-                <span>
-                    <span className="sr-only">
-                        <TranslatedText translationKey="estimatedDuration" />:{" "}
-                    </span>
-                    {course.estimated_hours} h
-                </span>
             </div>
         </header>
     );

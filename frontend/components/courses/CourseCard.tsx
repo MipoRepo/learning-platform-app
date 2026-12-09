@@ -42,12 +42,6 @@ export function CourseCard({ course }: CourseCardProps) {
                             </span>
                         ))}
                     </div>
-                    <span className="shrink-0 text-xs text-muted">
-                        <span className="sr-only">
-                            {t("estimatedDuration")}:{" "}
-                        </span>
-                        {course.estimated_hours} h
-                    </span>
                 </div>
 
                 <h2 className="mt-4 text-xl font-semibold text-foreground transition-colors group-hover:text-accent">

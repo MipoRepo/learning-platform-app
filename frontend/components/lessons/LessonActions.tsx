@@ -13,7 +13,9 @@ import { Button, buttonClassName } from "@/components/ui/Button";
 import { useLanguage } from "@/contexts/LanguageProvider";
 import {
     markLessonCompleted,
+    markLessonInProgress,
     unmarkLessonCompleted,
+    unmarkLessonInProgress,
 } from "@/lib/api";
 import type { CourseProgress } from "@/lib/types";
 
@@ -39,6 +41,7 @@ export function LessonActions({
     const [failed, setFailed] = useState(false);
 
     const completed = progress.completed_lessons.includes(lessonId);
+    const inProgress = progress.in_progress_lessons.includes(lessonId);
 
     async function handleToggle() {
         if (pending) {
@@ -50,10 +53,14 @@ export function LessonActions({
             ? progress.completed_lessons.filter((id) => id !== lessonId)
             : [...progress.completed_lessons, lessonId];
 
-        // Optimistinen päivitys ennen backend-vastausta.
+        // Optimistinen päivitys ennen backend-vastausta. Valmistuminen
+        // poistaa oppitunnin kesken-listalta.
         setProgress({
             ...progress,
             completed_lessons: optimisticLessons,
+            in_progress_lessons: completed
+                ? progress.in_progress_lessons
+                : progress.in_progress_lessons.filter((id) => id !== lessonId),
         });
         setPending(true);
         setFailed(false);
@@ -76,6 +83,40 @@ export function LessonActions({
         }
     }
 
+    async function handleToggleInProgress() {
+        if (pending) {
+            return;
+        }
+
+        const previousProgress = progress;
+        const optimisticInProgress = inProgress
+            ? progress.in_progress_lessons.filter((id) => id !== lessonId)
+            : [...progress.in_progress_lessons, lessonId];
+
+        // Optimistinen päivitys ennen backend-vastausta.
+        setProgress({
+            ...progress,
+            in_progress_lessons: optimisticInProgress,
+        });
+        setPending(true);
+        setFailed(false);
+
+        try {
+            const updated = inProgress
+                ? await unmarkLessonInProgress(courseId, lessonId)
+                : await markLessonInProgress(courseId, lessonId);
+
+            setProgress(updated);
+            router.refresh();
+        } catch {
+            // Virheessä palautetaan edellinen tila ja näytetään ilmoitus.
+            setProgress(previousProgress);
+            setFailed(true);
+        } finally {
+            setPending(false);
+        }
+    }
+
     return (
         <div className="mt-8 border-t border-border pt-6">
             {failed ? (
@@ -88,15 +129,30 @@ export function LessonActions({
             ) : null}
 
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <Button
-                    variant={completed ? "secondary" : "primary"}
-                    onClick={handleToggle}
-                    disabled={pending}
-                    aria-pressed={completed}
-                    aria-busy={pending}
-                >
-                    {completed ? t("markIncomplete") : t("markCompleted")}
-                </Button>
+                <div className="flex flex-wrap items-center gap-2">
+                    <Button
+                        variant={completed ? "secondary" : "primary"}
+                        onClick={handleToggle}
+                        disabled={pending}
+                        aria-pressed={completed}
+                        aria-busy={pending}
+                    >
+                        {completed ? t("markIncomplete") : t("markCompleted")}
+                    </Button>
+                    {!completed && (
+                        <Button
+                            variant="secondary"
+                            onClick={handleToggleInProgress}
+                            disabled={pending}
+                            aria-pressed={inProgress}
+                            aria-busy={pending}
+                        >
+                            {inProgress
+                                ? t("markNotInProgress")
+                                : t("markInProgress")}
+                        </Button>
+                    )}
+                </div>
 
                 <nav
                     aria-label={t("lessonsHeading")}

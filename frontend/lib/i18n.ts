@@ -58,13 +58,87 @@ const fi = {
     progressLabel: "Edistyminen",
     progressLoading: "Ladataan edistymistä...",
     progressUnavailable: "Edistyminen ei saatavilla",
+    moduleStatusNotStarted: "Aloittamatta",
+    moduleStatusInProgress: "Kesken",
+    moduleStatusCompleted: "Suoritettu",
     languagesLabel: "Kielet",
     estimatedDuration: "Arvioitu kesto",
     openCourse: "Avaa kurssi",
     markCompleted: "Merkitse suoritetuksi",
     markIncomplete: "Poista suoritusmerkintä",
+    markInProgress: "Merkitse kesken",
+    markNotInProgress: "Poista kesken-merkintä",
     continueLearning: "Jatka opiskelua",
     loading: "Ladataan...",
+    futureFeaturesHeading: "Tulevaisuuden ominaisuudet",
+    futureFeaturesDescription:
+        "Oppimisalusta kehittyy vaiheittain. Seuraavaksi suunnitteilla on muun muassa:",
+    featureAiCreationTitle: "Tekoälyavusteinen kurssin luonti",
+    featureAiCreationText:
+        "AI-professori rakentaa kurssin juuri sinun tarpeisiisi. Tieto muuttuu uudeksi oppimispoluksi ja selkeiksi muistiinpanoiksi.",
+    featureCourseManagementTitle: "Kurssinhallinta ja osallistujat",
+    featureCourseManagementText:
+        "Opettajan työpöytä: lisää ja kutsu oppijoita, seuraa osallistujien etenemistä ja hallitse avoimien kurssien osallistujia vaivattomasti yhdestä paikasta.",
+    featureDashboardTitle: "Oma hallintapaneeli",
+    featureDashboardText:
+        "Käyttäjäkohtainen näkymä omiin kursseihin, edistymiseen ja asetuksiin.",
+    featureAuthTitle: "Kirjautuminen ja tunnuksen luonti",
+    featureAuthText:
+        "Käyttäjätilit ja pilvisynkronointi: opiskeludata säilyy useiden laitteiden välillä.",
+    featureCertificatesTitle: "Kurssitodistukset",
+    featureCertificatesText:
+        "Suoritetusta kurssista ladattava todistus, kun kaikki moduulit on käyty läpi.",
+    featureIntegrationTitle: "Backend ja integraatio",
+    featureIntegrationText:
+        "Järjestelmä tarjoaa valmiin backendin ja integraation: tänne luotu kurssi upotetaan sellaisenaan omiin järjestelmiisi tai viimeistellään kurssin tekijän omaan brändiin sopivaksi.",
+    systemPitchTitle: "Miksi tyytyisit valmiiseen kurssiin, kun voit rakentaa juuri itsellesi sopivan?",
+    systemPitchText:
+        "Jokainen idea, dokumentti ja oivallus sisältää mahdollisuuden oppia jotain uutta. AI-professori auttaa muuttamaan ne yksilöllisiksi oppimiskokemuksiksi – olitpa kehittämässä omaa osaamistasi, jakamassa tietoa tai rakentamassa koulutusta muille. Vähemmän manuaalista työtä, enemmän mahdollisuuksia kehittyä.",
+    featureVisibilityTitle: "Julkiset, yksityiset ja ryhmäkurssit",
+    featureVisibilityText:
+        "Valitse kurssisi näkyvyys: avoin kaikille, kutsupohjainen yksityinen tai vain oman ryhmäsi sisäinen — sama kurssiympäristö taipuu kaikkiin tilanteisiin.",
+    featureExercisesTitle: "Harjoitukset ja osaamiskokeet",
+    featureExercisesText:
+        "Rakenna harjoitteita ja testaa osaamistasi kokeilla, jotka AI-professori on laatinut kurssistasi — harjoitus vahvistaa oppimisen ja koe näyttää, kuinka pitkälle olet edennyt.",
+    audienceLearnersTitle: "Oppijoille",
+    audienceLearnersSubtitle:
+        "Kielitaito, urataidot ja uudet aiheet hallintaan omaan tahtiin",
+    audienceLearnersText:
+        "Unohda loputon tiedon etsiminen ja sekavat muistiinpanot. Syötä tavoitteesi tai omat materiaalisi sisään, ja AI-professori rakentaa sinulle selkeän oppimispolun, harjoitukset sekä kokeet, jotka mukautuvat omaan lähtötasoosi ja näyttävät edistymisesi selkeästi.",
+    audienceLearnersCta: "Kokeile valmista demokurssia",
+    audienceTrainersTitle: "Kouluttajille",
+    audienceTrainersSubtitle:
+        "Muuta luennot, valmennukset ja osaamisesi valmiiksi kurssiksi",
+    audienceTrainersText:
+        "Säästä kymmeniä tunteja materiaalin kokoamisessa ja muotoilussa. AI-professori jäsentää raakatekstisi ja ideasi pedagogisesti toimivaksi kurssiksi, ja yhtenäisestä työpöydästä kutsut osallistujat, seuraat edistymistä ja hallitset avoimia tai kutsupohjaisia ryhmiä.",
+    audienceTrainersCta: "Katso, miten kurssiympäristö toimii",
+    audienceOrganizationsTitle: "Yrityksille ja organisaatioille",
+    audienceOrganizationsSubtitle:
+        "Perehdytykset, tuotekoulutukset ja sisäiset ohjeet valmiiksi minuuteissa",
+    audienceOrganizationsText:
+        "Unohda hajanaiset ohjedokumentit ja raskas kurssien rakentaminen. Syötä jäsentelemätön materiaali sisään missä muodossa tahansa – AI-professori muuttaa sen valmiiksi koulutuspoluksi, joka huomioi osaamistason, etenee pedagogisesti järkevässä järjestyksessä ja tukee osaamisen kehittämistä harjoituksilla sekä seurannalla.",
+    audienceOrganizationsCta: "Katso, miten helposti homma toimii",
+    audienceSlogan: "Tiedosta syntyy osaamista. Osaamisesta syntyy mahdollisuuksia.",
+    featureCategoriesTitle: "Kurssikategoriat",
+    featureCategoriesText:
+        "Kurssit jaotellaan selkeisiin kategorioihin alakategorioineen — kielet ja viestintä, ohjelmistokehitys ja IT, liiketoiminta, talous ja juridiikka, tuotteet ja prosessit, perehdytys, oppimismenetelmät, hyvinvointi, luovat alat sekä erikoisaiheet.",
+    categoriesHeading: "Kurssikategoriat",
+    categoriesDescription:
+        "Löydä oma polkusi kymmenen kategorian joukosta — jokaisella on omat alakategoriansa.",
+    categoriesPrinciplesHeading: "Miten luokittelu toimii",
+    categoryPrincipleMain: "Yksi pääkategoria + vapaat tagit (enintään 3–5): valitse julkaisuvaiheessa yksi selkeä pääkategoria, jotta kurssi ei hajoa moneen paikkaan. Tarkemmat osumat — kuten B1–C2, Python, perehdytys tai ohjelmistotyö — löytyvät hauilla ja tageilla.",
+    categoryPrincipleFilters: "Suodatus myös kielen ja tason mukaan: kurssit ovat eri kielillä (esim. suomi/englanti) ja eri tasoilla (esim. Fast English B1–C1), joten kieli ja osaamistaso pidetään erillisinä suodattimina aihe- ja käyttötarkoituskategorioiden rinnalla.",
+    categoryPrincipleOverlap: "Perehdytys ja tuotteet/prosessit: osa julkisista kursseista on yleisiä (esim. ensimmäinen viikko uudessa työssä) ja osa hyvin organisaatiokohtaisia — julkaisija arvioi itse, kumpaan kategoriaan kurssi luontevimmin osuu.",
+    featureMediaTitle: "Kuvat, videot ja dokumentit",
+    featureMediaText:
+        "Kuvasarjat, opetusvideot ja oheisdokumentit osana oppitunteja — media ja liitteet renderöityvät suoraan kurssinäkymässä.",
+    featureSpeechTitle: "Ääni ja puheen tunnistus",
+    featureSpeechText:
+        "Puheentunnistus oppitunneilla sekä videoiden ääniraidan muuttaminen tekstiksi — esimerkiksi YouTube-linkistä syntyy kurssimateriaalia ja harjoituksia minuuteissa.",
+    featureTranscriptsTitle: "Teams- ja Zoom-litteroinnit",
+    featureTranscriptsText:
+        "Tuo opetustallenteiden litteroinnit suoraan järjestelmään: Teams- ja Zoom-tallenteista muotoutuu kurssimateriaalia ja muistiinpanoja.",
+    comingSoon: "Tulossa",
 } as const;
 
 // Englanninkieliset tekstit. Tyyppi varmistaa, että jokainen suomenkielinen
@@ -120,13 +194,87 @@ const en: Record<TranslationKey, string> = {
     progressLabel: "Progress",
     progressLoading: "Loading progress...",
     progressUnavailable: "Progress unavailable",
+    moduleStatusNotStarted: "Not started",
+    moduleStatusInProgress: "In progress",
+    moduleStatusCompleted: "Completed",
     languagesLabel: "Languages",
     estimatedDuration: "Estimated duration",
     openCourse: "Open course",
     markCompleted: "Mark as completed",
     markIncomplete: "Remove completion",
+    markInProgress: "Mark as in progress",
+    markNotInProgress: "Remove in-progress mark",
     continueLearning: "Continue learning",
     loading: "Loading...",
+    futureFeaturesHeading: "Coming features",
+    futureFeaturesDescription:
+        "The learning platform evolves in stages. Planned next, among others:",
+    featureAiCreationTitle: "AI-assisted course creation",
+    featureAiCreationText:
+        "An AI professor builds a course tailored to your needs. Knowledge turns into a new learning path and clear notes.",
+    featureCourseManagementTitle: "Course management and participants",
+    featureCourseManagementText:
+        "The teacher's desk: add and invite learners, track participant progress and manage students on open courses effortlessly from one place.",
+    featureDashboardTitle: "Personal dashboard",
+    featureDashboardText:
+        "A personal view of your courses, progress and settings.",
+    featureAuthTitle: "Login and account creation",
+    featureAuthText:
+        "User accounts and cloud sync: study data is kept across devices.",
+    featureCertificatesTitle: "Course certificates",
+    featureCertificatesText:
+        "A downloadable certificate for completing a course.",
+    featureIntegrationTitle: "Backend and integration",
+    featureIntegrationText:
+        "The system provides the backend and integration: a course created here can be embedded into your own systems or tailored to the course creator's brand.",
+    systemPitchTitle: "Why settle for a ready-made course when you can build one made for you?",
+    systemPitchText:
+        "Every idea, document and insight holds a chance to learn something new. The AI professor helps turn them into individual learning experiences — whether you are developing your own skills, sharing knowledge or building training for others. Less manual work, more opportunities to grow.",
+    featureVisibilityTitle: "Public, private and group-only courses",
+    featureVisibilityText:
+        "Choose your course visibility: open to everyone, private by invitation, or internal to your own group — one course environment fits every situation.",
+    featureExercisesTitle: "Exercises and skills tests",
+    featureExercisesText:
+        "Build exercises and test your skills with exams the AI professor has created from your course — practice strengthens learning and tests show how far you have come.",
+    audienceLearnersTitle: "For learners",
+    audienceLearnersSubtitle:
+        "Language skills, career skills and new topics at your own pace",
+    audienceLearnersText:
+        "Forget endless searching for information and messy notes. Enter your goals or your own materials, and the AI professor builds you a clear learning path with exercises and tests that adapt to your level and show your progress clearly.",
+    audienceLearnersCta: "Try the ready-made demo course",
+    audienceTrainersTitle: "For trainers",
+    audienceTrainersSubtitle:
+        "Turn lectures, coaching and your expertise into a finished course",
+    audienceTrainersText:
+        "Save dozens of hours gathering and formatting material. The AI professor structures your raw text and ideas into a pedagogically sound course, and from a unified desk you invite participants, track progress and manage open or invitation-only groups.",
+    audienceTrainersCta: "See how the course environment works",
+    audienceOrganizationsTitle: "For companies and organizations",
+    audienceOrganizationsSubtitle:
+        "Onboarding, product training and internal guides ready in minutes",
+    audienceOrganizationsText:
+        "Forget scattered instruction documents and heavy course building. Enter unstructured material in any form — the AI professor turns it into a finished training path that fits the skill level, proceeds in a pedagogically sensible order and supports development with exercises and tracking.",
+    audienceOrganizationsCta: "See how easy it all works",
+    audienceSlogan: "Knowledge becomes competence. Competence becomes opportunities.",
+    featureCategoriesTitle: "Course categories",
+    featureCategoriesText:
+        "Courses are organized into clear categories with subtopics — languages and communication, software development and IT, business, finance and law, products and processes, onboarding, learning methods, wellbeing, creative fields and specialty topics.",
+    categoriesHeading: "Course categories",
+    categoriesDescription:
+        "Find your path among ten categories — each with its own subtopics.",
+    categoriesPrinciplesHeading: "How classification works",
+    categoryPrincipleMain: "One main category + free tags (max 3–5): pick one clear main category when publishing so the course does not scatter. Precise matches — such as B1–C2, Python, onboarding or software work — are found via search and tags.",
+    categoryPrincipleFilters: "Filter by language and level too: courses exist in different languages (e.g. Finnish/English) and at different levels (e.g. Fast English B1–C1), so language and proficiency level stay separate filters alongside topic and purpose categories.",
+    categoryPrincipleOverlap: "Onboarding vs. products/processes: some public courses are general (e.g. succeeding in your first week at a new job) and some are very organization-specific — the publisher judges which category fits best.",
+    featureMediaTitle: "Images, videos and documents",
+    featureMediaText:
+        "Image series, instructional videos and attachments as part of lessons — media and documents render directly in the course view.",
+    featureSpeechTitle: "Audio and speech recognition",
+    featureSpeechText:
+        "Speech recognition in lessons and turning video audio into text — for example, a YouTube link becomes course material and exercises in minutes.",
+    featureTranscriptsTitle: "Teams and Zoom transcripts",
+    featureTranscriptsText:
+        "Import teaching-recording transcripts straight into the system: Teams and Zoom recordings become course material and notes.",
+    comingSoon: "Coming soon",
 };
 
 export const translations = { fi, en };

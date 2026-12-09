@@ -110,9 +110,6 @@ export function LessonSidebar({
                                     <span className="min-w-0 flex-1">
                                         {lesson.titles[language]}
                                     </span>
-                                    <span className="shrink-0 text-xs text-muted">
-                                        {lesson.estimated_minutes} min
-                                    </span>
                                 </Link>
                             </li>
                         );
