@@ -1,17 +1,19 @@
+![Learning Platform – modern learning platform for a brighter tomorrow](frontend/public/images/hero-learning-platform.webp)
+
 # learning-platform-app
 
 Universaali, sisältöriippumaton (*Content-Agnostic*) ja moduulipohjainen oppimisalustasovellus.
 
-Alusta erottaa sovellusmoottorin ja opetusmateriaalit toisistaan: kurssit tuodaan järjestelmään standardoidun, lohkopohjaisen JSON-skeeman mukaisina sisältöpaketteina (`content-modules/`), ja sovellus renderöi tekstit, taulukot, koodilohkot, kuvat ja videot sekä tallentaa opiskelijan edistymisen.
+Alusta erottaa sovellusmoottorin ja opetusmateriaalit toisistaan: kurssit tuodaan järjestelmään standardoidun, lohkopohjaisen JSON-skeeman mukaisina sisältöpaketteina (`content-modules/`), ja sovellus renderöi otsikot, kappaleet, taulukot ja huomiolaatikot sekä tallentaa opiskelijan edistymisen. Repositorion `content-modules/` sisältää tällä hetkellä Fast English (B1→C2) -demokurssin (8 moduulia, 41 suomenkielistä oppituntia).
 
 ---
 
 ## Keskeiset ominaisuudet (MVP v1.0)
 
-* **Kolmiportainen näkymähierarkia:** Kurssikirjasto → Kurssin etusivu (yhteenveto ja moduulit) → Opintojakson lukutila (ylävalikko pääaiheille, vasen sivupalkki oppitunneille).
-* **Lohkopohjainen sisällön esitys (*Block-Based Content*):** Rakenteiset JSON-oppitunnit tukevat otsikoita, tekstiä, taulukoita, kuvia, videoita ja vinkkilaatikoita.
-* **Edistymisen seuranta (*Progress Tracking*):** Oppituntien kuittaus tehdyksi sekä reaaliaikaiset edistymismittarit moduuli- ja kurssitasolla.
-* **Monikielisyys (`FI / EN`):** Käyttöliittymän kielen ja kurssikohtaisen opetuskielen vaihto.
+* **Kolmiportainen näkymähierarkia:** Kurssikirjasto → Kurssin etusivu (yhteenveto ja moduulit) → Oppituntinäkymä (moduulin välilehdet ylhäällä, vasen sivupalkki oppitunneille).
+* **Lohkopohjainen sisällön esitys (*Block-Based Content*):** Rakenteiset JSON-oppitunnit tukevat otsikoita, kappaleita, taulukoita ja huomiolaatikoita (*callout*). Kuvien, videoiden ja dokumenttien tuki on jatkokehityksessä (FR-25).
+* **Edistymisen seuranta (*Progress Tracking*):** Oppituntien merkitseminen suoritetuksi tai kesken-tilaan sekä edistymismittarit kurssitasolla; moduulin tila (aloittamatta / kesken / suoritettu) johdetaan oppituntien merkinnöistä.
+* **Monikielisyys (`FI / EN`):** Käyttöliittymän kielen ja kurssikohtaisen opetuskielen vaihto. Mukana toimitettava demosisältö on tällä hetkellä suomenkielinen.
 * **Käyttöliittymän ergonomia:** Oletuksena vaalea tila (*Light Mode*) sekä nopea vaihto tummaan tilaan (*Dark Mode*).
 * **AI-Ready-sisältörakenne:** Vakioitu JSON- ja Pydantic-skeema tekoälyavusteista kurssituotantoa ja käännöksiä varten.
 
@@ -209,7 +211,7 @@ Paikallinen ajo edellyttää, että backend vastaa portissa 8000:
 npm run test:api:local
 ```
 
-Kokoelma sisältää 14 pyyntöä ja 52 testiä. Jokainen `POST`-testi seuraa `DELETE`-testillä, joten ajo on idempotentti. CI:ssä käytetään erillistä `ci.postman_environment.json`-ympäristöä ja `.postman-data/`-hakemistoa, jotta oikea edistymistiedosto ei muutu.
+Kokoelma sisältää 14 pyyntöä. Jokainen `POST`-testi seuraa `DELETE`-testillä, joten ajo on idempotentti. CI:ssä käytetään erillistä `ci.postman_environment.json`-ympäristöä ja `.postman-data/`-hakemistoa, jotta oikea edistymistiedosto ei muutu.
 
 ### CI-putki (GitHub Actions)
 
@@ -239,7 +241,7 @@ Putki käynnistyy pushista `main`-haaraan, pull requestista ja manuaalisesti. Ra
 * `scripts/` sisältää julkaisun savutestin (`smoke_test.py`).
 * `content-modules/` sisältää kurssien JSON-sisällöt.
 * `Dockerfile` ja `render.yaml` kuvaavat backendin julkaisukelpoisen paketoinnin.
-* `data/progress.json` sisältää paikallisen edistymisen MVP-versiossa.
+* `data/` sisältää paikallisen edistymisen (SQLite-tietokanta `progress.db`, JSON-varatie `progress.json`).
 
 ---
 
