@@ -1,5 +1,5 @@
 // Oppitunnin otsikkoalue. Palvelinkomponentti näyttää paluulinkin
-// kurssille, moduulin nimen, oppitunnin otsikon ja kestoarvion.
+// kurssille, moduulin nimen ja oppitunnin otsikon.
 
 import Link from "next/link";
 
@@ -42,14 +42,6 @@ export function LessonHeader({
             </h1>
 
             <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-muted">
-                <span>
-                    <span className="sr-only">
-                        <TranslatedText translationKey="estimatedDuration" />
-                        {": "}
-                    </span>
-                    {lesson.estimated_minutes} min
-                </span>
-                <span aria-hidden="true">·</span>
                 <span className="rounded-md border border-border bg-surface px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-muted">
                     {lesson.language}
                 </span>

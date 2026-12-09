@@ -32,6 +32,7 @@ function emptyProgress(language: Language): CourseProgress {
     return {
         preferred_course_language: language,
         completed_lessons: [],
+        in_progress_lessons: [],
         last_accessed_lesson: null,
         completion_percentage: 0,
     };

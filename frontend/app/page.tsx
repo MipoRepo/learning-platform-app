@@ -1,8 +1,12 @@
 import { Suspense } from "react";
+import Image from "next/image";
 
+import { CourseCategories } from "@/components/courses/CourseCategories";
 import { CourseGrid } from "@/components/courses/CourseGrid";
 import { CourseGridSkeleton } from "@/components/courses/CourseGridSkeleton";
 import { CourseLibraryIntro } from "@/components/courses/CourseLibraryIntro";
+import { FutureFeatures } from "@/components/courses/FutureFeatures";
+import { SystemPitch } from "@/components/courses/SystemPitch";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { getCourses } from "@/lib/api";
@@ -42,12 +46,29 @@ async function CourseLibrary() {
 export default function HomePage() {
     return (
         <main className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-            <CourseLibraryIntro />
+            <figure className="overflow-hidden rounded-2xl border border-border shadow-sm">
+                <Image
+                    src="/images/hero-learning-platform.webp"
+                    alt="Oppimisalusta: kannettavalla tietokoneella näkyy kurssinäkymä ja opiskelun edistyminen"
+                    width={1536}
+                    height={1024}
+                    priority
+                    className="h-auto w-full"
+                />
+            </figure>
+            <SystemPitch />
+            <div className="mt-10">
+                <CourseLibraryIntro />
+            </div>
             <div className="mt-10">
                 <Suspense fallback={<CourseGridSkeleton />}>
                     <CourseLibrary />
                 </Suspense>
             </div>
+
+            <FutureFeatures />
+
+            <CourseCategories />
         </main>
     );
 }

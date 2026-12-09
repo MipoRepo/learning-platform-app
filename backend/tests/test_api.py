@@ -272,6 +272,40 @@ def test_progress_delete(isolated_progress):
     assert delete_response.json()["completion_percentage"] == 0.0
 
 
+# Testaa kesken-merkinnän elinkaaren: merkintä, suoritus poistaa kesken-tilan
+# ja kesken-merkinnän poisto ei koske suoritettuja oppitunteja.
+def test_progress_in_progress_lifecycle(isolated_progress):
+    response = client.post(f"/api/progress/{COURSE_ID}/{LESSON_ID}/in-progress")
+    assert response.status_code == 200
+    assert LESSON_ID in response.json()["in_progress_lessons"]
+    assert LESSON_ID not in response.json()["completed_lessons"]
+
+    # Suoritusmerkintä siirtää oppitunnin kesken-tilasta suoritettuihin.
+    response = client.post(f"/api/progress/{COURSE_ID}/{LESSON_ID}")
+    assert response.status_code == 200
+    assert LESSON_ID in response.json()["completed_lessons"]
+    assert LESSON_ID not in response.json()["in_progress_lessons"]
+
+    # Kesken-merkintä suoritetulle oppitunnille ei muuta tilaa.
+    response = client.post(f"/api/progress/{COURSE_ID}/{LESSON_ID}/in-progress")
+    assert response.status_code == 200
+    assert LESSON_ID not in response.json()["in_progress_lessons"]
+
+    # Poista suoritus, lisää kesken-merkintä ja poista se lopuksi.
+    client.delete(f"/api/progress/{COURSE_ID}/{LESSON_ID}")
+    client.post(f"/api/progress/{COURSE_ID}/{LESSON_ID}/in-progress")
+    response = client.delete(f"/api/progress/{COURSE_ID}/{LESSON_ID}/in-progress")
+    assert response.status_code == 200
+    assert LESSON_ID not in response.json()["in_progress_lessons"]
+    assert LESSON_ID not in response.json()["completed_lessons"]
+
+
+# Testaa, että olemattomalle oppitunnille ei voi lisätä kesken-merkintää
+def test_progress_in_progress_for_nonexistent_lesson_returns_404(isolated_progress):
+    response = client.post(f"/api/progress/{COURSE_ID}/99-99/in-progress")
+    assert response.status_code == 404
+
+
 # Testaa, että olemattomalle kurssille ei voi merkitä edistymistä
 def test_progress_post_for_nonexistent_course_returns_404(isolated_progress):
     response = client.post("/api/progress/olematon-kurssi/01-01")

@@ -103,6 +103,8 @@ class CourseProgress(BaseModel):
     preferred_course_language: str = "fi"
     # Lista suoritettujen oppituntien tunnisteista, esimerkiksi ["01-01"]
     completed_lessons: List[str] = []
+    # Lista kesken (aloitettujen) oppituntien tunnisteista, esimerkiksi ["01-01"]
+    in_progress_lessons: List[str] = []
     # Viimeksi avattu tai päivitetty oppitunti
     last_accessed_lesson: Optional[str] = None
     # Kurssin suoritusprosentti (0.0 - 100.0)
