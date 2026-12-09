@@ -1,0 +1,347 @@
+{
+  "lesson_id": "03-03",
+  "language": "fi",
+  "title": "Ammatillinen kirjoittaminen, argumentointi ja kokoukset",
+  "estimated_minutes": 30,
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "heading",
+      "text": "Tavoite",
+      "level": 2
+    },
+    {
+      "id": "b2",
+      "type": "paragraph",
+      "text": "Tämän oppitunnin jälkeen osaat kirjoittaa selkeän ja yksityiskohtaisen ammatillisen tekstin, kuten ehdotuksen, raportin tai päätösmuistion. Osaat rakentaa argumentin, käsitellä vastaväitteen ja tehdä yhteenvedon. Osaat myös toimia kansainvälisen tiimin kokouksessa: tehdä ehdotuksen, pyytää täsmennyksen ja varmistaa päätökset sekä vastuut. (SRC-0001#moduuli-18)"
+    },
+    {
+      "id": "b3",
+      "type": "paragraph",
+      "text": "B2-kirjoittaminen ei ole koristeellista. Se on täsmällistä, jäsenneltyä ja lukijalle helppoa. Jokainen kappale palvelee jotain tehtävää: taustaa, vaihtoehtoja, arviota tai suositusta."
+    },
+    {
+      "id": "b4",
+      "type": "heading",
+      "text": "Ammatillisen tekstin rakenne",
+      "level": 2
+    },
+    {
+      "id": "b5",
+      "type": "paragraph",
+      "text": "Ehdotus etenee ongelmasta ratkaisuun. Raportti etenee havainnoista johtopäätöksiin. Päätösmuistio etenee päätöksestä perusteluihin ja jatkotoimiin. Kun valitset rakenteen, mieti, mitä lukija tekee tekstin jälkeen."
+    },
+    {
+      "id": "b6",
+      "type": "table",
+      "headers": [
+        "Tekstityyppi",
+        "Lukijan kysymys",
+        "Rakenne"
+      ],
+      "rows": [
+        [
+          "Ehdotus",
+          "Mitä minun pitäisi päättää?",
+          "Ongelma → vaihtoehdot → suositus → perustelut"
+        ],
+        [
+          "Raportti",
+          "Mitä tapahtui ja mitä siitä seuraa?",
+          "Tausta → havainnot → johtopäätös → jatko"
+        ],
+        [
+          "Päätösmuistio",
+          "Mitä päätettiin ja kuka tekee mitä?",
+          "Päätös → perustelu → vastuut → aikataulu"
+        ],
+        [
+          "Sähköposti",
+          "Mitä minulta pyydetään?",
+          "Pyyntö → tausta → aikataulu → seuraava askel"
+        ],
+        [
+          "Incident-raportti",
+          "Mitä tapahtui ja miten se estetään?",
+          "Vaikutus → juurisyy → korjaus → ennaltaehkäisy"
+        ]
+      ]
+    },
+    {
+      "id": "b7",
+      "type": "paragraph",
+      "text": "Sidosteisuus syntyy johdonmukaisuudesta. Käytä samoja termejä koko tekstin ajan. Jos kutsut asiaa `migrationiksi`, älä vaihda siihen `transfer`-sanaan kesken tekstin. Käytä kappaleen ensimmäistä lausetta väitteenä ja seuraavia lauseita perusteluna."
+    },
+    {
+      "id": "b8",
+      "type": "table",
+      "headers": [
+        "Tarkoitus",
+        "Ilmaus",
+        "Esimerkki"
+      ],
+      "rows": [
+        [
+          "Tausta",
+          "In light of",
+          "In light of the incident, we reviewed the process."
+        ],
+        [
+          "Seuraus",
+          "Consequently",
+          "Consequently, the release was postponed."
+        ],
+        [
+          "Suositus",
+          "We recommend",
+          "We recommend a staged rollout."
+        ],
+        [
+          "Rajoitus",
+          "The main limitation is",
+          "The main limitation is the sample size."
+        ],
+        [
+          "Vaihtoehto",
+          "An alternative would be",
+          "An alternative would be to delay the launch."
+        ],
+        [
+          "Johtopäätös",
+          "On balance",
+          "On balance, the staged rollout is safer."
+        ]
+      ]
+    },
+    {
+      "id": "b9",
+      "type": "heading",
+      "text": "Argumentin rakenne",
+      "level": 2
+    },
+    {
+      "id": "b10",
+      "type": "paragraph",
+      "text": "Argumentti ei ole mielipide. Se on väite, jota tuetaan näytöllä ja joka kestää vastaväitteen. Hyvä argumentti kertoo myös, mitä se ei väitä. Tämä tekee siitä uskottavan."
+    },
+    {
+      "id": "b11",
+      "type": "table",
+      "headers": [
+        "Osa",
+        "Tehtävä",
+        "Esimerkki"
+      ],
+      "rows": [
+        [
+          "Väite",
+          "Mitä esität todeksi?",
+          "A staged rollout reduces release risk."
+        ],
+        [
+          "Näyttö",
+          "Millä perustelet?",
+          "The last three full releases caused two incidents."
+        ],
+        [
+          "Perustelu",
+          "Miksi näyttö tukee väitettä?",
+          "A smaller audience limits the blast radius."
+        ],
+        [
+          "Myönnytys",
+          "Mitä vastapuoli on oikeassa?",
+          "A staged rollout delays full adoption."
+        ],
+        [
+          "Vastaväite",
+          "Mikä on vahvin vasta-argumentti?",
+          "Some users need the feature immediately."
+        ],
+        [
+          "Johtopäätös",
+          "Mitä tästä seuraa?",
+          "The benefit outweighs the delay."
+        ]
+      ]
+    },
+    {
+      "id": "b12",
+      "type": "paragraph",
+      "text": "Vastaväitteen käsittely ei heikennä argumenttia, vaan vahvistaa sitä. Kun osoitat ymmärtäväsi toisen näkökulman, kuulija luottaa enemmän. Vältä kuitenkin olkiukkoa: älä esitä vastapuolen kantaa heikompana kuin se on."
+    },
+    {
+      "id": "b13",
+      "type": "table",
+      "headers": [
+        "Vastaväitteen käsittely",
+        "Esimerkki"
+      ],
+      "rows": [
+        [
+          "Myönnä",
+          "I see your point about the delay."
+        ],
+        [
+          "Rajaa",
+          "However, the delay applies only to the pilot group."
+        ],
+        [
+          "Vastaa",
+          "We can mitigate it by onboarding key accounts first."
+        ],
+        [
+          "Yhteenveto",
+          "That is why I still recommend the staged approach."
+        ]
+      ]
+    },
+    {
+      "id": "b14",
+      "type": "heading",
+      "text": "Kokoukset ja yhteistyö",
+      "level": 2
+    },
+    {
+      "id": "b15",
+      "type": "paragraph",
+      "text": "Kokouksessa tärkeintä ei ole puhua eniten, vaan varmistaa, että kaikki ymmärtävät saman asian. Hyvä osallistuja tekee ehdotuksen, kysyy täsmennyksen ja toistaa päätöksen omin sanoin. Näin väärinymmärrykset paljastuvat ennen kuin ne muuttuvat tehtäviksi."
+    },
+    {
+      "id": "b16",
+      "type": "table",
+      "headers": [
+        "Tarkoitus",
+        "Ilmaus",
+        "Huomio"
+      ],
+      "rows": [
+        [
+          "Ehdotus",
+          "Could we consider…?",
+          "Kohtelias avaus"
+        ],
+        [
+          "Täsennys",
+          "What exactly do you mean by…?",
+          "Ei syytä, vaan selvennys"
+        ],
+        [
+          "Vaihtoehto",
+          "An alternative would be to…",
+          "Tarjoaa ratkaisun"
+        ],
+        [
+          "Yhteisymmärrys",
+          "Are we aligned on…?",
+          "Varmistaa päätöksen"
+        ],
+        [
+          "Vastuu",
+          "Who will own this action item?",
+          "Nimeä tekijä"
+        ],
+        [
+          "Aikataulu",
+          "When can we expect an update?",
+          "Konkreettinen päivä"
+        ],
+        [
+          "Yhteenveto",
+          "To summarise, we agreed to…",
+          "Sulkee keskustelun"
+        ]
+      ]
+    },
+    {
+      "id": "b17",
+      "type": "paragraph",
+      "text": "Kokouksen jälkeen kirjoita muistio, jossa on päätökset, vastuuhenkilöt ja aikataulu. Muistio on tärkeämpi kuin muistiinpanot, koska se sitoo kaikki samaan tulkintaan. Jos jokin asia jäi avoimeksi, merkitse se erikseen."
+    },
+    {
+      "id": "b18",
+      "type": "heading",
+      "text": "Harjoitus",
+      "level": 2
+    },
+    {
+      "id": "b19",
+      "type": "paragraph",
+      "text": "Kirjoita 220–260 sanan ehdotus, jossa on ongelma, kaksi vaihtoehtoa, suositus ja perustelut. Käytä vähintään neljää sidossanaa ja yhtä myönnytystä. Kirjoita lopuksi yhden lauseen suositus, jonka johtaja voi hyväksyä tai hylätä."
+    },
+    {
+      "id": "b20",
+      "type": "paragraph",
+      "text": "Käsittele sen jälkeen vastaväite: joku sanoo, että ehdotuksesi hidastaa julkaisua. Vastaa kolmessa osassa: myönnä, rajaa ja vastaa. Älä tyrmää vastaväitettä."
+    },
+    {
+      "id": "b21",
+      "type": "paragraph",
+      "text": "Kirjoita lopuksi 120 sanan päätösmuistio kuvitteellisesta kokouksesta. Merkitse päätös, kaksi jatkotoimea, vastuuhenkilöt ja aikataulu. Tarkista, että jokaisella jatkotoimella on tekijä ja päivä."
+    },
+    {
+      "id": "b22",
+      "type": "heading",
+      "text": "Työelämän sovellus",
+      "level": 2
+    },
+    {
+      "id": "b23",
+      "type": "paragraph",
+      "text": "Vedä lyhden sprint planning -keskustelu englanniksi (noin 300 sanaa). Aloita tavoitteella, pyydä jokaiselta yksi tehtävä ja kysy jokaisen kohdalla, onko riippuvuuksia. Käytä ilmauksia `What is the goal?`, `What is blocking you?` ja `Who owns this?`."
+    },
+    {
+      "id": "b24",
+      "type": "paragraph",
+      "text": "Kirjoita keskustelun jälkeen muistio, jossa on sprintin tavoite, tehtävät, vastuut ja riskit. Lähetä se kuvitteelliselle tiimille. Vertaa muistiota keskusteluun: löytyvätkö kaikki sovitut asiat ja puuttuuko jokin. Tämä harjoitus valmentaa B2-näytön kokousosuutta. (SRC-0001#moduuli-20)"
+    },
+    {
+      "id": "b25",
+      "type": "heading",
+      "text": "Arviointikriteerit",
+      "level": 2
+    },
+    {
+      "id": "b26",
+      "type": "table",
+      "headers": [
+        "Kohde",
+        "Kriteeri",
+        "Sidottu oppitunnin tavoitteisiin"
+      ],
+      "rows": [
+        [
+          "Rakenne",
+          "Valitse rakenne tekstityypin mukaan",
+          "Ehdotus, raportti, päätösmuistio"
+        ],
+        [
+          "Argumentti",
+          "Väite, näyttö, myönnytys",
+          "Vastaväitteen käsittely"
+        ],
+        [
+          "Kieli",
+          "Selkeys, täsmällisyys, rekisteri",
+          "Lukijan ymmärtäminen"
+        ]
+      ]
+    },
+    {
+      "id": "b27",
+      "type": "heading",
+      "text": "Yhteenveto",
+      "level": 2
+    },
+    {
+      "id": "b28",
+      "type": "paragraph",
+      "text": "Ammatillinen teksti palvelee lukijan päätöstä. Valitse rakenne tekstityypin mukaan ja pidä termejä johdonmukaisina. Argumentti tarvitsee väitteen, näytön, myönnytyksen ja johtopäätöksen. Kokouksessa varmista yhteisymmärrys kysymällä ja toistamalla päätös."
+    },
+    {
+      "id": "b29",
+      "type": "paragraph",
+      "text": "Seuraavassa oppitunnissa käsittelemme palautetta, vaikeita tilanteita, projektin tilaa ja ketteriä prosesseja."
+    }
+  ]
+}

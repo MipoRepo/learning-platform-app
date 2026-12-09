@@ -1,0 +1,702 @@
+{
+  "lesson_id": "07-01",
+  "language": "fi",
+  "title": "CEFR-tasot, viralliset kokeet ja opiskeluresurssit",
+  "estimated_minutes": 30,
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "paragraph",
+      "text": "(Lähde: SRC-0001#osa-5)"
+    },
+    {
+      "id": "b2",
+      "type": "heading",
+      "text": "Tavoite",
+      "level": 2
+    },
+    {
+      "id": "b3",
+      "type": "paragraph",
+      "text": "Tämän oppitunnin jälkeen ymmärrät CEFR-viitekehyksen tasot, tiedät mitä virallisia kokeita on saatavilla Suomessa ja ulkomailla, ja löydät itsellesi sopivia opiskeluresursseja ja tasotestejä."
+    },
+    {
+      "id": "b4",
+      "type": "heading",
+      "text": "CEFR-viitekehys",
+      "level": 2
+    },
+    {
+      "id": "b5",
+      "type": "paragraph",
+      "text": "**Yleis eurooppalainen viitekehys kielille (CEFR)** on kuusi-tasoinen arviointijärjestelmä, joka kuvaa kielen osaamista toimintakykyinä, ei virhemääränä. Jokaisella tasolla on selkeästi määritelty mitä kielen oppija pystyy tekemään."
+    },
+    {
+      "id": "b6",
+      "type": "table",
+      "headers": [
+        "Taso",
+        "Nimi",
+        "Kuvaus"
+      ],
+      "rows": [
+        [
+          "**A1**",
+          "Aloittelija",
+          "Ymmärtää ja käyttää tuttuja arkisia lauseita. Esittely, yksinkertaiset kysymykset."
+        ],
+        [
+          "**A2**",
+          "Perustaso",
+          "Selviytyy rutiinitehtävissä, kuvailee taustaa ja välittömää ympäristöä."
+        ],
+        [
+          "**B1**",
+          "Keskitaso",
+          "Selviytyy matkalla, tuottaa yksinkertaista yhteyttä tutuista aiheista."
+        ],
+        [
+          "**B2**",
+          "Ylempi keskitaso",
+          "Osallistuu sujuvasti keskusteluun, argumentoi, kirjoittaa selkeitä tekstejä."
+        ],
+        [
+          "**C1**",
+          "Edistynyt",
+          "Käyttää kieltä joustavasti, täsmällisesti, monimutkaisissa tilanteissa."
+        ],
+        [
+          "**C2**",
+          "Lähes äidinkielinen",
+          "Ymmärtää lähes kaiken kuulemaansa ja lukemaansa; tuottaa vivahteikkaasti ja täsmällisesti."
+        ]
+      ]
+    },
+    {
+      "id": "b7",
+      "type": "paragraph",
+      "text": "Tässä kurssissa eteneminen on **B1 → C2**. C2 on pakollinen osa kurssia."
+    },
+    {
+      "id": "b8",
+      "type": "heading",
+      "text": "Viralliset tasokuvaukset",
+      "level": 3
+    },
+    {
+      "id": "b9",
+      "type": "paragraph",
+      "text": "Euroopan neuvoston CEFR-sivu: <https://www.coe.int/en/web/common-european-framework-reference-languages>"
+    },
+    {
+      "id": "b10",
+      "type": "paragraph",
+      "text": "Helsingin yliopiston kielikeskuksen tasokuvaukset: <https://www.helsinki.fi/en/language-centre/cooperation-and-language-services/language-skill-level-descriptions>"
+    },
+    {
+      "id": "b11",
+      "type": "heading",
+      "text": "Viralliset kokeet Suomessa ja ulkomailla",
+      "level": 2
+    },
+    {
+      "id": "b12",
+      "type": "heading",
+      "text": "YKI (Kansallinen kielitutkinto,englanti)",
+      "level": 3
+    },
+    {
+      "id": "b13",
+      "type": "paragraph",
+      "text": "YKI on Suomen virallinen kielitutkinto, joka on virallistettu valtiovarainministeriön asetuksella. Se on saatavilla 3 tasoa: perus (A1–A2), keskitaso (B1–B2) ja ylin taso (C1–C2)."
+    },
+    {
+      "id": "b14",
+      "type": "paragraph",
+      "text": "Opetushallitus YKI-sivut: <https://www.oph.fi/en/national-certificates-language-proficiency-yki>"
+    },
+    {
+      "id": "b15",
+      "type": "paragraph",
+      "text": "Finnbrit YKI-testin tiedot: <https://finnbrit.fi/the-yki-test/>"
+    },
+    {
+      "id": "b16",
+      "type": "paragraph",
+      "text": "**YKI-kokeeseen valmistautuminen:** Jyväskylän yliopiston YKI-valmistelu: <https://www.jyu.fi/hytk/fi/laitokset/solki/yki>"
+    },
+    {
+      "id": "b17",
+      "type": "heading",
+      "text": "IELTS (International English Language Testing System)",
+      "level": 3
+    },
+    {
+      "id": "b18",
+      "type": "paragraph",
+      "text": "Kansainvälinen standardikoke, joka on hyväksytty yli 11 000 organisaatiossa maailmanlaajuisesti. Kaksi versiota: Academic (opiskelu) ja General Työ/maahanmuutto."
+    },
+    {
+      "id": "b19",
+      "type": "paragraph",
+      "text": "IELTS-viralliset sivut: <https://ielts.org>"
+    },
+    {
+      "id": "b20",
+      "type": "paragraph",
+      "text": "Brittiläinen konsulaatti Suomen IELTS-sivut: <https://www.britishcouncil.fi/english/ielts>"
+    },
+    {
+      "id": "b21",
+      "type": "paragraph",
+      "text": "IELTS-valmistelu (Brittiläinen konsulaatti): <https://takeielts.britishcouncil.org>"
+    },
+    {
+      "id": "b22",
+      "type": "paragraph",
+      "text": "IELTS-virallinen testivalmistelu: <https://ielts.org/test-preparation>"
+    },
+    {
+      "id": "b23",
+      "type": "heading",
+      "text": "Cambridge English (kielikokeet)",
+      "level": 3
+    },
+    {
+      "id": "b24",
+      "type": "paragraph",
+      "text": "Cambridge-kokeet on tasoitettu suoraan CEFR-viitekehykseen: B2 First, C1 Advanced, C2 Proficiency."
+    },
+    {
+      "id": "b25",
+      "type": "paragraph",
+      "text": "Cambridge English kokeet yleisesti: <https://www.cambridgeenglish.org/exams-and-tests>"
+    },
+    {
+      "id": "b26",
+      "type": "paragraph",
+      "text": "C1 Advanced: <https://www.cambridgeenglish.org/exams-and-tests/advanced>"
+    },
+    {
+      "id": "b27",
+      "type": "paragraph",
+      "text": "C2 Proficiency: <https://www.cambridgeenglish.org/exams-and-tests/proficiency>"
+    },
+    {
+      "id": "b28",
+      "type": "paragraph",
+      "text": "Cambridge-valmistelu: <https://www.cambridgeenglish.org/learning-english/exam-preparation>"
+    },
+    {
+      "id": "b29",
+      "type": "paragraph",
+      "text": "Taso testi: <https://www.cambridgeenglish.org/test-your-english>"
+    },
+    {
+      "id": "b30",
+      "type": "heading",
+      "text": "TOEFL (Test of English as a Foreign Language)",
+      "level": 3
+    },
+    {
+      "id": "b31",
+      "type": "paragraph",
+      "text": "Yhdysvaltalainen akateeminen kielikoke, yleinen yliopistojen vaatima opiskelulupien edellytyksessä."
+    },
+    {
+      "id": "b32",
+      "type": "paragraph",
+      "text": "TOEFL-viralliset sivut: <https://www.ets.org/toefl>"
+    },
+    {
+      "id": "b33",
+      "type": "paragraph",
+      "text": "TOEFL-valmistelu: <https://www.ets.org/toefl/test-takers/ibt/prepare>"
+    },
+    {
+      "id": "b34",
+      "type": "heading",
+      "text": "Vapaat tasotestit verkon kautta",
+      "level": 2
+    },
+    {
+      "id": "b35",
+      "type": "paragraph",
+      "text": "Nämä testit eivät anna virallista todistusta, mutta antavat suunnan oman tason arviointiin."
+    },
+    {
+      "id": "b36",
+      "type": "table",
+      "headers": [
+        "Testi",
+        "Linkki",
+        "Huomio"
+      ],
+      "rows": [
+        [
+          "**EF SET** (ilmainen, adaptatiivinen, C2:een asti)",
+          "<https://www.efset.org>",
+          "Virallinen tasotesti"
+        ],
+        [
+          "**EF SET 50**",
+          "<https://www.efset.org/ef-set-50/>",
+          "Lyhyt versio"
+        ],
+        [
+          "**EF SET 4-skill**",
+          "<https://www.efset.org/4-skill/>",
+          "Kaikki neljä taitoa"
+        ],
+        [
+          "**Cambridge Test Your English**",
+          "<https://www.cambridgeenglish.org/test-your-english>",
+          "Nopea suuntaviiva"
+        ],
+        [
+          "**British Council Online English Level Test**",
+          "<https://learnenglish.britishcouncil.org/online-english-level-test>",
+          "Lyhyt, suuntaviivainen"
+        ]
+      ]
+    },
+    {
+      "id": "b37",
+      "type": "heading",
+      "text": "Opiskeluresurssit (ilmaisia ja maksullisia)",
+      "level": 2
+    },
+    {
+      "id": "b38",
+      "type": "heading",
+      "text": "Vapaat laadukkaat resurssit",
+      "level": 3
+    },
+    {
+      "id": "b39",
+      "type": "table",
+      "headers": [
+        "Resurssi",
+        "Linkki",
+        "Erityispiirre"
+      ],
+      "rows": [
+        [
+          "**BBC Learning English**",
+          "<https://www.bbc.co.uk/learningenglish>",
+          "Virallinen BBC:n kieliohjelma; videoita, ääniä, sanastoa, kielioppia tasoittain"
+        ],
+        [
+          "**British Council LearnEnglish**",
+          "<https://learnenglish.britishcouncil.org>",
+          "Tasoitettu materiaalia, interaktiivisia harjoituksia, Business English"
+        ],
+        [
+          "**Cambridge English Learning English**",
+          "<https://www.cambridgeenglish.org/learning-english>",
+          "Virallisen kokeen taustajärjestön vapaata materiaalia"
+        ],
+        [
+          "**engVid**",
+          "<https://www.engvid.com>",
+          "Ilmaisia video-opetusvideoita kielioppia, sanastoa, kokeisiin valmennukseen"
+        ],
+        [
+          "**Perfect English Grammar**",
+          "<https://www.perfect-english-grammar.com>",
+          "Selkeät kielioppiselitykset ja harjoitukset (osittain maksullinen)"
+        ],
+        [
+          "**ESL Lab (Randall's)**",
+          "<https://www.esl-lab.com>",
+          "Kuunteluharjoituksia eri tasoilla, oikean elämän tilanteita"
+        ],
+        [
+          "**EF SET**",
+          "<https://www.efset.org>",
+          "Ilmainen adaptiivinen kielitesti + oppimismateriaalia"
+        ]
+      ]
+    },
+    {
+      "id": "b40",
+      "type": "heading",
+      "text": "Kurssisivustot (osittain maksullisia)",
+      "level": 3
+    },
+    {
+      "id": "b41",
+      "type": "table",
+      "headers": [
+        "Alusta",
+        "Linkki",
+        "Erityispiirre"
+      ],
+      "rows": [
+        [
+          "**Coursera**",
+          "<https://www.coursera.org>",
+          "Yliopistojen kurssit (Business English, Academic English, Technical English)"
+        ],
+        [
+          "**edX**",
+          "<https://www.edx.org>",
+          "Yliopistojen avoimet kurssit (MIT, Harvard, Georgia Tech jne.)"
+        ],
+        [
+          "**FutureLearn**",
+          "<https://www.futurelearn.com>",
+          "Eurooppalaisten yliopistojen lyhyet kurssit (ielts-valmistelu, academic writing)"
+        ]
+      ]
+    },
+    {
+      "id": "b42",
+      "type": "heading",
+      "text": "Linkkien opetussisällön arviointi",
+      "level": 2
+    },
+    {
+      "id": "b43",
+      "type": "heading",
+      "text": "Vahvuudet",
+      "level": 3
+    },
+    {
+      "id": "b44",
+      "type": "table",
+      "headers": [
+        "Resurssi",
+        "Arviointi"
+      ],
+      "rows": [
+        [
+          "**BBC Learning English**",
+          "**Erinomainen** — virallinen, laadukas, tasoittettu (6 Minute English, English at Work, News Review). Sisältää videoita, audiot, transkriptit, sanasto- ja kielioppiharjoitukset. Sopii itsenäiseen opiskeluun."
+        ],
+        [
+          "**British Council LearnEnglish**",
+          "**Erinomainen** — virallinen IELTS-järjestön materiaalia; tasoittettu, interaktiivista, Business English -osasto on työelämäorientoitunut."
+        ],
+        [
+          "**Cambridge English Learning**",
+          "**Hyvä** — kokeeseen suuntautunut, muttei pelkkää harjoitteluun. Tasokuvaukset ovat virallisia."
+        ],
+        [
+          "**engVid**",
+          "**Hyvä** — selkeät videot, monia opettajia, kattava kielioppi. Ilmaista, mainosrahoitettu."
+        ],
+        [
+          "**Perfect English Grammar**",
+          "**Hyvä** — erittäin selkeät kielioppisivut, printattavat harjoitukset. Osittain maksullinen (premium)."
+        ],
+        [
+          "**ESL Lab**",
+          "**Hyvä** — kuunteluharjoituksissa vahva; oikean elämän tilanteet, useita aksentteja."
+        ],
+        [
+          "**EF SET**",
+          "**Hyvä** — ainoa ilmainen adaptiivinen testi, joka mittaa C2:een asti. Antaa suunnan, ei virallista todistusta."
+        ],
+        [
+          "**Coursera / edX / FutureLearn**",
+          "**Hyvä** — kurssit ovat akateemisesti tiukkoja, hyvälaatuisia, mutta usein maksullisia (sertifikaatti). Vapaa \"audit\"-tila riittää oppimiseen."
+        ]
+      ]
+    },
+    {
+      "id": "b45",
+      "type": "heading",
+      "text": "Heikkoudet ja huomiota",
+      "level": 3
+    },
+    {
+      "id": "b46",
+      "type": "paragraph",
+      "text": "Virallistuminen: EF SET, Cambridge/British Council -testit eivät anna virallista todistusta (paitsi EF SET:n maksullinen sertifikaatti). YKI, IELTS, Cambridge, TOEFL ovat virallisia."
+    },
+    {
+      "id": "b47",
+      "type": "paragraph",
+      "text": "Kustannukset: IELTS (~250€), Cambridge (~200–250€), TOEFL (~200€), YKI (~100–150€). Kurssisivustoilla sertifikaatit maksettuina."
+    },
+    {
+      "id": "b48",
+      "type": "paragraph",
+      "text": "Tasokattavuus: Useimmat vapaat resurssit keskittyvät B1–C1; C2-materiaalia on vähemmän."
+    },
+    {
+      "id": "b49",
+      "type": "paragraph",
+      "text": "ICT/työelämäpainotus: BBC English at Work, British Council Business English ovat erittäin hyviä. Coursera/edX:ssä on Technical English -kurssit."
+    },
+    {
+      "id": "b50",
+      "type": "paragraph",
+      "text": "Suomen konteksti: YKI on ainoa virallinen kokeen Suomeen liittyvissä virallisissa asioissa (maahanmuutto, kansalaisuus, viranomaisuus)."
+    },
+    {
+      "id": "b51",
+      "type": "heading",
+      "text": "Työelämän sovellus",
+      "level": 2
+    },
+    {
+      "id": "b52",
+      "type": "paragraph",
+      "text": "Valitse yksi aihe alla olevista ja tee siitä lyhyt esitys:"
+    },
+    {
+      "id": "b53",
+      "type": "paragraph",
+      "text": "Miksi valitsisit IELTS:n YKI:n sijaan? (tai toisinpäin) — vertaa kustannuksia, ajankäyttöä, hyväksyntää, tasojakautumista."
+    },
+    {
+      "id": "b54",
+      "type": "paragraph",
+      "text": "Miten integroisit EF SET -testin kurssisi itsearviointiin? — ehdota kuinka usein testataan ja miten tuloksia seurataan."
+    },
+    {
+      "id": "b55",
+      "type": "paragraph",
+      "text": "Valitse yksi maksullinen kurssisivusto (Coursera/edX/FutureLearn) ja arvioi sen Business English -tarjontaa."
+    },
+    {
+      "id": "b56",
+      "type": "paragraph",
+      "text": "Kirjoita esityksen runko (avaus, kolme argumenttia, johtopäätös) ja pidä se suomeksi ja englanniksi. Äänitä molemmat."
+    },
+    {
+      "id": "b57",
+      "type": "heading",
+      "text": "Yhteenveto",
+      "level": 2
+    },
+    {
+      "id": "b58",
+      "type": "paragraph",
+      "text": "CEFR on viitekehys, ei kokeiden järjestelmä — kokeet (YKI, IELTS, Cambridge, TOEFL) on tasoitettu CEFR:n mukaiseksi."
+    },
+    {
+      "id": "b59",
+      "type": "paragraph",
+      "text": "YKI on Suomen virallinen kokeen virallisissa asioissa; IELTS/Cambridge/TOEFL ovat kansainvälisesti hyväksyttyjä."
+    },
+    {
+      "id": "b60",
+      "type": "paragraph",
+      "text": "Vapaat resurssit (BBC, British Council, Cambridge Learning) ovat laadukkaita ja riittävän itsenäiseen opiskeluun B2–C1 -tasalle."
+    },
+    {
+      "id": "b61",
+      "type": "paragraph",
+      "text": "C2-tasolle ja viralliseen todistukseen tarvitaan virallinen kokeen tai laadukkaat maksulliset kurssit."
+    },
+    {
+      "id": "b62",
+      "type": "paragraph",
+      "text": "Integroi tasotestit (esim. EF SET vuosineljänneksittäin) itsenäiseen opiskelusuunnitelmaasi."
+    },
+    {
+      "id": "b63",
+      "type": "heading",
+      "text": "Linkit",
+      "level": 2
+    },
+    {
+      "id": "b64",
+      "type": "paragraph",
+      "text": "**CEFR ja tasokuvaukset** CEFR ja tasokuvaukset:"
+    },
+    {
+      "id": "b65",
+      "type": "paragraph",
+      "text": "Euroopan neuvoston CEFR-sivu: <https://www.coe.int/en/web/common-european-framework-reference-languages>"
+    },
+    {
+      "id": "b66",
+      "type": "paragraph",
+      "text": "Helsingin yliopiston kielikeskuksen tasokuvaukset: <https://www.helsinki.fi/en/language-centre/cooperation-and-language-services/language-skill-level-descriptions>"
+    },
+    {
+      "id": "b67",
+      "type": "paragraph",
+      "text": "**YKI** YKI:"
+    },
+    {
+      "id": "b68",
+      "type": "paragraph",
+      "text": "Euroopan neuvoston CEFR-sivu: <https://www.coe.int/en/web/common-european-framework-reference-languages>"
+    },
+    {
+      "id": "b69",
+      "type": "paragraph",
+      "text": "Helsingin yliopiston kielikeskuksen tasokuvaukset: <https://www.helsinki.fi/en/language-centre/cooperation-and-language-services/language-skill-level-descriptions>"
+    },
+    {
+      "id": "b70",
+      "type": "paragraph",
+      "text": "Finnbrit YKI-testin tiedot: <https://finnbrit.fi/the-yki-test/>"
+    },
+    {
+      "id": "b71",
+      "type": "paragraph",
+      "text": "Jyväskylän yliopiston YKI-valmistelu: <https://www.jyu.fi/hytk/fi/laitokset/solki/yki>"
+    },
+    {
+      "id": "b72",
+      "type": "paragraph",
+      "text": "**IELTS** IELTS:"
+    },
+    {
+      "id": "b73",
+      "type": "paragraph",
+      "text": "ielts.org"
+    },
+    {
+      "id": "b74",
+      "type": "paragraph",
+      "text": "brittiläinen konsulaatti Suomen IELTS-sivut"
+    },
+    {
+      "id": "b75",
+      "type": "paragraph",
+      "text": "IELTS-valmistelu (brittiläinen konsulaatti)"
+    },
+    {
+      "id": "b76",
+      "type": "paragraph",
+      "text": "IELTS-virallinen testivalmistelu"
+    },
+    {
+      "id": "b77",
+      "type": "paragraph",
+      "text": "**Cambridge English** Cambridge English:"
+    },
+    {
+      "id": "b78",
+      "type": "paragraph",
+      "text": "Cambridge English -kokeet yleisesti"
+    },
+    {
+      "id": "b79",
+      "type": "paragraph",
+      "text": "C1 Advanced"
+    },
+    {
+      "id": "b80",
+      "type": "paragraph",
+      "text": "C2 Proficiency"
+    },
+    {
+      "id": "b81",
+      "type": "paragraph",
+      "text": "Cambridge-valmistelu"
+    },
+    {
+      "id": "b82",
+      "type": "paragraph",
+      "text": "Taso testi"
+    },
+    {
+      "id": "b83",
+      "type": "paragraph",
+      "text": "**TOEFL** TOEFL:"
+    },
+    {
+      "id": "b84",
+      "type": "paragraph",
+      "text": "TOEFL-viralliset sivut"
+    },
+    {
+      "id": "b85",
+      "type": "paragraph",
+      "text": "TOEFL-valmistelu"
+    },
+    {
+      "id": "b86",
+      "type": "paragraph",
+      "text": "**Vapaat tasotestit** Vapaat tasotestit:"
+    },
+    {
+      "id": "b87",
+      "type": "paragraph",
+      "text": "EF SET"
+    },
+    {
+      "id": "b88",
+      "type": "paragraph",
+      "text": "EF SET 50"
+    },
+    {
+      "id": "b89",
+      "type": "paragraph",
+      "text": "EF SET 4-skill"
+    },
+    {
+      "id": "b90",
+      "type": "paragraph",
+      "text": "Cambridge Test Your English"
+    },
+    {
+      "id": "b91",
+      "type": "paragraph",
+      "text": "British Council Online English Level Test"
+    },
+    {
+      "id": "b92",
+      "type": "paragraph",
+      "text": "**Opiskeluresurssit** Opiskeluresurssit:"
+    },
+    {
+      "id": "b93",
+      "type": "paragraph",
+      "text": "BBC Learning English"
+    },
+    {
+      "id": "b94",
+      "type": "paragraph",
+      "text": "British Council LearnEnglish"
+    },
+    {
+      "id": "b95",
+      "type": "paragraph",
+      "text": "Cambridge English Learning English"
+    },
+    {
+      "id": "b96",
+      "type": "paragraph",
+      "text": "engVid"
+    },
+    {
+      "id": "b97",
+      "type": "paragraph",
+      "text": "Perfect English Grammar"
+    },
+    {
+      "id": "b98",
+      "type": "paragraph",
+      "text": "ESL Lab"
+    },
+    {
+      "id": "b99",
+      "type": "paragraph",
+      "text": "EF SET"
+    },
+    {
+      "id": "b100",
+      "type": "paragraph",
+      "text": "Coursera"
+    },
+    {
+      "id": "b101",
+      "type": "paragraph",
+      "text": "edX"
+    },
+    {
+      "id": "b102",
+      "type": "paragraph",
+      "text": "FutureLearn"
+    }
+  ]
+}

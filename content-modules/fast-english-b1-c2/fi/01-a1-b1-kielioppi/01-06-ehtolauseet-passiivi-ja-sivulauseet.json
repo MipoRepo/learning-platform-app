@@ -1,0 +1,291 @@
+{
+  "lesson_id": "01-06",
+  "language": "fi",
+  "title": "Kielioppi 6: Ehtolauseet, passiivi ja sivulauseet",
+  "estimated_minutes": 30,
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "paragraph",
+      "text": "(Lähde: SRC-0001#moduuli-9)"
+    },
+    {
+      "id": "b2",
+      "type": "paragraph",
+      "text": "Tämä osa sisältää luvut 16–18 täysimittaisina. Luvut etenevät alkuperäisen oppaan järjestyksessä: ensin sääntö ja muodostus, sitten esimerkit ja tavalliset virheet."
+    },
+    {
+      "id": "b3",
+      "type": "heading",
+      "text": "16. Ehtolauseet",
+      "level": 2
+    },
+    {
+      "id": "b4",
+      "type": "paragraph",
+      "text": "Ehtolauseessa *if*-lause kertoo ehdon ja päälause seurauksen. Aikamuotojen yhdistelmä vaikuttaa siihen, onko kyse faktasta, todellisesta mahdollisuudesta vai hypoteesista."
+    },
+    {
+      "id": "b5",
+      "type": "table",
+      "headers": [
+        "Kohta",
+        "Sääntö ja esimerkki"
+      ],
+      "rows": [
+        [
+          "**Zero conditional**",
+          "`If + present simple, present simple`. Yleinen totuus tai sääntö: *If you heat ice, it melts.*"
+        ],
+        [
+          "**First conditional**",
+          "`If + present simple, will + perusmuoto`. Todellinen mahdollisuus tulevaisuudessa: *If we finish early, we'll test the release.* If-lauseessa ei yleensä käytetä *will*-muotoa."
+        ],
+        [
+          "**Second conditional**",
+          "`If + past simple, would + perusmuoto`. Kuvitteellinen tai epätodennäköinen tilanne: *If I had more time, I would learn another language.* Be-verbin kanssa käytetään usein *were*: *If I were you...*"
+        ],
+        [
+          "**Unless**",
+          "*Unless = if not*: *Unless we hurry, we'll be late.* Älä lisää unless-lauseeseen toista *not*-kieltoa."
+        ],
+        [
+          "**Pilkutus**",
+          "Kun *if*-lause on alussa, sen jälkeen tulee yleensä pilkku. Jos päälause tulee ensin, pilkkua ei yleensä tarvita."
+        ]
+      ]
+    },
+    {
+      "id": "b6",
+      "type": "heading",
+      "text": "Esimerkkejä",
+      "level": 3
+    },
+    {
+      "id": "b7",
+      "type": "table",
+      "headers": [
+        "Esimerkki"
+      ],
+      "rows": [
+        [
+          "*If the server fails, the alert appears.*"
+        ],
+        [
+          "*If it rains, we'll stay inside.*"
+        ],
+        [
+          "*If I were the manager, I'd change the process.*"
+        ],
+        [
+          "*Unless you save the file, you'll lose your changes.*"
+        ]
+      ]
+    },
+    {
+      "id": "b8",
+      "type": "heading",
+      "text": "Vältä nämä virheet",
+      "level": 3
+    },
+    {
+      "id": "b9",
+      "type": "table",
+      "headers": [
+        "Väärin",
+        "Oikein"
+      ],
+      "rows": [
+        [
+          "*If it will rain,*",
+          "*If it rains,*"
+        ],
+        [
+          "*If I would have time...*",
+          "*If I had time...*"
+        ]
+      ]
+    },
+    {
+      "id": "b10",
+      "type": "heading",
+      "text": "17. Passiivi",
+      "level": 2
+    },
+    {
+      "id": "b11",
+      "type": "paragraph",
+      "text": "Passiivia käytetään, kun toiminta tai sen kohde on tärkeämpi kuin tekijä, tai tekijää ei tiedetä. Rakenne on `be + past participle`."
+    },
+    {
+      "id": "b12",
+      "type": "table",
+      "headers": [
+        "Kohta",
+        "Sääntö ja esimerkki"
+      ],
+      "rows": [
+        [
+          "**Muodostus**",
+          "Aktiivi: *The team fixed the bug.* Passiivi: *The bug was fixed (by the team).* Be-verbi taipuu aikamuodossa; pääverbi on partisiipissa."
+        ],
+        [
+          "**Preesens ja mennyt aika**",
+          "`is/are + partisiippi`: *The data is stored securely.* `was/were + partisiippi`: *The issue was reported yesterday.*"
+        ],
+        [
+          "**Perfekti ja modaali**",
+          "`has/have been + partisiippi`: *The update has been released.* `modal + be + partisiippi`: *The task must be completed.*"
+        ],
+        [
+          "**Milloin passiivia?**",
+          "Ohjeet, prosessikuvaukset, uutiset ja tilanteet, joissa tekijä on epäolennainen: *The software is updated every month.*"
+        ]
+      ]
+    },
+    {
+      "id": "b13",
+      "type": "heading",
+      "text": "Esimerkkejä",
+      "level": 3
+    },
+    {
+      "id": "b14",
+      "type": "table",
+      "headers": [
+        "Esimerkki"
+      ],
+      "rows": [
+        [
+          "*The meeting was cancelled.*"
+        ],
+        [
+          "*All requests are reviewed within two days.*"
+        ],
+        [
+          "*The feature can be enabled in settings.*"
+        ]
+      ]
+    },
+    {
+      "id": "b15",
+      "type": "heading",
+      "text": "Vältä nämä virheet",
+      "level": 3
+    },
+    {
+      "id": "b16",
+      "type": "table",
+      "headers": [
+        "Väärin",
+        "Oikein"
+      ],
+      "rows": [
+        [
+          "*The bug fixed yesterday.*",
+          "*The bug was fixed yesterday.*"
+        ],
+        [
+          "*The report was wrote.*",
+          "*The report was written.*"
+        ]
+      ]
+    },
+    {
+      "id": "b17",
+      "type": "heading",
+      "text": "18. Sivulauseet, relatiivilauseet ja sidesanat",
+      "level": 2
+    },
+    {
+      "id": "b18",
+      "type": "paragraph",
+      "text": "Sivulause täydentää päälauseen ajatusta. Sidesanoilla ilmaistaan esimerkiksi syytä, seurausta, vastakohtaa, aikaa ja ehtoa."
+    },
+    {
+      "id": "b19",
+      "type": "table",
+      "headers": [
+        "Kohta",
+        "Sääntö ja esimerkki"
+      ],
+      "rows": [
+        [
+          "**Syy ja seuraus**",
+          "*Because* + lause kertoo syyn: *We stayed home because it was raining.* *So/therefore* kertoo seurauksen: *It was raining, so we stayed home.*"
+        ],
+        [
+          "**Vastakohta ja myönnytys**",
+          "*Although* + lause: *Although it was late, we continued.* *However* aloittaa usein uuden virkkeen tai liittyy puolipisteellä: *It was late. However, we continued.*"
+        ],
+        [
+          "**Aika**",
+          "*When, while, before, after, as soon as*: *Call me when you arrive. Wait here while I check.*"
+        ],
+        [
+          "**Relatiivilause: who/which/that**",
+          "*Who* ihmisistä, *which* asioista, *that* ihmisistä tai asioista rajaavassa relatiivilauseessa: *The colleague who helped me... The tool that we use...*"
+        ],
+        [
+          "**Whose/where**",
+          "*Whose* ilmaisee omistusta: *the person whose laptop broke*. *Where* viittaa paikkaan: *the office where I work*."
+        ],
+        [
+          "**Rajaava ja lisätietoa antava**",
+          "Rajaava relatiivilause kertoo, mistä henkilöstä/asiasta puhutaan, eikä sitä eroteta pilkuilla. Lisätieto erotetaan pilkuilla: *My laptop, which is quite old, still works.*"
+        ]
+      ]
+    },
+    {
+      "id": "b20",
+      "type": "heading",
+      "text": "Esimerkkejä",
+      "level": 3
+    },
+    {
+      "id": "b21",
+      "type": "table",
+      "headers": [
+        "Esimerkki"
+      ],
+      "rows": [
+        [
+          "*The release was delayed because a test failed.*"
+        ],
+        [
+          "*Although the task was difficult, we completed it.*"
+        ],
+        [
+          "*The person who called you is my manager.*"
+        ],
+        [
+          "*This is the platform where we store the files.*"
+        ]
+      ]
+    },
+    {
+      "id": "b22",
+      "type": "heading",
+      "text": "Vältä nämä virheet",
+      "level": 3
+    },
+    {
+      "id": "b23",
+      "type": "table",
+      "headers": [
+        "Väärin",
+        "Oikein"
+      ],
+      "rows": [
+        [
+          "*Although it was late, but we continued.*",
+          "Poista *but*."
+        ],
+        [
+          "*The person which called...*",
+          "*The person who called...*"
+        ]
+      ]
+    }
+  ]
+}

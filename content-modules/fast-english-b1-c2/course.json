@@ -1,35 +1,535 @@
 {
   "course_id": "fast-english-b1-c2",
-  "available_languages": ["fi", "en"],
+  "available_languages": [
+    "fi"
+  ],
   "default_language": "fi",
   "titles": {
-    "fi": "Fast English (B1 → C2) – Tehokurssi",
-    "en": "Fast English (B1 → C2) – Intensive Course"
+    "fi": "Fast English (B1–C1) – Demokurssi"
   },
   "descriptions": {
-    "fi": "Kattava ja tiivis englannin kielen teho-ohjelma keskitasolta (B1) natiivimaiselle C2-tasolle.",
-    "en": "A comprehensive, high-impact English program designed to take you from intermediate (B1) to near-native (C2) fluency."
+    "fi": "Laaja englannin teho-ohjelma, joka vie keskitasolta (B1) itsenäiseen C2-tasoon. Painopiste on arjen viestinnässä, ohjelmistotyön englannissa ja vaativassa asiantuntijaviestinnässä."
   },
-  "estimated_hours": 36,
+  "estimated_hours": 21,
   "modules": [
     {
-      "module_id": "01-perusrakenteet",
+      "module_id": "00-perusteet",
       "order": 1,
       "titles": {
-        "fi": "1. Lauseen perusrakenteet ja sanajärjestys",
-        "en": "1. Core Sentence Structures & Word Order"
+        "fi": "Kurssin periaatteet ja eteneminen"
+      },
+      "lessons": [
+        {
+          "lesson_id": "00-01",
+          "order": 1,
+          "titles": {
+            "fi": "Kurssin periaatteet ja opiskelustrategia"
+          },
+          "files": {
+            "fi": "fi/00-perusteet/00-01-kurssin-periaatteet.json"
+          },
+          "estimated_minutes": 30
+        }
+      ]
+    },
+    {
+      "module_id": "01-a1-b1-kielioppi",
+      "order": 2,
+      "titles": {
+        "fi": "A1–B1-kielioppi"
       },
       "lessons": [
         {
           "lesson_id": "01-01",
           "order": 1,
           "titles": {
-            "fi": "1.1 Sanajärjestys (SVOMPT)",
-            "en": "1.1 Word Order (SVOMPT)"
+            "fi": "Kielioppi 1: Lauseet, pronominit ja perusverbit"
           },
           "files": {
-            "fi": "fi/01-perusrakenteet/01-01-sanajarjestys.json",
-            "en": "en/01-basic-structures/01-01-word-order.json"
+            "fi": "fi/01-a1-b1-kielioppi/01-01-lauseet-ja-pronominit.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "01-02",
+          "order": 2,
+          "titles": {
+            "fi": "Kielioppi 2: Aikamuodot"
+          },
+          "files": {
+            "fi": "fi/01-a1-b1-kielioppi/01-02-aikamuodot.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "01-03",
+          "order": 3,
+          "titles": {
+            "fi": "Kielioppi 3: Kysymykset ja modaaliverbit"
+          },
+          "files": {
+            "fi": "fi/01-a1-b1-kielioppi/01-03-kysymykset-ja-modaaliverbit.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "01-04",
+          "order": 4,
+          "titles": {
+            "fi": "Kielioppi 4: Substantiivit, artikkelit ja määränilmaukset"
+          },
+          "files": {
+            "fi": "fi/01-a1-b1-kielioppi/01-04-substantiivit-artikkelit-ja-maarat.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "01-05",
+          "order": 5,
+          "titles": {
+            "fi": "Kielioppi 5: Adjektiivit, prepositiot ja infinitiivi"
+          },
+          "files": {
+            "fi": "fi/01-a1-b1-kielioppi/01-05-adjektiivit-prepositiot-ja-infinitiivi.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "01-06",
+          "order": 6,
+          "titles": {
+            "fi": "Kielioppi 6: Ehtolauseet, passiivi ja sivulauseet"
+          },
+          "files": {
+            "fi": "fi/01-a1-b1-kielioppi/01-06-ehtolauseet-passiivi-ja-sivulauseet.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "01-07",
+          "order": 7,
+          "titles": {
+            "fi": "Kielioppi 7: Sidosteisuus ja tavallisimmat B1-virheet"
+          },
+          "files": {
+            "fi": "fi/01-a1-b1-kielioppi/01-07-sidosteisuus-ja-b1-virheet.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "01-08",
+          "order": 8,
+          "titles": {
+            "fi": "Kielioppi – pikakertaukset luvuista 1–20"
+          },
+          "files": {
+            "fi": "fi/01-a1-b1-kielioppi/01-08-pikakertaukset.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "01-09",
+          "order": 9,
+          "titles": {
+            "fi": "Kielioppi 21–22: Kertausharjoitukset ja vastausavain"
+          },
+          "files": {
+            "fi": "fi/01-a1-b1-kielioppi/01-09-kertausharjoitukset.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "01-10",
+          "order": 10,
+          "titles": {
+            "fi": "Epäsäännölliset verbit – yhteinen taulukko"
+          },
+          "files": {
+            "fi": "fi/01-a1-b1-kielioppi/01-10-epasaannolliset-verbit.json"
+          },
+          "estimated_minutes": 30
+        }
+      ]
+    },
+    {
+      "module_id": "02-b1-vahvistaminen",
+      "order": 3,
+      "titles": {
+        "fi": "B1-tason kertaus ja vahvistaminen"
+      },
+      "lessons": [
+        {
+          "lesson_id": "02-01",
+          "order": 1,
+          "titles": {
+            "fi": "B1:n kielioppi – aikamuodot, lauserakenne ja artikkelit"
+          },
+          "files": {
+            "fi": "fi/02-b1-vahvistaminen/02-01-kieliopin-perusta.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "02-02",
+          "order": 2,
+          "titles": {
+            "fi": "Modaalisuus, arjen asiointi ja keskustelun ylläpito"
+          },
+          "files": {
+            "fi": "fi/02-b1-vahvistaminen/02-02-modaalisuus-arki-ja-keskustelu.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "02-03",
+          "order": 3,
+          "titles": {
+            "fi": "Kuuntelu, lukeminen ja ymmärrettävä kirjoittaminen"
+          },
+          "files": {
+            "fi": "fi/02-b1-vahvistaminen/02-03-kuuntelu-lukeminen-kirjoittaminen.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "02-04",
+          "order": 4,
+          "titles": {
+            "fi": "Työelämäviestintä, ohjelmistosanasto ja B1-näyttö"
+          },
+          "files": {
+            "fi": "fi/02-b1-vahvistaminen/02-04-tyoelama-ohjelmisto-ja-naytto.json"
+          },
+          "estimated_minutes": 30
+        }
+      ]
+    },
+    {
+      "module_id": "03-b2-rakentaminen",
+      "order": 4,
+      "titles": {
+        "fi": "B2-tason rakentaminen"
+      },
+      "lessons": [
+        {
+          "lesson_id": "03-01",
+          "order": 1,
+          "titles": {
+            "fi": "Edistynyt kielioppi ja sanasto – tarkkuutta B2-tasolle"
+          },
+          "files": {
+            "fi": "fi/03-b2-rakentaminen/03-01-edistynyt-kielioppi-ja-sanasto.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "03-02",
+          "order": 2,
+          "titles": {
+            "fi": "Yhteiskunta, vaativa kuuntelu ja lähteiden arviointi"
+          },
+          "files": {
+            "fi": "fi/03-b2-rakentaminen/03-02-yhteiskunta-kuuntelu-ja-lahteet.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "03-03",
+          "order": 3,
+          "titles": {
+            "fi": "Ammatillinen kirjoittaminen, argumentointi ja kokoukset"
+          },
+          "files": {
+            "fi": "fi/03-b2-rakentaminen/03-03-kirjoittaminen-argumentointi-ja-kokoukset.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "03-04",
+          "order": 4,
+          "titles": {
+            "fi": "Palaute, projektin tila ja ketterät prosessit"
+          },
+          "files": {
+            "fi": "fi/03-b2-rakentaminen/03-04-palaute-projektit-ja-prosessit.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "03-05",
+          "order": 5,
+          "titles": {
+            "fi": "Tekninen keskustelu, tuote, asiakas ja B2-näyttö"
+          },
+          "files": {
+            "fi": "fi/03-b2-rakentaminen/03-05-tekninen-tuote-asiakas-ja-naytto.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "03-06",
+          "order": 6,
+          "titles": {
+            "fi": "B2 ICT-harjoitukset"
+          },
+          "files": {
+            "fi": "fi/03-b2-rakentaminen/03-06-b2-ict-harjoitukset.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "03-07",
+          "order": 7,
+          "titles": {
+            "fi": "B2 Arkielämä harjoitukset"
+          },
+          "files": {
+            "fi": "fi/03-b2-rakentaminen/03-07-b2-arkielama-harjoitukset.json"
+          },
+          "estimated_minutes": 30
+        }
+      ]
+    },
+    {
+      "module_id": "04-c1-saavuttaminen",
+      "order": 5,
+      "titles": {
+        "fi": "C1-tason saavuttaminen"
+      },
+      "lessons": [
+        {
+          "lesson_id": "04-01",
+          "order": 1,
+          "titles": {
+            "fi": "Täsmällinen kieli ja edistynyt kielioppi"
+          },
+          "files": {
+            "fi": "fi/04-c1-saavuttaminen/04-01-tasmallinen-kieli-ja-kielioppi.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "04-02",
+          "order": 2,
+          "titles": {
+            "fi": "Vaativa kuuntelu, lähdesynteesi ja vakuuttava argumentointi"
+          },
+          "files": {
+            "fi": "fi/04-c1-saavuttaminen/04-02-vaativa-kuuntelu-lahteet-ja-argumentointi.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "04-03",
+          "order": 3,
+          "titles": {
+            "fi": "C1-kirjoittaminen, muutosviestintä ja neuvottelu"
+          },
+          "files": {
+            "fi": "fi/04-c1-saavuttaminen/04-03-kirjoittaminen-johtaminen-ja-neuvottelu.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "04-04",
+          "order": 4,
+          "titles": {
+            "fi": "Tekninen strategia, arkkitehtuuri ja tuotejohtaminen"
+          },
+          "files": {
+            "fi": "fi/04-c1-saavuttaminen/04-04-tekninen-strategia-ja-tuotejohtaminen.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "04-05",
+          "order": 5,
+          "titles": {
+            "fi": "Johtotason viestintä, dokumentaatio ja C1-näyttö"
+          },
+          "files": {
+            "fi": "fi/04-c1-saavuttaminen/04-05-johtotason-viestinta-dokumentaatio-ja-naytto.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "04-06",
+          "order": 6,
+          "titles": {
+            "fi": "C1 ICT-harjoitukset"
+          },
+          "files": {
+            "fi": "fi/04-c1-saavuttaminen/04-06-c1-ict-harjoitukset.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "04-07",
+          "order": 7,
+          "titles": {
+            "fi": "C1 Arkielämä harjoitukset"
+          },
+          "files": {
+            "fi": "fi/04-c1-saavuttaminen/04-07-c1-arkielama-harjoitukset.json"
+          },
+          "estimated_minutes": 30
+        }
+      ]
+    },
+    {
+      "module_id": "05-c2-jatko",
+      "order": 6,
+      "titles": {
+        "fi": "C2-jatko"
+      },
+      "lessons": [
+        {
+          "lesson_id": "05-01",
+          "order": 1,
+          "titles": {
+            "fi": "C2-rekisterin hallinta ja synteesi"
+          },
+          "files": {
+            "fi": "fi/05-c2-jatko/05-01-c2-rekisteri-ja-synthesis.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "05-02",
+          "order": 2,
+          "titles": {
+            "fi": "Vaikuttava viestintä ja erikoisala"
+          },
+          "files": {
+            "fi": "fi/05-c2-jatko/05-02-c2-vaikuttaminen-ja-erikoisala.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "05-03",
+          "order": 3,
+          "titles": {
+            "fi": "C2-näyttö ja tyylinhallinta"
+          },
+          "files": {
+            "fi": "fi/05-c2-jatko/05-03-c2-naytto.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "05-04",
+          "order": 4,
+          "titles": {
+            "fi": "C2-lukeminen ja analyysi"
+          },
+          "files": {
+            "fi": "fi/05-c2-jatko/05-04-c2-lukeminen.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "05-05",
+          "order": 5,
+          "titles": {
+            "fi": "C2-kuuntelu ja ymmärtäminen"
+          },
+          "files": {
+            "fi": "fi/05-c2-jatko/05-05-c2-kuuntelu.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "05-06",
+          "order": 6,
+          "titles": {
+            "fi": "C2-puhuminen ja esittely"
+          },
+          "files": {
+            "fi": "fi/05-c2-jatko/05-06-c2-puhuminen.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "05-07",
+          "order": 7,
+          "titles": {
+            "fi": "C2-kielioppi – inversio, ellipsis ja clefts"
+          },
+          "files": {
+            "fi": "fi/05-c2-jatko/05-07-c2-kielioppi.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "05-08",
+          "order": 8,
+          "titles": {
+            "fi": "C2-sanasto, idiomit ja rekisterit"
+          },
+          "files": {
+            "fi": "fi/05-c2-jatko/05-08-c2-sanasto.json"
+          },
+          "estimated_minutes": 30
+        }
+      ]
+    },
+    {
+      "module_id": "06-aantaminen-ja-puhe",
+      "order": 7,
+      "titles": {
+        "fi": "Ääntäminen ja puheharjoitukset"
+      },
+      "lessons": [
+        {
+          "lesson_id": "06-01",
+          "order": 1,
+          "titles": {
+            "fi": "Ääntäminen, puherytmi ja 15 puheharjoitusta"
+          },
+          "files": {
+            "fi": "fi/06-aantaminen-ja-puhe/06-01-aantaminen-ja-puheharjoitukset.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "06-02",
+          "order": 2,
+          "titles": {
+            "fi": "Tekoälypuhekumppani – keskustele englanniksi"
+          },
+          "files": {
+            "fi": "fi/06-aantaminen-ja-puhe/06-02-tekoaly-keskustelu.json"
+          },
+          "estimated_minutes": 30
+        },
+        {
+          "lesson_id": "06-03",
+          "order": 3,
+          "titles": {
+            "fi": "Puheharjoittelu ja esitystekniikka"
+          },
+          "files": {
+            "fi": "fi/06-aantaminen-ja-puhe/06-03-puheharjoitukset-ja-esitys.json"
+          },
+          "estimated_minutes": 30
+        }
+      ]
+    },
+    {
+      "module_id": "07-cefr-ja-resurssit",
+      "order": 8,
+      "titles": {
+        "fi": "CEFR ja opiskeluresurssit"
+      },
+      "lessons": [
+        {
+          "lesson_id": "07-01",
+          "order": 1,
+          "titles": {
+            "fi": "CEFR-tasot, viralliset kokeet ja opiskeluresurssit"
+          },
+          "files": {
+            "fi": "fi/07-cefr-ja-resurssit/07-01-cefr-ja-opiskeluresurssit.json"
           },
           "estimated_minutes": 30
         }

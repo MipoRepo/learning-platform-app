@@ -1,0 +1,248 @@
+{
+  "lesson_id": "03-07",
+  "language": "fi",
+  "title": "B2 Arkielämä harjoitukset",
+  "estimated_minutes": 30,
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "paragraph",
+      "text": "(Lähde: SRC-0004, SRC-0005)"
+    },
+    {
+      "id": "b2",
+      "type": "heading",
+      "text": "Tavoite",
+      "level": 2
+    },
+    {
+      "id": "b3",
+      "type": "paragraph",
+      "text": "Tämän oppitunnin jälkeen osaat kuvata arkielämän tilanteita selkeästi ja käytännöllisesti englanniksi. Osaat ilmaista ongelmia, pyytää apua ja suoriutua tilanteista, joissa on kyseessä asuminen, ruokailu, ostokset tai terveydenhuolto. (SRC-0004, SRC-0005)"
+    },
+    {
+      "id": "b4",
+      "type": "heading",
+      "text": "Selitys",
+      "level": 2
+    },
+    {
+      "id": "b5",
+      "type": "paragraph",
+      "text": "B2-tason arkielämän harjoitukset perustuvat lähteiden ohjeisiin: keskity tilanteisiin, joissa kielitaitoa tarvitaan jokapäiväisessä elämässä. Lue mallitekstit ja dialogit huolellisesti, toista niitä ääneen ja tee harjoitukset ilman käännösohjelmaa. Vertaa lopuksi tuotoksiasi mallivastauksiin ymmärtääksesi omia virheitäsi."
+    },
+    {
+      "id": "b6",
+      "type": "heading",
+      "text": "Esimerkkejä harjoituksista",
+      "level": 2
+    },
+    {
+      "id": "b7",
+      "type": "paragraph",
+      "text": "**Harjoitus 1: Sama asia kolmella eri tavalla** Kirjoita englanniksi kolme noin 50–70 sanan kuvausta: A. Casual / Friend: Viesti hyvälle ystävälle arkisessa keskustelussa. B. Neighbourly / Everyday: Ystävällinen mutta selkeä viesti tai keskustelunavaus naapurille. C. Polite / Formal: Asiallinen viesti isännöitsijälle tai taloyhtiön hallitukselle. B2-painotus: Mukauta sävyä luontevasti ja käytä arkielämään sopivia ilmauksia kuten `disturb sleep`, `reasonable hours`, `reach a compromise`, `keep in mind`."
+    },
+    {
+      "id": "b8",
+      "type": "paragraph",
+      "text": "**Harjoitus 2: Kollokaatiot ja yleiset virheilmaisut arjessa** Korjaa epäluontevat ilmaukset ja kirjoita jokaisesta oikeasta ilmauksesta oma selkeä arjen esimerkkilause englanniksi: make a complaint about vs. do a complaint strong rain / strong traffic take up a hobby / make a new hobby miss a flight / lose a flight get a full refund / take a full refund keep in touch / stay in contact"
+    },
+    {
+      "id": "b9",
+      "type": "paragraph",
+      "text": "**Harjoitus 3: Käsite-erot arjen tilanteissa** Selitä englanniksi selkeillä esimerkeillä, miten seuraavat arjen käsitteet eroavat toisistaan: receipt vs. invoice, allergy vs. intolerance, delay vs. cancellation ja loan vs. deposit."
+    },
+    {
+      "id": "b10",
+      "type": "paragraph",
+      "text": "**Harjoitus 4: Tiivistä selkeästi ja kohteliaasti** Muokkaa seuraava pitkä ja sekava viesti napakaksi, selkeäksi ja kohteliaaksi englanninkieliseksi sähköpostiksi palveluntarjoajalle tai vuokranantajalle säilyttäen kaikki olennaiset tiedot: \"Hello, I am writing because yesterday evening the washing machine in my flat started making a really loud noise and then water came out onto the floor, and I had to turn off the tap and mop everything up. I have lived here for two years and never had a problem like this before, so I am a bit worried there is a bigger pipe or machine problem. Could someone come and look at it soon because I have a lot of laundry to do?\""
+    },
+    {
+      "id": "b11",
+      "type": "paragraph",
+      "text": "**Harjoitus 5: Reklamaatio ja hyvityksen pyytäminen** Kirjoita englanniksi kohtelias mutta napakka reklamaatiosähköposti (noin 120–150 sanaa), jossa kerrot mitä ostit, kuvaat vian, mainitset mitä olet jo kokeillut ja pyydät vaihtoa tai rahanpalautusta."
+    },
+    {
+      "id": "b12",
+      "type": "paragraph",
+      "text": "**Harjoitus 6: Asiointi puhelimitse tai vastaanotossa** Kirjoita englanniksi vuoropuhelu (8–10 vuoroa), jossa pahoittelet muutosta, selität tilanteen selkeästi ja sovit uudesta ajasta tai ratkaisusta."
+    },
+    {
+      "id": "b13",
+      "type": "paragraph",
+      "text": "**Harjoitus 7: Ostosten ja palveluiden vertailu** Kirjoita englanniksi lyhyt vertailu, jossa esittelet molempien hyödyt ja haitat (pros and cons) ja perustelet, kumpi sopii paremmin omaan elämäntilanteeseesi."
+    },
+    {
+      "id": "b14",
+      "type": "paragraph",
+      "text": "**Harjoitus 8: Rakentava palaute ystävälle tai perheenjäsenelle** Kirjoita englanniksi lämmin mutta rehellinen viesti tai keskustelunavaus, jossa kerrot miltä tilanne tuntuu, kuuntelet toisen näkökulmaa ja ehdotat toimivampaa tapaa sopia tapaamisista."
+    },
+    {
+      "id": "b15",
+      "type": "paragraph",
+      "text": "**Harjoitus 9: Matkahäiriö ja korvausten selvittäminen** Kirjoita englanniksi kaksi viestiä:"
+    },
+    {
+      "id": "b16",
+      "type": "table",
+      "headers": [
+        "Viesti",
+        "Sisältö"
+      ],
+      "rows": [
+        [
+          "Viesti matkaseuralle tai perheelle",
+          "current situation, delay, next update"
+        ],
+        [
+          "Asiallinen kysymys tai pyyntö asiakaspalvelulle",
+          "rebooking, meal/hotel assistance, receipts"
+        ]
+      ]
+    },
+    {
+      "id": "b17",
+      "type": "paragraph",
+      "text": "**Harjoitus 10: Terveys, elämäntavat ja ruokavalio** Kirjoita englanniksi noin 120–150 sanan viesti tai kuvaus. Kerro mitä rajoitteita sinulla on, miksi ne ovat tärkeitä, miten varmistat asian etukäteen ja miten kiität joustavuudesta."
+    },
+    {
+      "id": "b18",
+      "type": "paragraph",
+      "text": "**Harjoitus 11: Ympäristö ja arjen valinnat** Kirjoita englanniksi perusteltu näkemys (noin 130–160 sanaa), jossa vertaat yksilön arjen tekoja ja laajempia palvelu- tai yhteiskuntaratkaisuja sekä mainitset yhden käytännön haasteen."
+    },
+    {
+      "id": "b19",
+      "type": "paragraph",
+      "text": "**Harjoitus 12: Kulttuuri-, kirja- tai elokuvasuositus** Kirjoita englanniksi suositus (noin 110–140 sanaa), jossa kerrot mistä teoksessa on kyse, miksi se herätti ajatuksia tai viihdytti ja kenelle se erityisesti sopisi."
+    },
+    {
+      "id": "b20",
+      "type": "paragraph",
+      "text": "**Harjoitus 13: Yhteiskunnallinen tai media-aiheinen pohdinta** Kirjoita englanniksi jäsennelty puheenvuoro (noin 130–160 sanaa), jossa esität kantasi, tuet sitä esimerkillä ja huomioit myös toisen näkökulman."
+    },
+    {
+      "id": "b21",
+      "type": "paragraph",
+      "text": "**Harjoitus 14: Kohtelias erimielisyys arjen keskustelussa** Kirjoita englanniksi kolme luontevaa repliikkiä, joilla ilmaiset eriävän näkemyksesi kohteliaasti, kysyt tarkennusta ja ehdotat rennompaa vaihtoehtoa."
+    },
+    {
+      "id": "b22",
+      "type": "paragraph",
+      "text": "**Harjoitus 15: Selkeä ohje vieraalle tai talonvahdille** Kirjoita englanniksi selkeä, vaiheittainen ohje (4–5 kohtaa) tärkeimmistä rutiineista ja siitä, miten toimia odottamattomassa tilanteessa."
+    },
+    {
+      "id": "b23",
+      "type": "paragraph",
+      "text": "**Harjoitus 16: Kokemuksen kertominen ja kysymyksiin vastaaminen** Valmistele englanniksi jäsennelty kertomus (noin 120–150 sanaa) sekä kaksi luontevaa kysymystä, joilla käännät keskustelun takaisin toiselle. Valitse yksi seuraavista arjen skenaarioista ja toteuta kaikki neljä osa-aluetta englanniksi:"
+    },
+    {
+      "id": "b24",
+      "type": "table",
+      "headers": [
+        "Skenaario",
+        "Kuvaus"
+      ],
+      "rows": [
+        [
+          "Skenaario A",
+          "Muutat uuteen kaupunkiin tai maahan ja hoidat asuntoon, liikkumiseen ja arjen palveluihin liittyviä asioita."
+        ],
+        [
+          "Skenaario B",
+          "Keskustelette ystävien ja lähipiirin kanssa arjen tasapainosta, ruutiajasta, kuluttamisesta ja vapaa-ajasta."
+        ]
+      ]
+    },
+    {
+      "id": "b25",
+      "type": "heading",
+      "text": "Yhteenveto",
+      "level": 2
+    },
+    {
+      "id": "b26",
+      "type": "paragraph",
+      "text": "B2-tason arkielämän harjoituksissa kuvataan käytännön tilanteita englanniksi: asuminen, ruokailu, ostokset ja terveydenhuolto. Keskity siihen, mitä tapahtuu, mitä ei vielä tiedetä ja mitä tehdään seuraavaksi."
+    },
+    {
+      "id": "b27",
+      "type": "heading",
+      "text": "Mallivastaukset",
+      "level": 2
+    },
+    {
+      "id": "b28",
+      "type": "table",
+      "headers": [
+        "Harjoitus",
+        "Mallivastauksen keskeinen sisältö"
+      ],
+      "rows": [
+        [
+          "1. Sama asia kolmella eri tavalla",
+          "A) Casual / Friend: \"Hey, I've barely slept this week because there's been loud music or renovation noise late in the evening. It really starts to disturb sleep when you have to get up early. I'm going to chat with my neighbour or message the housing manager—keep in mind I'm not trying to make drama, just get some quiet at reasonable hours.\" B) Neighbourly / Everyday: \"Hi, sorry to bother you—I wanted to mention that the noise in the evenings has been making it hard to get proper sleep lately. I totally understand that things come up, so could we try to reach a compromise on quiet hours during weekdays?\" C) Polite / Formal: \"Dear Property Manager, I am writing regarding recurring evening noise in the building that has begun to disturb sleep for several residents. Please keep in mind that we would appreciate your guidance on quiet hours and how best to address this with the neighbours concerned. Thank you for your help.\""
+        ],
+        [
+          "2. Kollokaatiot ja yleiset virheilmaisut arjessa",
+          "make a complaint about: \"I decided to make a complaint about the delayed delivery.\" heavy rain / heavy traffic: \"We arrived late because of heavy traffic on the ring road.\" take up a hobby: \"She took up photography last autumn to relax after work.\" miss a flight: \"We nearly missed our flight because the security queue was long.\" get / request a full refund: \"Since the kettle stopped working, I asked for a full refund.\" keep in touch: \"Even after moving abroad, we keep in touch every couple of weeks.\""
+        ],
+        [
+          "3. Käsite-erot arjen tilanteissa",
+          "Receipt vs. invoice: \"A receipt is proof that you have already paid (e.g. a supermarket receipt), whereas an invoice is a bill requesting payment (e.g. a plumber's bill due in 14 days).\" Allergy vs. intolerance: \"A food allergy involves an immune system reaction that can be severe or dangerous (e.g. peanut allergy), while an intolerance usually causes digestive discomfort (e.g. lactose intolerance).\" Delay vs. cancellation: \"A delay means a service or trip happens later than scheduled, whereas a cancellation means it does not run at all.\" Loan vs. deposit: \"A loan is borrowed money paid back over time with interest, whereas a deposit is money paid upfront as security (e.g. a rental deposit) or a partial payment toward a purchase.\""
+        ],
+        [
+          "4. Tiivistä selkeästi ja kohteliaasti",
+          "\"Hello, I'm writing to report an issue with the washing machine in my flat. Yesterday evening it started making a loud noise and leaked water onto the floor, so I turned off the water valve and cleaned it up. Since I haven't had this issue before, could a technician inspect both the machine and the connection soon? Thank you for your help.\""
+        ],
+        [
+          "5. Reklamaatio ja hyvityksen pyytäminen",
+          "\"Dear Customer Service, I'm writing regarding a pair of wireless headphones I bought from your store two weeks ago. Yesterday the left ear stopped playing audio, even though the battery is charged and I've already tried re-pairing them with two different devices. Because the product is new and still under warranty, I would like to exchange it for a working replacement or get a full refund. Could you please let me know how to arrange the return? I've attached my receipt. Best regards, Mikko\""
+        ],
+        [
+          "6. Asiointi puhelimitse tai vastaanotossa",
+          "Patient: \"Good morning. I have a dental appointment tomorrow at 11:00, and I'm really sorry for the short notice.\" Receptionist: \"No problem at all—is everything okay?\" Patient: \"Yes, thank you, I just had an unexpected work trip come up. Would it be possible to reschedule for next week?\" Receptionist: \"Let me check. We have an opening next Tuesday at 9:30 or Thursday afternoon at 14:15.\" Patient: \"Tuesday at 9:30 works really well for me. Should I confirm anything else beforehand?\" Receptionist: \"Just arrive ten minutes early if your contact details have changed. I've updated your booking now.\" Patient: \"Thanks so much for your help and flexibility!\" Receptionist: \"You're welcome, have a safe trip!\""
+        ],
+        [
+          "7. Ostosten ja palveluiden vertailu",
+          "\"A gym membership gives you access to varied equipment and group classes, which is helpful when time or budget is tight. Outdoor exercise and home workouts cost nothing and give you flexibility, but require self-motivation. If you prefer structure and social motivation, a gym membership is a practical starting point; if you value freedom and low cost, outdoor training suits you better.\""
+        ],
+        [
+          "8. Rakentava palaute ystävälle tai perheenjäsenelle",
+          "\"Hey, I wanted to talk about something that's been on my mind. I really enjoy spending time with you, but when plans get cancelled at the last minute, I feel frustrated and a bit disappointed because I look forward to our time together. I know you don't mean to do this, and things come up. Could we agree on a simpler way to confirm meetups a day ahead so we both know where we stand?\""
+        ],
+        [
+          "9. Matkahäiriö ja korvausten selvittäminen",
+          "Travel companion message: \"Hi, just wanted to update you—our flight/train was delayed significantly due to weather/technical issues, and we missed our connecting connection. I'm not sure yet exactly when we'll arrive, but I'll let you know as soon as I have more information.\" Customer service: \"Dear Customer Service, I'm writing regarding a significant delay on my journey that caused me to miss my connecting flight/train due to weather or a technical fault. I would like to request rebooking on the next available connection and information about meal or hotel assistance. I've attached my receipts for any essential expenses. Could you please advise on next steps? Thank you.\""
+        ],
+        [
+          "10. Terveys, elämäntavat ja ruokavalio",
+          "\"I have a severe peanut allergy, so I need to avoid dishes that contain peanuts or may have come into contact with them. Could you please check with the kitchen whether this dish is prepared separately without nuts? I'd also appreciate it if you could let me know which menu items are safe for me. Thank you so much for your flexibility and help with this.\""
+        ],
+        [
+          "11. Ympäristö ja arjen valinnat",
+          "\"Individual actions like reducing food waste, choosing second-hand items, and using reusable containers matter and can inspire others. However, larger service-level and societal changes—such as improved public transport, better recycling infrastructure, and sustainable production standards—have a broader impact. A practical challenge is that individual effort alone isn't enough without systemic support, so both levels need to work together.\""
+        ],
+        [
+          "12. Kulttuuri-, kirja- tai elokuvasuositus",
+          "\"I'd recommend the novel 'Klara and the Sun' by Kazuo Ishiguro. It's about an artificial friend observing human emotions and society, and it raised interesting questions for me about consciousness, loneliness, and what it means to care for someone. The story is quiet and thoughtful rather than action-packed, so it would suit readers who enjoy character-driven, gently paced fiction with philosophical depth.\""
+        ],
+        [
+          "13. Yhteiskunnallinen tai media-aiheinen pohdinta",
+          "\"I believe social media has both connected us and made it harder to focus deeply. For example, constant notifications and short-form content train us to expect instant rewards, which can erode our ability to concentrate on longer texts or conversations. At the same time, social media gives voice to people who were previously unheard and helps communities organize quickly. My view is that we need more awareness of how these platforms shape our attention, not necessarily less social media.\""
+        ],
+        [
+          "14. Kohtelias erimielisyys arjen keskustelussa",
+          "1. \"I see why that itinerary sounds exciting, but I'm a little worried it might feel rushed and expensive.\" 2. \"Just to make sure I understand, what exactly does the plan include for each day?\" 3. \"What if we pick fewer activities and leave more free time, so the trip feels relaxing rather than stressful?\""
+        ],
+        [
+          "15. Selkeä ohje vieraalle tai talonvahdille",
+          "1. Water the plants once a week—check the soil first and only water if it feels dry. 2. Feed the cat twice daily, morning and evening, using the food in the kitchen cupboard. 3. Take out the recycling on Tuesday evenings and put the bins back by Wednesday morning. 4. If there's a power cut, check the fuse box first; if that doesn't help, call the number on the fridge. 5. Keep the front door locked at all times and don't let in anyone you don't recognize."
+        ],
+        [
+          "16. Kokemuksen kertominen ja kysymyksiin vastaaminen",
+          "\"Last summer I was travelling in Spain when my train was suddenly cancelled due to a strike, and I had no hotel booked for that night. I handled it by first finding out from the station staff when the next trains would run, then using a travel app to book a nearby guesthouse within walking distance. I stayed calm, asked for help when needed, and ended up having a quiet evening in a new town. Two follow-up questions: 'What was the most unexpected thing that happened during a trip for you, and how did you deal with it?' and 'Do you prefer to plan every detail of a trip in advance, or leave room for spontaneity?'\""
+        ]
+      ]
+    }
+  ]
+}
