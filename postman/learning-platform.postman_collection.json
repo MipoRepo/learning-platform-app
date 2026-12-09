@@ -142,7 +142,7 @@
              "});",
               "",
               "pm.test(\"Oppitunnilla on kielitiedostot\", function () {",
-              "    const lesson = course.modules[0].lessons[0];",
+              "    const lesson = course.modules.flatMap((m) => m.lessons).find((l) => l.lesson_id === \"01-01\");",
               "    pm.expect(lesson.files).to.have.property(\"fi\");",
               "    pm.collectionVariables.set(\"lessonId\", lesson.lesson_id);",
               "});"
