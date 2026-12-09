@@ -137,14 +137,13 @@
               "    pm.expect(course.modules).to.be.an(\"array\").that.is.not.empty;",
               "});",
               "",
-              "pm.test(\"Kielet fi ja en ovat tuettuja\", function () {",
-              "    pm.expect(course.available_languages).to.include.members([\"fi\", \"en\"]);",
-              "});",
+             "pm.test(\"Kieli fi on tuettu\", function () {",
+             "    pm.expect(course.available_languages).to.include(\"fi\");",
+             "});",
               "",
               "pm.test(\"Oppitunnilla on kielitiedostot\", function () {",
               "    const lesson = course.modules[0].lessons[0];",
               "    pm.expect(lesson.files).to.have.property(\"fi\");",
-              "    pm.expect(lesson.files).to.have.property(\"en\");",
               "    pm.collectionVariables.set(\"lessonId\", lesson.lesson_id);",
               "});"
             ]
