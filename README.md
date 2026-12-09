@@ -13,7 +13,7 @@ Alusta erottaa sovellusmoottorin ja opetusmateriaalit toisistaan: kurssit tuodaa
 * **Kolmiportainen näkymähierarkia:** Kurssikirjasto → Kurssin etusivu (yhteenveto ja moduulit) → Oppituntinäkymä (moduulin välilehdet ylhäällä, vasen sivupalkki oppitunneille).
 * **Lohkopohjainen sisällön esitys (*Block-Based Content*):** Rakenteiset JSON-oppitunnit tukevat otsikoita, kappaleita, taulukoita ja huomiolaatikoita (*callout*). Kuvien, videoiden ja dokumenttien tuki on jatkokehityksessä (FR-25).
 * **Edistymisen seuranta (*Progress Tracking*):** Oppituntien merkitseminen suoritetuksi tai kesken-tilaan sekä edistymismittarit kurssitasolla; moduulin tila (aloittamatta / kesken / suoritettu) johdetaan oppituntien merkinnöistä.
-* **Monikielisyys (`FI / EN`):** Käyttöliittymän kielen ja kurssikohtaisen opetuskielen vaihto. Mukana toimitettava demosisältö on tällä hetkellä suomenkielinen.
+* **Monikielisyys:** Käyttöliittymä tukee suomea ja englantia (FI/EN). Kurssisisällön kieli määräytyy kurssipaketin mukaan — tuettuja opetuskieliä ovat muun muassa suomi, englanti, ruotsi, saksa, ranska, espanja, italia, japani, kiina ja korea sekä muut luonnolliset kielet. Mukana toimitettava demosisältö on tällä hetkellä suomenkielinen.
 * **Käyttöliittymän ergonomia:** Oletuksena vaalea tila (*Light Mode*) sekä nopea vaihto tummaan tilaan (*Dark Mode*).
 * **AI-Ready-sisältörakenne:** Vakioitu JSON- ja Pydantic-skeema tekoälyavusteista kurssituotantoa ja käännöksiä varten.
 
