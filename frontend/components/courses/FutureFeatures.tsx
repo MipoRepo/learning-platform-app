@@ -167,7 +167,10 @@ export function FutureFeatures() {
     const { t } = useLanguage();
 
     return (
-        <section className="mt-16" aria-labelledby="future-features-heading">
+        <section
+            className="mt-16 rounded-3xl bg-blue-100 px-6 py-10 dark:bg-blue-950/40 sm:px-10"
+            aria-labelledby="future-features-heading"
+        >
             <div className="max-w-2xl">
                 <h2
                     id="future-features-heading"

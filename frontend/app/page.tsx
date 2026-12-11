@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Image from "next/image";
 
 import { CourseCategories } from "@/components/courses/CourseCategories";
+import { CreateCourseEntry } from "@/components/courses/CreateCourseEntry";
 import { CourseGrid } from "@/components/courses/CourseGrid";
 import { CourseGridSkeleton } from "@/components/courses/CourseGridSkeleton";
 import { CourseLibraryIntro } from "@/components/courses/CourseLibraryIntro";
@@ -49,7 +50,7 @@ export default function HomePage() {
             <figure className="overflow-hidden rounded-2xl border border-border shadow-sm">
                 <Image
                     src="/images/hero-learning-platform.webp"
-                    alt="Oppimisalusta: kannettavalla tietokoneella näkyy kurssinäkymä ja opiskelun edistyminen"
+                    alt="Knowvera: kannettavalla tietokoneella näkyy kurssinäkymä ja opiskelun edistyminen"
                     width={1536}
                     height={1024}
                     priority
@@ -65,6 +66,8 @@ export default function HomePage() {
                     <CourseLibrary />
                 </Suspense>
             </div>
+
+            <CreateCourseEntry />
 
             <FutureFeatures />
 

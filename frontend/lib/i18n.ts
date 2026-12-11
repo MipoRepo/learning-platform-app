@@ -8,7 +8,7 @@ export const UI_LANGUAGE_STORAGE_KEY = "ui-language";
 
 // Suomenkieliset tekstit toimivat samalla käännösavainten määritelmänä.
 const fi = {
-    appName: "Oppimisalusta",
+    appName: "Knowvera",
     courseLibrary: "Kurssikirjasto",
     courseLibraryDescription:
         "Selaa kursseja ja jatka siitä, mihin jäit. Kurssit avautuvat omille sivuilleen.",
@@ -72,7 +72,7 @@ const fi = {
     loading: "Ladataan...",
     futureFeaturesHeading: "Tulevaisuuden ominaisuudet",
     futureFeaturesDescription:
-        "Oppimisalusta kehittyy vaiheittain. Seuraavaksi suunnitteilla on muun muassa:",
+        "Knowvera kehittyy vaiheittain. Seuraavaksi suunnitteilla on muun muassa:",
     featureAiCreationTitle: "Tekoälyavusteinen kurssin luonti",
     featureAiCreationText:
         "AI-professori rakentaa kurssin juuri sinun tarpeisiisi. Tieto muuttuu uudeksi oppimispoluksi ja selkeiksi muistiinpanoiksi.",
@@ -121,10 +121,10 @@ const fi = {
     audienceSlogan: "Tiedosta syntyy osaamista. Osaamisesta syntyy mahdollisuuksia.",
     featureCategoriesTitle: "Kurssikategoriat",
     featureCategoriesText:
-        "Kurssit jaotellaan selkeisiin kategorioihin alakategorioineen — kielet ja viestintä, ohjelmistokehitys ja IT, liiketoiminta, talous ja juridiikka, tuotteet ja prosessit, perehdytys, oppimismenetelmät, hyvinvointi, luovat alat sekä erikoisaiheet.",
+        "Kurssit jaotellaan selkeisiin kategorioihin alakategorioineen — kielet ja viestintä, teknologia ja IT, liiketoiminta ja työelämä, talous ja yhteiskunta, luovat alat ja media, terveys ja hyvinvointi, koti ja arki, harrastukset ja vapaa-aika, luonto ja ympäristö, opiskelu ja henkilökohtainen kehitys, matkailu ja kulttuuri sekä muut aiheet.",
     categoriesHeading: "Kurssikategoriat",
     categoriesDescription:
-        "Löydä oma polkusi kymmenen kategorian joukosta — jokaisella on omat alakategoriansa.",
+        "Löydä oma polkusi kahdentoista kategorian joukosta — jokaisella on omat alakategoriansa.",
     categoriesPrinciplesHeading: "Miten luokittelu toimii",
     categoryPrincipleMain: "Yksi pääkategoria + vapaat tagit (enintään 3–5): valitse julkaisuvaiheessa yksi selkeä pääkategoria, jotta kurssi ei hajoa moneen paikkaan. Tarkemmat osumat — kuten B1–C2, Python, perehdytys tai ohjelmistotyö — löytyvät hauilla ja tageilla.",
     categoryPrincipleFilters: "Suodatus myös kielen ja tason mukaan: kurssit ovat eri kielillä (esim. suomi/englanti) ja eri tasoilla (esim. Fast English B1–C1), joten kieli ja osaamistaso pidetään erillisinä suodattimina aihe- ja käyttötarkoituskategorioiden rinnalla.",
@@ -139,6 +139,35 @@ const fi = {
     featureTranscriptsText:
         "Tuo opetustallenteiden litteroinnit suoraan järjestelmään: Teams- ja Zoom-tallenteista muotoutuu kurssimateriaalia ja muistiinpanoja.",
     comingSoon: "Tulossa",
+    createCourseTitle: "Kurssienhallinta ja luonti",
+    createCourseText:
+        "Hallinnoi ja luo kursseja yhdestä paikasta: kuvaile kurssin tarkoitus, lisää materiaalit ja anna AI-professorin laatia luonnos. Muokkaa sisältöä lohko kerrallaan ja julkaise vasta hyväksynnän jälkeen.",
+    createCourseOpenButton: "Avaa kurssinhallinta",
+    loginTitle: "Kirjaudu sisään",
+    loginUsername: "Käyttäjätunnus",
+    loginPassword: "Salasana",
+    loginButton: "Kirjaudu",
+    loginCancel: "Peruuta",
+    loginDemoNote:
+        "Demo-kirjautuminen: tunnukset ovat valmiina täytettyinä, eikä varsinaista tunnistautumista tapahdu. Kirjaudu-painike vie suoraan kurssin luonnin pääsivulle.",
+    courseCreationTitle: "Luo ja muokkaa kurssi",
+    courseCreationLead:
+        "Rakenna oma kurssisi ideasta valmiiksi oppimiskokonaisuudeksi. Lisää aiheita, kokoa materiaalit – tekstit, PDF:t, taulukot, kuvat, videot ja linkit – ja anna AI-professorin laatia luonnos, jota sinä muokkaat ja tarkistat ennen julkaisua.",
+    courseCreationText:
+        "Kurssi rakentuu aiheista ja niiden osioista. Jokainen osio koostuu lohkoista: otsikoista, teksteistä, taulukoista ja huomiolaatikoista sekä myöhemmin kuvista, videoista ja litteroinneista. Lähteet ja lisenssit pidetään kunnossa koko työn ajan, ja julkaisu tapahtuu vasta hyväksynnän jälkeen.",
+    newCourseButton: "Luo uusi kurssi",
+    myCoursesTitle: "Kurssiluettelosi",
+    myCoursesNote:
+        "Kaikki luomasi kurssit yhdessä paikassa – jatka siitä, mihin viimeksi jäit. Klikkaa Muokkaa avataksesi kurssinhallinnan demon omalla sivullaan.",
+    editCourseButton: "Muokkaa",
+    demoStatusDraft: "luonnos",
+    demoStatusInProgress: "kesken",
+    demoStatusReview: "tarkistuksessa",
+    demoStatusApproved: "hyväksytty",
+    backToFrontPage: "Etusivu",
+    signIn: "Kirjaudu",
+    createAccount: "Luo tunnus",
+    demoName: "Nimi",
 } as const;
 
 // Englanninkieliset tekstit. Tyyppi varmistaa, että jokainen suomenkielinen
@@ -146,7 +175,7 @@ const fi = {
 export type TranslationKey = keyof typeof fi;
 
 const en: Record<TranslationKey, string> = {
-    appName: "Learning Platform",
+    appName: "Knowvera",
     courseLibrary: "Course Library",
     courseLibraryDescription:
         "Browse courses and pick up where you left off. Each course opens on its own page.",
@@ -208,7 +237,7 @@ const en: Record<TranslationKey, string> = {
     loading: "Loading...",
     futureFeaturesHeading: "Coming features",
     futureFeaturesDescription:
-        "The learning platform evolves in stages. Planned next, among others:",
+        "Knowvera evolves in stages. Planned next, among others:",
     featureAiCreationTitle: "AI-assisted course creation",
     featureAiCreationText:
         "An AI professor builds a course tailored to your needs. Knowledge turns into a new learning path and clear notes.",
@@ -257,10 +286,10 @@ const en: Record<TranslationKey, string> = {
     audienceSlogan: "Knowledge becomes competence. Competence becomes opportunities.",
     featureCategoriesTitle: "Course categories",
     featureCategoriesText:
-        "Courses are organized into clear categories with subtopics — languages and communication, software development and IT, business, finance and law, products and processes, onboarding, learning methods, wellbeing, creative fields and specialty topics.",
+        "Courses are organized into clear categories with subtopics — languages and communication, technology and IT, business and working life, finance and society, creative fields and media, health and wellbeing, home and everyday life, hobbies and leisure, nature and the environment, study and personal development, travel and culture, and other topics.",
     categoriesHeading: "Course categories",
     categoriesDescription:
-        "Find your path among ten categories — each with its own subtopics.",
+        "Find your path among twelve categories — each with its own subtopics.",
     categoriesPrinciplesHeading: "How classification works",
     categoryPrincipleMain: "One main category + free tags (max 3–5): pick one clear main category when publishing so the course does not scatter. Precise matches — such as B1–C2, Python, onboarding or software work — are found via search and tags.",
     categoryPrincipleFilters: "Filter by language and level too: courses exist in different languages (e.g. Finnish/English) and at different levels (e.g. Fast English B1–C1), so language and proficiency level stay separate filters alongside topic and purpose categories.",
@@ -275,6 +304,35 @@ const en: Record<TranslationKey, string> = {
     featureTranscriptsText:
         "Import teaching-recording transcripts straight into the system: Teams and Zoom recordings become course material and notes.",
     comingSoon: "Coming soon",
+    createCourseTitle: "Course management and creation",
+    createCourseText:
+        "Manage and create courses in one place: describe the purpose of your course, add materials and let the AI professor draft it. Edit the content block by block and publish only after approval.",
+    createCourseOpenButton: "Open course management",
+    loginTitle: "Sign in",
+    loginUsername: "Username",
+    loginPassword: "Password",
+    loginButton: "Sign in",
+    loginCancel: "Cancel",
+    loginDemoNote:
+        "Demo sign-in: the credentials are prefilled and no real authentication happens. The sign-in button takes you straight to the course creation page.",
+    courseCreationTitle: "Create and edit a course",
+    courseCreationLead:
+        "Build your own course from an idea into a complete learning experience. Add topics, gather materials – texts, PDFs, tables, images, videos and links – and let the AI professor draft a version that you edit and check before publishing.",
+    courseCreationText:
+        "A course is built from topics and their sections. Each section consists of blocks: headings, texts, tables and callouts, and later images, videos and transcripts. Sources and licences are kept in order throughout, and publishing happens only after approval.",
+    newCourseButton: "Create a new course",
+    myCoursesTitle: "Your course list",
+    myCoursesNote:
+        "All your courses in one place – continue where you left off. Click Edit to open the course management demo on its own page.",
+    editCourseButton: "Edit",
+    demoStatusDraft: "draft",
+    demoStatusInProgress: "in progress",
+    demoStatusReview: "under review",
+    demoStatusApproved: "approved",
+    backToFrontPage: "Front page",
+    signIn: "Sign in",
+    createAccount: "Create account",
+    demoName: "Name",
 };
 
 export const translations = { fi, en };

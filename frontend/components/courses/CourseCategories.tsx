@@ -1,11 +1,11 @@
 "use client";
 
-// Kurssikategoriat alakategorioineen sekä luokittelun käytännöt.
-// Esittelydemo jatkokehitykselle: kategoriat tukevat kurssien
-// löytymistä julkisessa haussa (ks. vaatimus FR-22).
+// Kurssikategoriat alakategorioineen. Esittelydemo jatkokehitykselle:
+// kategoriat tukevat kurssien löytymistä julkisessa haussa (ks. vaatimus
+// FR-22). Luokittelun periaatteet on kuvattu vain vaatimuksissa, ei
+// etusivulla.
 
 import { useLanguage } from "@/contexts/LanguageProvider";
-import type { TranslationKey } from "@/lib/i18n";
 
 type Category = {
     fiTitle: string;
@@ -19,145 +19,224 @@ const CATEGORIES: Category[] = [
         fiTitle: "Kielet ja viestintä",
         enTitle: "Languages and communication",
         fiTopics: [
-            "Vieraat kielet, kielioppi ja sanasto",
-            "Työelämän ja asiantuntijaviestintä",
-            "Esitystaidot, neuvottelu ja kirjoittaminen",
-        ],
+                "Vieraat kielet",
+                "Kirjoittaminen",
+                "Esiintyminen",
+                "Viestintätaidot",
+            ],
         enTopics: [
-            "Foreign languages, grammar and vocabulary",
-            "Workplace and expert communication",
-            "Presentation skills, negotiation and writing",
-        ],
+                "Foreign languages",
+                "Writing",
+                "Public speaking",
+                "Communication skills",
+            ],
     },
     {
-        fiTitle: "Ohjelmistokehitys ja IT",
-        enTitle: "Software development and IT",
+        fiTitle: "Teknologia ja IT",
+        enTitle: "Technology and IT",
         fiTopics: [
-            "Ohjelmointi, koodaus ja sovelluskehitys",
-            "Web, pilvi, arkkitehtuuri ja tietoturva",
-            "Data, tietokannat, analytiikka ja tekoäly",
-        ],
+                "Ohjelmointi",
+                "Tietoturva",
+                "Pilvipalvelut",
+                "Tekoäly",
+                "Laitteet ja elektroniikka",
+            ],
         enTopics: [
-            "Programming, coding and application development",
-            "Web, cloud, architecture and security",
-            "Data, databases, analytics and AI",
-        ],
+                "Programming",
+                "Cybersecurity",
+                "Cloud services",
+                "Artificial intelligence",
+                "Devices and electronics",
+            ],
     },
     {
-        fiTitle: "Liiketoiminta ja johtaminen",
-        enTitle: "Business and management",
+        fiTitle: "Liiketoiminta ja työelämä",
+        enTitle: "Business and working life",
         fiTopics: [
-            "Strategia, projektinhallinta ja tuottavuus",
-            "Johtaminen, HR ja tiimityö",
-            "Myynti, markkinointi ja asiakkuudet",
-        ],
+                "Johtaminen",
+                "Myynti",
+                "Markkinointi",
+                "Yrittäjyys",
+                "Projektinhallinta",
+            ],
         enTopics: [
-            "Strategy, project management and productivity",
-            "Leadership, HR and teamwork",
-            "Sales, marketing and customers",
-        ],
+                "Management",
+                "Sales",
+                "Marketing",
+                "Entrepreneurship",
+                "Project management",
+            ],
     },
     {
-        fiTitle: "Talous, juridiikka ja hallinto",
-        enTitle: "Finance, law and administration",
+        fiTitle: "Talous ja yhteiskunta",
+        enTitle: "Finance and society",
         fiTopics: [
-            "Kirjanpito, rahoitus ja sijoittaminen",
-            "Sopimukset, juridiikka ja sääntely (compliance)",
-            "Hallinto ja toimintamallit",
-        ],
+                "Henkilökohtainen talous",
+                "Sijoittaminen",
+                "Juridiikka",
+                "Yhteiskunta",
+                "Historia",
+            ],
         enTopics: [
-            "Bookkeeping, financing and investing",
-            "Contracts, law and compliance",
-            "Administration and operating models",
-        ],
+                "Personal finance",
+                "Investing",
+                "Law",
+                "Society",
+                "History",
+            ],
     },
     {
-        fiTitle: "Tuotteet, palvelut ja prosessit",
-        enTitle: "Products, services and processes",
+        fiTitle: "Luovat alat ja media",
+        enTitle: "Creative fields and media",
         fiTopics: [
-            "Tuote- ja palveluosaaminen",
-            "Työkalut, järjestelmät ja automaatio",
-            "Prosessit, laatu ja työturvallisuus",
-        ],
+                "Graafinen suunnittelu",
+                "UI/UX",
+                "Valokuvaus",
+                "Video",
+                "Musiikki",
+                "Kirjoittaminen",
+            ],
         enTopics: [
-            "Product and service expertise",
-            "Tools, systems and automation",
-            "Processes, quality and occupational safety",
-        ],
+                "Graphic design",
+                "UI/UX",
+                "Photography",
+                "Video",
+                "Music",
+                "Writing",
+            ],
     },
     {
-        fiTitle: "Perehdytys ja työelämätaidot",
-        enTitle: "Onboarding and workplace skills",
+        fiTitle: "Terveys ja hyvinvointi",
+        enTitle: "Health and wellbeing",
         fiTopics: [
-            "Uuden työntekijän perehdytys",
-            "Uraosaaminen, työnhaku ja vuorovaikutus",
-            "Ajanhallinta ja tehokas työskentely",
-        ],
+                "Liikunta",
+                "Ravinto",
+                "Mielenterveys",
+                "Ensiapu",
+                "Hyvinvointi",
+            ],
         enTopics: [
-            "New employee onboarding",
-            "Career skills, job seeking and interaction",
-            "Time management and effective working",
-        ],
+                "Exercise",
+                "Nutrition",
+                "Mental health",
+                "First aid",
+                "Wellbeing",
+            ],
     },
     {
-        fiTitle: "Opiskelu ja oppimismenetelmät",
-        enTitle: "Study and learning methods",
+        fiTitle: "Koti ja arki",
+        enTitle: "Home and everyday life",
         fiTopics: [
-            "Opiskelutaidot, muistiinpanot ja tenttiin valmistautuminen",
-            "Tutkimus, tiedonhaku ja analyyttinen ajattelu",
-            "Oppimisen ja opettamisen menetelmät",
-        ],
+                "Ruoanlaitto",
+                "Kodinhoito",
+                "Raha-asiat",
+                "Puutarha",
+                "DIY ja remontointi",
+            ],
         enTopics: [
-            "Study skills, notes and exam preparation",
-            "Research, information retrieval and analytical thinking",
-            "Learning and teaching methods",
-        ],
+                "Cooking",
+                "Household care",
+                "Money matters",
+                "Garden",
+                "DIY and renovation",
+            ],
     },
     {
-        fiTitle: "Terveys, hyvinvointi ja arki",
-        enTitle: "Health, wellbeing and everyday life",
+        fiTitle: "Harrastukset ja vapaa-aika",
+        enTitle: "Hobbies and leisure",
         fiTopics: [
-            "Hyvinvointi, palautuminen ja elämäntavat",
-            "Terveystieto ja ensiapu",
-            "Kotitalous, raha-asiat ja arjen taidot",
-        ],
+                "Pelaaminen",
+                "Kalastus",
+                "Metsästys",
+                "Keräily",
+                "Lautapelit",
+                "Käsityöt",
+                "Harrasteprojektit",
+            ],
         enTopics: [
-            "Wellbeing, recovery and lifestyle",
-            "Health knowledge and first aid",
-            "Household, finances and everyday skills",
-        ],
+                "Gaming",
+                "Fishing",
+                "Hunting",
+                "Collecting",
+                "Board games",
+                "Crafts",
+                "Hobby projects",
+            ],
     },
     {
-        fiTitle: "Luovat alat, media ja muotoilu",
-        enTitle: "Creative fields, media and design",
+        fiTitle: "Luonto, eläimet ja ympäristö",
+        enTitle: "Nature, animals and the environment",
         fiTopics: [
-            "UI/UX, graafinen suunnittelu ja brändi",
-            "Kirjoittaminen, valokuvaus, video ja ääni",
-            "Luova ilmaisu ja käsityöt",
-        ],
+                "Retkeily",
+                "Vaellus",
+                "Eläimet",
+                "Puutarhanhoito",
+                "Luonnontuntemus",
+            ],
         enTopics: [
-            "UI/UX, graphic design and branding",
-            "Writing, photography, video and audio",
-            "Creative expression and crafts",
-        ],
+                "Day hiking",
+                "Trekking",
+                "Animals",
+                "Gardening",
+                "Nature knowledge",
+            ],
     },
     {
-        fiTitle: "Muut ja erikoisaiheet",
-        enTitle: "Other and specialty topics",
+        fiTitle: "Opiskelu ja henkilökohtainen kehitys",
+        enTitle: "Study and personal development",
         fiTopics: [
-            "Kaikki muut julkiset kurssit, joita ei luokitella yllä oleviin",
-        ],
+                "Oppimistekniikat",
+                "Muisti",
+                "Ajanhallinta",
+                "Urasuunnittelu",
+                "Itsensä kehittäminen",
+            ],
         enTopics: [
-            "All other public courses not classified above",
-        ],
+                "Learning techniques",
+                "Memory",
+                "Time management",
+                "Career planning",
+                "Personal development",
+            ],
+    },
+    {
+        fiTitle: "Matkailu ja kulttuuri",
+        enTitle: "Travel and culture",
+        fiTopics: [
+                "Matkailu",
+                "Kielet matkailijoille",
+                "Kulttuurit",
+                "Maantiede",
+            ],
+        enTopics: [
+                "Travel",
+                "Languages for travellers",
+                "Cultures",
+                "Geography",
+            ],
+    },
+    {
+        fiTitle: "Muut aiheet",
+        enTitle: "Other topics",
+        fiTopics: [
+                "Aiheet, jotka eivät sovi muihin kategorioihin",
+            ],
+        enTopics: [
+                "Topics that do not fit into the other categories",
+            ],
     },
 ];
 
-const PRINCIPLES: TranslationKey[] = [
-    "categoryPrincipleMain",
-    "categoryPrincipleFilters",
-    "categoryPrincipleOverlap",
-];
+// Kategoriat jaetaan etusivulla kahteen lohkoon: ammatillisiin ja
+// yksityishenkilöiden vapaa-aikaan ja arkeen. Järjestys säilyy lohkojen
+// sisällä taksonomian mukaisena.
+const PROFESSIONAL_TITLES = new Set([
+    "Kielet ja viestintä",
+    "Teknologia ja IT",
+    "Liiketoiminta ja työelämä",
+    "Talous ja yhteiskunta",
+    "Opiskelu ja henkilökohtainen kehitys",
+]);
 
 export function CourseCategories() {
     const { language, t } = useLanguage();
@@ -177,52 +256,42 @@ export function CourseCategories() {
                 </p>
             </div>
 
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                {CATEGORIES.map((category, index) => (
-                    <li
-                        key={category.fiTitle}
-                        className="rounded-xl border border-border bg-surface p-6"
-                    >
-                        <div className="flex items-center gap-3">
-                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-sm font-bold text-accent">
-                                {index + 1}
-                            </span>
-                            <h3 className="text-base font-semibold text-foreground">
-                                {isFinnish ? category.fiTitle : category.enTitle}
-                            </h3>
-                        </div>
-                        <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted">
-                            {(isFinnish ? category.fiTopics : category.enTopics).map(
-                                (topic) => (
-                                    <li key={topic}>{topic}</li>
-                                ),
-                            )}
-                        </ul>
-                    </li>
-                ))}
-            </ul>
-
-            <div className="mt-10 max-w-3xl">
-                <h3 className="text-lg font-semibold text-foreground">
-                    {t("categoriesPrinciplesHeading")}
-                </h3>
-                <ul className="mt-4 space-y-3">
-                    {PRINCIPLES.map((key) => (
-                        <li
-                            key={key}
-                            className="flex gap-3 text-sm leading-relaxed text-muted"
-                        >
-                            <span
-                                aria-hidden="true"
-                                className="mt-0.5 shrink-0 font-bold text-accent"
+            {[
+                {
+                    title: isFinnish ? "Ammatilliset kategoriat" : "Professional categories",
+                    items: CATEGORIES.filter((c) => PROFESSIONAL_TITLES.has(c.fiTitle)),
+                },
+                {
+                    title: isFinnish
+                        ? "Yksityishenkilöiden vapaa-aika ja arki"
+                        : "Private leisure and everyday life",
+                    items: CATEGORIES.filter((c) => !PROFESSIONAL_TITLES.has(c.fiTitle)),
+                },
+            ].map((group, groupIndex) => (
+                <div key={group.title} className={groupIndex === 0 ? "mt-8" : "mt-12"}>
+                    <h3 className="text-xl font-semibold text-foreground">{group.title}</h3>
+                    <ul className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                        {group.items.map((category) => (
+                            <li
+                                key={category.fiTitle}
+                                className="rounded-xl border border-border bg-surface p-6"
                             >
-                                ✓
-                            </span>
-                            <span>{t(key)}</span>
-                        </li>
-                    ))}
-                </ul>
-            </div>
+                                <div className="flex items-center gap-3">
+                                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-sm font-bold text-accent">
+                                        {CATEGORIES.indexOf(category) + 1}
+                                    </span>
+                                    <h4 className="text-base font-semibold text-foreground">
+                                        {isFinnish ? category.fiTitle : category.enTitle}
+                                    </h4>
+                                </div>
+                                <p className="mt-4 text-sm leading-relaxed text-muted">
+                                    {(isFinnish ? category.fiTopics : category.enTopics).join(", ")}
+                                </p>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            ))}
         </section>
     );
 }

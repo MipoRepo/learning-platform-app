@@ -9,8 +9,8 @@ import "./globals.css";
 // Sivuston perusmetatiedot. Arvot näkyvät selaimen välilehdessä ja
 // hakukoneiden esikatselussa.
 export const metadata: Metadata = {
-    title: "Oppimisalusta",
-    description: "Modulaarinen oppimisalusta",
+    title: "Knowvera",
+    description: "Knowvera — modulaarinen oppimisalusta",
 };
 
 // Juurilayout ympäröi kaikki sovelluksen sivut. Se määrittelee kielen,

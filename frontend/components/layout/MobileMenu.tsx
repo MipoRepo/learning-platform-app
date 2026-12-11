@@ -4,11 +4,14 @@
 // Valikko sulkeutuu linkin klikkauksesta tai Escape-näppäimestä.
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 
 import { useLanguage } from "@/contexts/LanguageProvider";
 
-export function MobileMenu() {
+export function MobileMenu({
+    onAuthSelect,
+}: {
+    onAuthSelect?: (mode: "login" | "signup") => void;
+}) {
     const [open, setOpen] = useState(false);
     const { t } = useLanguage();
 
@@ -50,14 +53,27 @@ export function MobileMenu() {
                     id="mobile-menu"
                     className="absolute inset-x-0 top-16 border-b border-border bg-background p-4 shadow-lg"
                 >
-                    <nav aria-label={t("mainNavigation")}>
-                        <Link
-                            href="/"
-                            onClick={() => setOpen(false)}
-                            className="block rounded-md px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                    <nav aria-label={t("mainNavigation")} className="flex flex-col gap-1">
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setOpen(false);
+                                onAuthSelect?.("login");
+                            }}
+                            className="block rounded-md px-3 py-2 text-left text-sm font-medium text-foreground transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                         >
-                            {t("courseLibrary")}
-                        </Link>
+                            {t("signIn")}
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setOpen(false);
+                                onAuthSelect?.("signup");
+                            }}
+                            className="block rounded-md bg-accent px-3 py-2 text-left text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                        >
+                            {t("createAccount")}
+                        </button>
                     </nav>
                 </div>
             ) : null}
