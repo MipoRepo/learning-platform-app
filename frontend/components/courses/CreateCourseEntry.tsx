@@ -21,20 +21,6 @@ export function CreateCourseEntry() {
             aria-labelledby="create-course-heading"
         >
             <div className="flex flex-col gap-6 md:flex-row md:items-center">
-                <div className="flex h-14 w-14 flex-none items-center justify-center rounded-2xl bg-accent text-accent-foreground">
-                    <svg
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth={1.8}
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="h-7 w-7"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                    >
-                        <path d="M12 5v14M5 12h14" />
-                    </svg>
-                </div>
                 <div className="flex-1">
                     <h2
                         id="create-course-heading"

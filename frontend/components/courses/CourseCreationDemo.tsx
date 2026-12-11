@@ -398,7 +398,8 @@ export function CourseCreationDemo({ mode = "main" }: { mode?: "main" | "editor"
     const [topics, setTopics] = useState<Topic[]>(INITIAL_TOPICS);
     const [selected, setSelected] = useState<Lesson>(INITIAL_TOPICS[0].lessons[0]);
     const [selectedTopic, setSelectedTopic] = useState(INITIAL_TOPICS[0].title);
-    const [showFront, setShowFront] = useState(false);
+    // Hallintasivulle (/luo-kurssi/hallinta) saavutaan aina kurssin etusivuosiossa.
+    const [showFront, setShowFront] = useState(mode === "editor");
     const [blocks, setBlocks] = useState<DocBlock[]>(INITIAL_BLOCKS);
     const [selectedBlock, setSelectedBlock] = useState(2);
     const [zoom, setZoom] = useState(100);
