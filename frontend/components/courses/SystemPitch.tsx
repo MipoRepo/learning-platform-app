@@ -121,6 +121,9 @@ export function SystemPitch() {
             <p className="mt-8 text-center text-lg font-bold italic text-foreground">
                 <TranslatedText translationKey="audienceSlogan" />
             </p>
+
+            {/* Jakoviiva erottaa slogan-osuuden seuraavasta osiosta (Knowvera-esittely). */}
+            <hr className="mt-10 border-border" aria-hidden="true" />
         </section>
     );
 }

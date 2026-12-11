@@ -5,6 +5,7 @@
 // koska se käyttää kielikontekstia.
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -28,34 +29,34 @@ export function AppHeader() {
                     aria-label={t("appName")}
                     className="flex min-w-0 items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
-                    <span aria-hidden="true" className="text-xl">
-                        📚
-                    </span>
-                    <span className="truncate text-sm font-semibold text-foreground sm:text-base">
-                        {t("appName")}
-                    </span>
+                    <Image
+                        src="/images/logo.png"
+                        alt=""
+                        width={628}
+                        height={382}
+                        className="h-10 w-auto object-contain"
+                    />
                 </Link>
-
-                <nav aria-label={t("mainNavigation")} className="hidden items-center gap-1 md:flex">
-                    <button
-                        type="button"
-                        onClick={() => setAuthMode("login")}
-                        className="rounded-md px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                    >
-                        {t("signIn")}
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => setAuthMode("signup")}
-                        className="rounded-md bg-accent px-3 py-2 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                    >
-                        {t("createAccount")}
-                    </button>
-                </nav>
 
                 <div className="flex items-center gap-1">
                     <LanguageToggle />
                     <ThemeToggle />
+                    <div className="hidden items-center gap-1 md:flex">
+                        <button
+                            type="button"
+                            onClick={() => setAuthMode("login")}
+                            className="rounded-md px-2 py-1 text-xs font-semibold text-muted transition-colors hover:bg-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                        >
+                            {t("signIn")}
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setAuthMode("signup")}
+                            className="rounded-md bg-accent px-2 py-1 text-xs font-semibold text-accent-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                        >
+                            {t("createAccount")}
+                        </button>
+                    </div>
                     <MobileMenu onAuthSelect={(mode) => setAuthMode(mode)} />
                 </div>
             </div>
