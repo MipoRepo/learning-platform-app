@@ -1,0 +1,117 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 2911 >>
+stream
+BT /F2 20 Tf 1 0 0 1 50 782 Tm (Oppimisalustan asennus) Tj ET
+BT /F2 20 Tf 1 0 0 1 50 756 Tm (Azure-virtuaalikoneelle \(Ubuntu\)) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 724 Tm (Ohje Fast English \(B1-C2\) -kurssin julkaisemiseen omalla Ubuntu-palvelimella.) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 709 Tm (Sovellus koostuu kahdesta osasta: backend \(Python/FastAPI, portti 8000\) ja) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 694 Tm (frontend \(Next.js, portti 3000\). Backendin Docker-kuva sisaltaa myos) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 679 Tm (kurssisisallon \(content-modules/\).) Tj ET
+BT /F2 14 Tf 1 0 0 1 50 648 Tm (1. Esivaatimukset) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 622 Tm (Sinulla on oltava: Azure-virtuaalikone, jossa ajaa Ubuntu \(esim. 24.04\),) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 607 Tm (SSH-yhteys koneeseen, GitHub-tili ja oikeudet MipoRepo/learning-platform-app) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 592 Tm (-repositorioon.) Tj ET
+BT /F2 14 Tf 1 0 0 1 50 561 Tm (2. Asenna tyokalut palvelimelle) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 535 Tm (Kirjaudu palvelimelle SSH:lla ja paivita paketit:) Tj ET
+BT /F3 9 Tf 1 0 0 1 50 514 Tm (sudo apt update) Tj ET
+BT /F3 9 Tf 1 0 0 1 50 495 Tm (sudo apt install -y docker.io git curl) Tj ET
+BT /F3 9 Tf 1 0 0 1 50 476 Tm (sudo systemctl enable --now docker) Tj ET
+BT /F3 9 Tf 1 0 0 1 50 457 Tm (docker --version) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 438 Tm (Frontend tarvitsee Node 22:n. Ubuntu-pakettien Node saattaa olla vanhempi, joten) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 423 Tm (asenna se virallisesta NodeSource-lahteesta:) Tj ET
+BT /F3 9 Tf 1 0 0 1 50 402 Tm (curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -) Tj ET
+BT /F3 9 Tf 1 0 0 1 50 383 Tm (sudo apt install -y nodejs) Tj ET
+BT /F3 9 Tf 1 0 0 1 50 364 Tm (node --version           # tuloksen tulee olla v22.x) Tj ET
+BT /F2 14 Tf 1 0 0 1 50 335 Tm (3. Hae sovellus palvelimelle) Tj ET
+BT /F3 9 Tf 1 0 0 1 50 309 Tm (git clone https://github.com/MipoRepo/learning-platform-app.git) Tj ET
+BT /F3 9 Tf 1 0 0 1 50 290 Tm (cd learning-platform-app) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 271 Tm (Varmista, etta main-haara sisaltaa kurssin \(pull request on mergattu\) ja etta) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 256 Tm (kansio content-modules/fast-english-b1-c2 on olemassa:) Tj ET
+BT /F3 9 Tf 1 0 0 1 50 235 Tm (git pull) Tj ET
+BT /F3 9 Tf 1 0 0 1 50 216 Tm (ls content-modules/fast-english-b1-c2) Tj ET
+BT /F2 14 Tf 1 0 0 1 50 187 Tm (4. Kaynnista backend Docker-kontissa) Tj ET
+BT /F3 9 Tf 1 0 0 1 50 161 Tm (docker build -t learning-platform-backend .) Tj ET
+BT /F3 9 Tf 1 0 0 1 50 142 Tm (docker run -d --name lp-backend --restart unless-stopped \\) Tj ET
+BT /F3 9 Tf 1 0 0 1 50 123 Tm (  -p 8000:8000 \\) Tj ET
+BT /F3 9 Tf 1 0 0 1 50 104 Tm (  -e LEARNING_PLATFORM_STORAGE=sqlite \\) Tj ET
+BT /F3 9 Tf 1 0 0 1 50 85 Tm (  -e LEARNING_PLATFORM_CORS_ORIGINS=http://<PALVELIMESI_IP>:3000 \\) Tj ET
+BT /F3 9 Tf 1 0 0 1 50 66 Tm (  learning-platform-backend) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 3157 >>
+stream
+BT /F1 11 Tf 1 0 0 1 50 792 Tm (Korvaa <PALVELIMESI_IP> virtuaalikoneesi julkisella IP-osoitteella. Kontti) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 777 Tm (kuuntelee porttia 8000 \(ymparistomuuttuja PORT voi yliajaa sen\).) Tj ET
+BT /F2 14 Tf 1 0 0 1 50 746 Tm (5. Rakenna ja kaynnista frontend) Tj ET
+BT /F3 9 Tf 1 0 0 1 50 720 Tm (cd frontend) Tj ET
+BT /F3 9 Tf 1 0 0 1 50 701 Tm (npm ci) Tj ET
+BT /F3 9 Tf 1 0 0 1 50 682 Tm (NEXT_PUBLIC_API_BASE_URL=http://<PALVELIMESI_IP>:8000 npm run build) Tj ET
+BT /F3 9 Tf 1 0 0 1 50 663 Tm (nohup npm run start > /tmp/frontend.log 2>&1 &) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 644 Tm (Huom: NEXT_PUBLIC_-alkuiset muuttujat upotetaan koodiin jo build-vaiheessa, joten) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 629 Tm (osoite on asetettava ennen npm run build -komentoa. Kaynnistys nohupilla riittaa) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 614 Tm (ensimmaiseen testaukseen; pysyvampaan kayttoon suositellaan systemd-palvelua tai) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 599 Tm (pm2:ta.) Tj ET
+BT /F2 14 Tf 1 0 0 1 50 568 Tm (6. Avaa palomuuri \(Azure NSG\) ja tarkista) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 542 Tm (Luo Azuren verkkorajoitteen \(NSG\) saantree ryhmat \(inbound security rules\): SSH) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 527 Tm (22 \(oma IP-alueesi\), 3000 \(HTTP frontend\) ja 8000 \(HTTP backend\). Ensimmaiseen) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 512 Tm (testaukseen riittaa, etta SSH toimii ja portit 3000/8000 ovat auki) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 497 Tm (IP-osoitteestasi.) Tj ET
+BT /F3 9 Tf 1 0 0 1 50 476 Tm (curl http://localhost:8000/api/health) Tj ET
+BT /F3 9 Tf 1 0 0 1 50 457 Tm (python3 ../scripts/smoke_test.py --base-url http://localhost:8000) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 438 Tm (Avaa selaimessa http://<PALVELIMESI_IP>:3000 - kurssin Fast English \(B1-C2\) pitaa) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 423 Tm (nakya kurssilistassa ja oppituntien aueta.) Tj ET
+BT /F2 14 Tf 1 0 0 1 50 392 Tm (7. Huomioitavaa) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 366 Tm (SQLite riittaa alkuun yhdella palvelimella. Tieto katoaa, jos kontti luodaan) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 351 Tm (uusiksi ilman volumea. Varsinaiseen julkaisuun kaytetaan PostgreSQLia:) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 336 Tm (LEARNING_PLATFORM_STORAGE=postgres, LEARNING_PLATFORM_DATABASE_URL \(liite) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 321 Tm (?sslmode=require\) seka LEARNING_PLATFORM_CORS_ORIGINS.) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 300 Tm (Domain ja TLS \(https\) lisataan myohemmin kanteishalvauksen \(esim. nginx tai) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 285 Tm (Caddy\) kautta. Silloin frontendin ja backendin osoitteet voidaan piilottaa yhden) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 270 Tm (portin 443 taakse.) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 249 Tm (Paivitys myohemmin: git pull, rakenna kuva uudelleen \(docker build\), kaynnista) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 234 Tm (kontti uudelleen, rakenna frontend uudelleen ja aja savutesti) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 219 Tm (\(scripts/smoke_test.py\).) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 198 Tm (Versio: 1.0 - 2026-12-09. Laadittu kurssituotannon hubissa \(00-learning-platform-course-materials\),) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 185 Tm (sovellus: MipoRepo/learning-platform-app.) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 8 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000415 00000 n 
+0000003378 00000 n 
+0000003524 00000 n 
+0000006733 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+6879
+%%EOF

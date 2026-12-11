@@ -385,6 +385,7 @@ const MATERIAL_CYCLE = [
     { type: "Linkki", label: "[https://esimerkki.osoite/uusi]" },
     { type: "Taulukko", label: "[Uusi taulukko]" },
     { type: "Kuva", label: "[Uusi kuva]" },
+    { type: "Markdown", label: "[Uusi tiedosto.md]" },
 ];
 
 const STEPS = ["luonnos", "tarkistettu", "hyväksytty", "viety", "julkaistu"] as const;
@@ -393,7 +394,7 @@ export function CourseCreationDemo({ mode = "main" }: { mode?: "main" | "editor"
     const { language, t } = useLanguage();
     const L = TEXT[language as Lang];
 
-    const [courses, setCourses] = useState(INITIAL_COURSES);
+    const [courses] = useState(INITIAL_COURSES);
     const [topics, setTopics] = useState<Topic[]>(INITIAL_TOPICS);
     const [selected, setSelected] = useState<Lesson>(INITIAL_TOPICS[0].lessons[0]);
     const [selectedTopic, setSelectedTopic] = useState(INITIAL_TOPICS[0].title);
@@ -423,6 +424,7 @@ export function CourseCreationDemo({ mode = "main" }: { mode?: "main" | "editor"
                     ? "YouTube video [https://example.address/video] — the video audio is transcribed into text and subtitles as course material (FR-26)"
                     : "YouTube-video [https://esimerkki.osoite/video] — videon ääni litteroidaan tekstiksi ja tekstityksinä kurssimateriaalin pohjaksi (FR-26)",
         },
+        { type: "Markdown", label: "[Tiedoston nimi.md]" },
     ]);
     const [matIdx, setMatIdx] = useState(0);
     const [otherLanguages, setOtherLanguages] = useState<{ name: string; status: "missing" | "translating" }[]>([
@@ -444,13 +446,6 @@ export function CourseCreationDemo({ mode = "main" }: { mode?: "main" | "editor"
               : s === "review"
                 ? t("demoStatusReview")
                 : t("demoStatusApproved");
-
-    const createCourseFromList = () => {
-        setCourses((prev) => [
-            ...prev,
-            { title: `Kurssi ${prev.length + 1}`, status: "draft" as CourseStatus },
-        ]);
-    };
 
     const createWithAi = () => {
         const purposeInput = document.getElementById("ai-purpose") as HTMLTextAreaElement | null;
@@ -511,7 +506,9 @@ export function CourseCreationDemo({ mode = "main" }: { mode?: "main" | "editor"
                 <p className="mt-4 max-w-3xl leading-relaxed text-foreground">{t("courseCreationLead")}</p>
                 <p className="mt-3 max-w-3xl leading-relaxed text-muted">{t("courseCreationText")}</p>
                 <div className="mt-5 flex flex-wrap gap-3">
-                    <Button onClick={createCourseFromList}>+ {t("newCourseButton")}</Button>
+                    <Link href="/luo-kurssi/hallinta" className={buttonClassName("primary")}>
+                        + {t("newCourseButton")}
+                    </Link>
                     <a href="#kurssiluettelo" className={buttonClassName("secondary")}>
                         {t("myCoursesTitle")} ↓
                     </a>
