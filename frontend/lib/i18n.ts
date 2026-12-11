@@ -150,7 +150,7 @@ const fi = {
     loginCancel: "Peruuta",
     loginDemoNote:
         "Demo-kirjautuminen: tunnukset ovat valmiina täytettyinä, eikä varsinaista tunnistautumista tapahdu. Kirjaudu-painike vie suoraan kurssin luonnin pääsivulle.",
-    courseCreationTitle: "Luo ja muokkaa kurssi",
+    courseCreationTitle: "Luo ja muokkaa kursseja",
     courseCreationLead:
         "Rakenna oma kurssisi ideasta valmiiksi oppimiskokonaisuudeksi. Lisää aiheita, kokoa materiaalit – tekstit, PDF:t, taulukot, kuvat, videot ja linkit – ja anna AI-professorin laatia luonnos, jota sinä muokkaat ja tarkistat ennen julkaisua.",
     courseCreationText:
@@ -166,6 +166,16 @@ const fi = {
     demoStatusApproved: "hyväksytty",
     backToFrontPage: "Etusivu",
     createExamsAndTests: "Luo kokeita ja testejä",
+    guideTitle: "Miten tätä osiota käytetään",
+    guideCreateTitle: "Luo kurssi",
+    guideCreateText:
+        "Aloita painikkeesta + Luo uusi kurssi. Kurssinhallinnassa kuvailet kurssin tarkoituksen, lisäät materiaalit ja anna AI-professorin laatia luonnos.",
+    guideEditTitle: "Muokkaa kurssia",
+    guideEditText:
+        "Avaa kurssi Muokkaa-painikkeella. Muokkaa sisältöä lohko kerrallaan, tarkista lähteet ja julkaise vasta, kun sisältö on hyväksytty.",
+    guideExamsTitle: "Lisää kokeita ja testejä",
+    guideExamsText:
+        "Luo kokeita ja testejä -painike avaa kokeiden luonnin: valitse pohja, anna AI-professorin ehdottaa tehtävät materiaalin pohjalta ja muokkaa koe dokumenttina.",
     signIn: "Kirjaudu",
     createAccount: "Luo tunnus",
     demoName: "Nimi",
@@ -316,7 +326,7 @@ const en: Record<TranslationKey, string> = {
     loginCancel: "Cancel",
     loginDemoNote:
         "Demo sign-in: the credentials are prefilled and no real authentication happens. The sign-in button takes you straight to the course creation page.",
-    courseCreationTitle: "Create and edit a course",
+    courseCreationTitle: "Create and edit courses",
     courseCreationLead:
         "Build your own course from an idea into a complete learning experience. Add topics, gather materials – texts, PDFs, tables, images, videos and links – and let the AI professor draft a version that you edit and check before publishing.",
     courseCreationText:
@@ -332,6 +342,16 @@ const en: Record<TranslationKey, string> = {
     demoStatusApproved: "approved",
     backToFrontPage: "Front page",
     createExamsAndTests: "Create exams and tests",
+    guideTitle: "How to use this section",
+    guideCreateTitle: "Create a course",
+    guideCreateText:
+        "Start with the + Create a new course button. In course management you describe the purpose of the course, add materials and let the AI professor draft it.",
+    guideEditTitle: "Edit courses",
+    guideEditText:
+        "Open a course with the Edit button. Edit the content block by block, check the sources and publish only once the content is approved.",
+    guideExamsTitle: "Add exams and tests",
+    guideExamsText:
+        "The Create exams and tests button opens exam creation: choose a template, let the AI professor propose tasks based on the material and edit the exam as a document.",
     signIn: "Sign in",
     createAccount: "Create account",
     demoName: "Name",

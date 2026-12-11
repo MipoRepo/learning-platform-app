@@ -20,6 +20,7 @@ const TEXT = {
         step3Text: "Muokkaa luonnosta lohko kerrallaan, tarkista lähteet ja julkaise vasta hyväksynnän jälkeen.",
         editorTitle: "Kurssinhallinnan demo",
         topicsHeading: "Kurssin aiheet",
+        addCourseLogo: "Lisää kurssilogo",
         addTopic: "+ Aihe",
         addSection: "+ Osio",
         blockHeading: "Otsikko",
@@ -149,6 +150,7 @@ const TEXT = {
         step3Text: "Edit the draft block by block, check the sources and publish only after approval.",
         editorTitle: "Course management demo",
         topicsHeading: "Course topics",
+        addCourseLogo: "Add course logo",
         addTopic: "+ Topic",
         addSection: "+ Section",
         blockHeading: "Heading",
@@ -400,6 +402,7 @@ export function CourseCreationDemo({ mode = "main" }: { mode?: "main" | "editor"
     const [selectedTopic, setSelectedTopic] = useState(INITIAL_TOPICS[0].title);
     // Hallintasivulle (/luo-kurssi/hallinta) saavutaan aina kurssin etusivuosiossa.
     const [showFront, setShowFront] = useState(mode === "editor");
+    const [courseLogo, setCourseLogo] = useState<string | null>(null);
     const [blocks, setBlocks] = useState<DocBlock[]>(INITIAL_BLOCKS);
     const [selectedBlock, setSelectedBlock] = useState(2);
     const [zoom, setZoom] = useState(100);
@@ -535,9 +538,9 @@ export function CourseCreationDemo({ mode = "main" }: { mode?: "main" | "editor"
                     {courses.map((course) => (
                         <article
                             key={course.title}
-                            className="flex flex-wrap items-center gap-4 rounded-2xl border border-border bg-background p-4 shadow-sm"
+                            className="flex flex-wrap items-center gap-4 rounded-2xl border border-accent/30 bg-gradient-to-br from-accent/20 via-accent/5 to-transparent p-5 shadow-sm"
                         >
-                            <div className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-accent/10 text-xl">
+                            <div className="flex h-12 w-12 flex-none items-center justify-center rounded-xl border border-accent/30 bg-accent/10 text-xl">
                                 📘
                             </div>
                             <div className="min-w-52 flex-1">
@@ -555,29 +558,42 @@ export function CourseCreationDemo({ mode = "main" }: { mode?: "main" | "editor"
                             <Link href="/luo-kurssi/hallinta" className={buttonClassName("secondary")}>
                                 {t("editCourseButton")}
                             </Link>
-                            {/* Pelkkä demopainike (FR-21): ei varsinaista toimintoa vielä. */}
-                            <Button variant="secondary">{t("createExamsAndTests")}</Button>
+                            {/* Vie kokeiden luonnin demoon (FR-21). */}
+                            <Link
+                                href="/luo-kurssi/kokeet"
+                                className="inline-flex items-center justify-center gap-2 rounded-lg border border-orange-500 bg-orange-400 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-orange-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:border-orange-400 dark:bg-orange-500 dark:text-white dark:hover:bg-orange-400"
+                            >
+                                {t("createExamsAndTests")}
+                            </Link>
                         </article>
                     ))}
                 </div>
             </section>
 
-            </>
-            )}
-
-            {/* Pääsivulla demo näkyy vain linkkikorttina; itse demo on oma sivuosionsa alireitillä /luo-kurssi/hallinta. */}
-            {mode === "main" && (
-                <div className="mt-10 rounded-2xl border border-border bg-surface p-8 shadow-sm">
-                    <h2 className="text-2xl font-bold tracking-tight text-foreground">{L.editorTitle}</h2>
-                    <p className="mt-2 max-w-2xl leading-relaxed text-muted">
-                        {language === "fi"
-                            ? "Kurssinhallinnan demo on oma sivunsa: aihevalikko, muokattava sisältöalue ja oikean paneelin välilehdet (Lähteet ja materiaalit, Luo kurssi, Muokkaustyökalut)."
-                            : "The course management demo has its own page: topic menu, editable content area and the right-panel tabs (Sources and materials, Create a course, Editing tools)."}
-                    </p>
-                    <Link href="/luo-kurssi/hallinta" className={`${buttonClassName("primary")} mt-4`}>
-                        {language === "fi" ? "Avaa kurssinhallinta" : "Open course management"}
-                    </Link>
+            <section
+                className="mt-10 rounded-2xl border border-accent/30 bg-gradient-to-br from-accent/20 via-accent/5 to-transparent p-6 shadow-sm"
+                aria-labelledby="course-list-guide-heading"
+            >
+                <h2 id="course-list-guide-heading" className="text-xl font-bold tracking-tight text-foreground">
+                    {t("guideTitle")}
+                </h2>
+                <div className="mt-4 grid gap-4 md:grid-cols-3">
+                    <div>
+                        <h3 className="font-semibold text-foreground">{t("guideCreateTitle")}</h3>
+                        <p className="mt-1 text-sm leading-relaxed text-muted">{t("guideCreateText")}</p>
+                    </div>
+                    <div>
+                        <h3 className="font-semibold text-foreground">{t("guideEditTitle")}</h3>
+                        <p className="mt-1 text-sm leading-relaxed text-muted">{t("guideEditText")}</p>
+                    </div>
+                    <div>
+                        <h3 className="font-semibold text-foreground">{t("guideExamsTitle")}</h3>
+                        <p className="mt-1 text-sm leading-relaxed text-muted">{t("guideExamsText")}</p>
+                    </div>
                 </div>
+            </section>
+
+            </>
             )}
 
             {mode === "editor" && (
@@ -590,6 +606,25 @@ export function CourseCreationDemo({ mode = "main" }: { mode?: "main" | "editor"
                 <div className="mt-4 grid items-start gap-4 lg:grid-cols-[280px_minmax(0,1fr)_320px]">
                     {/* Vasen: aihevalikko */}
                     <div className="rounded-2xl border border-border bg-background p-4 shadow-sm">
+                        <label className="mb-3 flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-border bg-surface p-2.5 hover:border-accent">
+                            <input
+                                type="file"
+                                accept="image/*"
+                                className="hidden"
+                                aria-label={L.addCourseLogo}
+                                onChange={(e) => {
+                                    const file = e.target.files?.[0];
+                                    if (file) setCourseLogo(URL.createObjectURL(file));
+                                }}
+                            />
+                            {/* eslint-disable-next-line @next/next/no-img-element -- käyttäjän valitsema demologo */}
+                            <img
+                                src={courseLogo ?? "/images/logo.png"}
+                                alt=""
+                                className="h-11 w-auto rounded-md border border-border bg-white object-contain p-0.5"
+                            />
+                            <span className="text-sm font-medium text-foreground">+ {L.addCourseLogo}</span>
+                        </label>
                         <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-muted">
                             {L.topicsHeading} · [Kurssin aihe]
                         </h3>
