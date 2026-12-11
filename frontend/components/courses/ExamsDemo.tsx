@@ -120,6 +120,9 @@ const TEXT = {
         validationOk: "✓ 0 estoa",
         validationNotes: "2 huomautusta (lähteen lisenssi, toinen kieliversio puuttuu)",
         saveDraft: "Tallenna luonnos",
+        saveButton: "Tallenna luonnos",
+        createExamButton: "Luo koe",
+        deleteAll: "Poista kaikki",
         sendReview: "Lähetä tarkistukseen",
         publish: "Julkaise",
         publishHint: "Julkaise aktivoituu vasta, kun kohde on hyväksytty-tilassa.",
@@ -243,6 +246,9 @@ const TEXT = {
         validationOk: "✓ 0 blockers",
         validationNotes: "2 notes (source licence, second language version missing)",
         saveDraft: "Save draft",
+        saveButton: "Save draft",
+        createExamButton: "Create exam",
+        deleteAll: "Delete all",
         sendReview: "Send for review",
         publish: "Publish",
         publishHint: "Publish activates only when the item is approved.",
@@ -706,6 +712,40 @@ export function ExamsManagementDemo() {
                             ))}
                         </div>
                     ))}
+                    <div className="mt-3 flex flex-wrap gap-2 border-t border-border pt-3">
+                        <Button onClick={() => setSavedNote(L.savedNote)}>{L.saveDraft}</Button>
+                        <Button
+                            variant="secondary"
+                            className="border-emerald-600 bg-emerald-500 font-semibold text-white hover:bg-emerald-600 hover:text-white dark:border-emerald-400 dark:bg-emerald-600 dark:text-white dark:hover:bg-emerald-500"
+                            onClick={() => {
+                                const nro = groups[0].items.length + 1;
+                                const newItem: ExamItem = {
+                                    id: `[koe-uusi-${nro}]`,
+                                    titleFi: `Koe ${nro} — Monivalinta`,
+                                    titleEn: `Exam ${nro} — Multiple choice`,
+                                    state: "draft",
+                                };
+                                setGroups((prev) =>
+                                    prev.map((g, gi) => (gi === 0 ? { ...g, items: [...g.items, newItem] } : g)),
+                                );
+                                setSelected(newItem);
+                                setSelectedGroup(isFi ? groups[0].titleFi : groups[0].titleEn);
+                                setShowFront(false);
+                            }}
+                        >
+                            {L.createExamButton}
+                        </Button>
+                        <Button
+                            variant="secondary"
+                            className="border-red-300 text-red-700 hover:border-red-400 dark:border-red-500/40 dark:text-red-300"
+                            onClick={() => {
+                                setGroups((prev) => prev.map((g) => ({ ...g, items: [] })));
+                                setShowFront(true);
+                            }}
+                        >
+                            {L.deleteAll}
+                        </Button>
+                    </div>
                 </div>
 
                 {/* Keski: asiakirjaeditori */}
