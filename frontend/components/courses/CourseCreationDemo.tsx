@@ -555,6 +555,8 @@ export function CourseCreationDemo({ mode = "main" }: { mode?: "main" | "editor"
                             <Link href="/luo-kurssi/hallinta" className={buttonClassName("secondary")}>
                                 {t("editCourseButton")}
                             </Link>
+                            {/* Pelkkä demopainike (FR-21): ei varsinaista toimintoa vielä. */}
+                            <Button variant="secondary">{t("createExamsAndTests")}</Button>
                         </article>
                     ))}
                 </div>
