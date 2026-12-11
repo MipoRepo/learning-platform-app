@@ -1,5 +1,280 @@
 ![Learning Platform – modern learning platform for a brighter tomorrow](frontend/public/images/hero-learning-platform.webp)
 
+[English](#english) | [Suomi](#suomi)
+
+<a id="english"></a>
+
+# Knowvera (learning-platform-app)
+
+A universal, content-agnostic, modular learning application.
+
+The platform separates the application engine from teaching materials: courses are brought into the system as standardized, block-based JSON content packages (`content-modules/`), and the application renders headings, paragraphs, tables and callouts, and stores the learner's progress. The repository's `content-modules/` currently contains the Fast English (B1→C2) demo course (8 modules, 41 lessons in Finnish).
+
+---
+
+## Key features (MVP v1.0)
+
+* **Three-level view hierarchy:** Course library → Course front page (summary and modules) → Lesson view (module tabs on top, left sidebar for lessons).
+* **Block-based content rendering:** Structured JSON lessons support headings, paragraphs, tables and callouts. Image, video and document support is under future development (FR-25).
+* **Progress tracking:** Mark lessons as completed or in-progress, with course-level progress indicators; module status (not started / in progress / completed) is derived from lesson marks.
+* **Multilingual UI:** The interface supports Finnish and English (FI/EN). Course content language is determined by the course package — supported teaching languages include Finnish, English, Swedish, German, French, Spanish, Italian, Japanese, Chinese and Korean, plus other natural languages. The bundled demo content is currently in Finnish.
+* **UI ergonomics:** Light mode by default, with a quick switch to dark mode.
+* **AI-ready content structure:** A standardized JSON and Pydantic schema for AI-assisted course production and translations.
+
+---
+
+## Quick start (local development)
+
+### Requirements
+
+* Python 3.11 or newer
+* Node.js 20.19, 22.13 or 24 LTS
+* npm
+* PowerShell (Windows), macOS or Linux
+
+### 1. Backend
+
+Install dependencies at the repository root. The project virtual environment is in the `venv` folder.
+
+```powershell
+python -m venv venv
+.\venv\Scripts\python.exe -m pip install -r backend\requirements.txt
+```
+
+Start the backend from the `backend` folder:
+
+```powershell
+cd backend
+..\venv\Scripts\python.exe -m uvicorn main:app --reload --host localhost --port 8000
+```
+
+The backend responds at `http://localhost:8000`. Swagger UI is at `http://localhost:8000/docs`.
+
+On macOS and Linux the virtual environment Python is `venv/bin/python`.
+
+The backend reads the following optional environment variables:
+
+| Variable | Default | Purpose |
+| :--- | :--- | :--- |
+| `LEARNING_PLATFORM_STORAGE` | `sqlite` | Storage backend: `sqlite`, `postgres` or `json`. |
+| `LEARNING_PLATFORM_DATA_DIR` | `data/` | Directory for the SQLite database and JSON fallback. Tests use a separate directory. |
+| `LEARNING_PLATFORM_DATABASE_URL` | – | PostgreSQL connection string when storage is `postgres`. |
+| `LEARNING_PLATFORM_CORS_ORIGINS` | `http://localhost:3000,http://localhost:8000` | Allowed browser origins, comma-separated. |
+
+The default storage is SQLite (`data/progress.db`). On first start, a legacy `data/progress.json` is imported automatically if the database is empty. The JSON file is never deleted, so it serves as a backup. Storage can temporarily be switched back to `json` for troubleshooting.
+
+The CORS variable is only needed for cloud deployment, where frontend and backend have different origins. PostgreSQL is enabled by setting `LEARNING_PLATFORM_STORAGE=postgres` and providing `LEARNING_PLATFORM_DATABASE_URL`.
+
+#### Migrating legacy progress
+
+When moving from JSON storage to a database, the migration can be run manually before deployment:
+
+```powershell
+.\venv\Scripts\python.exe backend\migrate_progress.py --dry-run
+.\venv\Scripts\python.exe backend\migrate_progress.py
+```
+
+The first command validates `data/progress.json`. The second imports its contents into the SQLite database. The command is idempotent, so a second run does not duplicate rows. If validation fails, it exits with code `1` and writes nothing.
+
+With PostgreSQL storage the same command works with `--storage postgres` when `LEARNING_PLATFORM_DATABASE_URL` is set.
+
+#### PostgreSQL tests
+
+PostgreSQL uses the `psycopg` driver. Integration tests are skipped if the test database URL is missing. Locally, run them with a running PostgreSQL server:
+
+```powershell
+$env:LEARNING_PLATFORM_TEST_DATABASE_URL = "postgresql://test:test@localhost:5432/learning_platform_test"
+.\venv\Scripts\python.exe -m pytest backend\tests\test_postgres.py -q
+```
+
+CI starts a `postgres:16` service container and runs the same tests separately. For cloud deployment the connection string is provided via `LEARNING_PLATFORM_DATABASE_URL`. Supabase and other cloud providers append `?sslmode=require` to the URL.
+
+### 2. Frontend
+
+Open a second terminal and go to the frontend folder:
+
+```powershell
+cd frontend
+npm install
+Copy-Item .env.local.example .env.local
+npm run dev
+```
+
+Open `http://localhost:3000` in your browser.
+
+`.env.local` defines the backend address with `NEXT_PUBLIC_API_BASE_URL`. The default is `http://localhost:8000`. If you use another port, update the value and restart the frontend.
+
+### 3. Production build
+
+```powershell
+cd frontend
+npm run build
+npm run start
+```
+
+Next.js embeds `NEXT_PUBLIC_` environment variables at build time. Set `NEXT_PUBLIC_API_BASE_URL` before `npm run build` if the backend is not at the default address.
+
+### 4. Docker image
+
+There is a `Dockerfile` for the backend at the repository root. The image contains the backend dependencies, code and `content-modules/` contents. No secrets are copied into the image.
+
+```powershell
+docker build --tag learning-platform-backend .
+docker run --rm --publish 8000:8000 --env LEARNING_PLATFORM_STORAGE=sqlite learning-platform-backend
+```
+
+The container listens on the port given by the `PORT` environment variable. The default is `8000`, and cloud providers may override it. The health check is `GET /api/health`.
+
+### 5. Smoke test
+
+`scripts/smoke_test.py` checks the health, course list and progress routes. It uses only the Python standard library and writes no data, so it can also run against a deployed environment.
+
+```powershell
+.\venv\Scripts\python.exe scripts\smoke_test.py --base-url http://localhost:8000
+```
+
+Free-tier backends may wake up slowly. Wait for the health response, for example 60 seconds:
+
+```powershell
+.\venv\Scripts\python.exe scripts\smoke_test.py --base-url https://backend.example.com --wait 60
+```
+
+The script prints the result of every check and exits with code `1` if any check fails.
+
+### 6. Deployment configuration
+
+`render.yaml` contains a Render blueprint for the backend. The blueprint uses the same Dockerfile and asks for the database connection and CORS origins when the service is created (`sync: false`), so secrets never end up in the repository. `.env.example` shows all backend environment variables.
+
+The same Docker image and environment variables work on AWS and Azure. Cloud-specific configuration is finalized during the actual deployment phase.
+
+### 7. Deployment and rollback
+
+The full deployment guide is in the documentation repository at `docs/05-testaus-ja-julkaisu/julkaisu.md`. It covers options A (Vercel + Render + Supabase), B (AWS) and C (Azure), environment variables, the smoke test, versioning and rollback.
+
+Main deployment steps:
+
+1. Make sure CI is green.
+2. Create the database and copy the connection string with `?sslmode=require`.
+3. Deploy the backend as a Docker image and set `LEARNING_PLATFORM_STORAGE=postgres`, `LEARNING_PLATFORM_DATABASE_URL` and `LEARNING_PLATFORM_CORS_ORIGINS`.
+4. Deploy the frontend and set `NEXT_PUBLIC_API_BASE_URL`.
+5. Run the smoke test and record the result.
+
+For rollback, restore the previous frontend and backend deployment. If the database is down, temporarily use `LEARNING_PLATFORM_STORAGE=json`. The schema is backward compatible, so an older backend version can read the same database.
+
+Versions are tagged with git tags. The current release candidate is `v1.0.0-rc.1`.
+
+---
+
+## Tests and quality assurance
+
+Run backend tests from the repository root:
+
+```powershell
+.\venv\Scripts\python.exe -m pytest backend\tests -q
+```
+
+Run frontend checks from the `frontend` folder:
+
+```powershell
+npm run lint
+npm run typecheck
+npm run build
+```
+
+### E2E tests (Playwright)
+
+Run E2E tests from the `frontend` folder:
+
+```powershell
+npm run test:e2e
+```
+
+Playwright starts the backend on port 8100 and the frontend on port 3000 automatically. The backend uses a separate `.e2e-data/` directory, so tests do not modify the real `data/progress.json` file.
+
+Interactive debug run and HTML report:
+
+```powershell
+npm run test:e2e:ui
+npm run test:e2e:report
+```
+
+Tests use temporary files, so they do not modify the real `data/progress.json` file.
+
+### API tests (Postman & Newman)
+
+The Postman collection and environments are in the `postman/` folder. Install Newman once:
+
+```powershell
+cd postman
+npm ci
+```
+
+A local run requires the backend responding on port 8000:
+
+```powershell
+npm run test:api:local
+```
+
+The collection contains 14 requests. Every `POST` test is followed by a `DELETE` test, so runs are idempotent. In CI the separate `ci.postman_environment.json` environment and `.postman-data/` directory are used, so the real progress file does not change.
+
+### CI pipeline (GitHub Actions)
+
+All checks run in one workflow: `.github/workflows/ci.yml`.
+
+| Job | Contents |
+| :--- | :--- |
+| `Backend tests` | `pytest`, PostgreSQL integration tests, Docker build and smoke test |
+| `Frontend checks` | `lint`, `typecheck`, `build` |
+| `E2E tests` | Playwright, 9 tests |
+| `API tests (Newman)` | Postman collection, JUnit report |
+| `CI success` | Aggregate job that fails if any previous job fails |
+
+The pipeline starts on pushes to `main`, on pull requests and manually. Reports are stored as artifacts for seven days.
+
+### Branch protection
+
+Branch protection for `main` is set in GitHub settings: `Settings → Branches → Add branch protection rule`. Select `CI success` as the required status check. The rule blocks merging until the whole pipeline passes. This setting is manual because it cannot be made from a file stored in the repository.
+
+---
+
+## Project structure
+
+* `backend/` contains the FastAPI application, Pydantic schemas and `pytest` tests.
+* `frontend/` contains the Next.js user interface and Playwright E2E tests (`frontend/tests/`).
+* `postman/` contains the Postman collection, environments and the Newman run.
+* `scripts/` contains the deployment smoke test (`smoke_test.py`).
+* `content-modules/` contains the JSON course contents.
+* `Dockerfile` and `render.yaml` describe the deployable backend packaging.
+* `data/` contains local progress (SQLite database `progress.db`, JSON fallback `progress.json`).
+
+---
+
+## Tech stack
+
+* **Frontend:** Next.js (App Router), React, TypeScript, Tailwind CSS
+* **Backend:** Python 3.11+, FastAPI, Pydantic
+* **Storage (MVP):** SQLite (`data/progress.db`) by default, PostgreSQL for cloud deployment and JSON as fallback; course content in the `content-modules/` folder
+* **Testing & QA:** `pytest` (backend), Playwright (E2E), Postman & Newman (API), GitHub Actions (CI), Robot Framework later
+
+---
+
+## Project documentation
+
+All software production planning documents, architecture descriptions, data models and *Zero to Hero* lecture materials are managed in the separate documentation repository (`00-learning-platform-docs`).
+
+---
+
+## License (All Rights Reserved / View Only)
+
+**Copyright © 2026 MipoRepo. All rights reserved.**
+
+This repository and its source code are published **for viewing purposes only (*View Only*)**.
+* Copying, modifying, distributing, republishing, sublicensing or using the code commercially or non-commercially is **strictly prohibited** without the author's prior written permission.
+
+---
+
+<a id="suomi"></a>
+
 # learning-platform-app
 
 Universaali, sisältöriippumaton (*Content-Agnostic*) ja moduulipohjainen oppimisalustasovellus.

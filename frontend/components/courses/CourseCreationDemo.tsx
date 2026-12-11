@@ -777,6 +777,7 @@ export function CourseCreationDemo({ mode = "main" }: { mode?: "main" | "editor"
                                                 block={block}
                                                 selected={selectedBlock === block.id}
                                                 onSelect={() => setSelectedBlock(block.id)}
+                                                isFi={language === "fi"}
                                             />
                                         ))}
                                     </div>
@@ -1352,10 +1353,12 @@ function DocBlockView({
     block,
     selected,
     onSelect,
+    isFi,
 }: {
     block: DocBlock;
     selected: boolean;
     onSelect: () => void;
+    isFi: boolean;
 }) {
     const style: React.CSSProperties = {
         color: block.color,
@@ -1407,7 +1410,7 @@ function DocBlockView({
         return (
             <div className={cls} style={style} onClick={onSelect}>
                 <p className="border-l-4 border-blue-600 px-4 py-2" style={{ backgroundColor: block.bg ?? "#eff6ff" }}>
-                    <b>Huomio:</b> Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                    <b>{isFi ? "Huomio:" : "Note:"}</b> Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
                     incididunt ut labore et dolore magna aliqua.
                 </p>
             </div>
@@ -1418,7 +1421,7 @@ function DocBlockView({
             <figure className={cls} style={style} onClick={onSelect}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- demo-paikkakuva data-URI-muodossa */}
                 <img src={IMAGE_PLACEHOLDER} alt="Esimerkkikuva (demo)" className="w-full" />
-                <figcaption className="mt-1 text-center text-[0.875em] text-slate-500">Kuva 1</figcaption>
+                <figcaption className="mt-1 text-center text-[0.875em] text-slate-500">{isFi ? "Kuva 1" : "Image 1"}</figcaption>
             </figure>
         );
     }
@@ -1461,7 +1464,7 @@ function DocBlockView({
         if (block.kind === "link") {
         return (
             <p className={cls} style={style} onClick={onSelect}>
-                <span className="text-blue-700 underline">[Linkin teksti – https://esimerkki.osoite]</span>
+                <span className="text-blue-700 underline">{isFi ? "[Linkin teksti – https://esimerkki.osoite]" : "[Link text – https://example.address]"}</span>
             </p>
         );
     }

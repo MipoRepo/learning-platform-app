@@ -806,7 +806,7 @@ export function ExamsManagementDemo() {
                             ) : (
                                 <div className="flex flex-col gap-4">
                                     {blocks.map((block) => (
-                                        <DocBlockView key={block.id} block={block} selected={selectedBlock === block.id} onSelect={() => setSelectedBlock(block.id)} />
+                                        <DocBlockView key={block.id} block={block} selected={selectedBlock === block.id} onSelect={() => setSelectedBlock(block.id)} isFi={isFi} />
                                     ))}
                                 </div>
                             )}
@@ -1325,10 +1325,12 @@ function DocBlockView({
     block,
     selected,
     onSelect,
+    isFi,
 }: {
     block: DocBlock;
     selected: boolean;
     onSelect: () => void;
+    isFi: boolean;
 }) {
     const style: React.CSSProperties = {
         color: block.color,
@@ -1343,7 +1345,7 @@ function DocBlockView({
     if (block.kind === "heading") {
         return (
             <div className={cls} style={style} onClick={onSelect}>
-                <h4 className="text-[1.5em] font-bold">Koe 1 — [Monivalintapohja]</h4>
+                <h4 className="text-[1.5em] font-bold">{isFi ? "Koe 1 — [Monivalintapohja]" : "Exam 1 — [Multiple-choice template]"}</h4>
             </div>
         );
     }
@@ -1351,7 +1353,7 @@ function DocBlockView({
         return (
             <div className={cls} style={style} onClick={onSelect}>
                 <p className="leading-relaxed">
-                    <b>Ohjeet:</b> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+                    <b>{isFi ? "Ohjeet:" : "Instructions:"}</b> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
                     incididunt ut labore et dolore magna aliqua.
                 </p>
             </div>
@@ -1374,7 +1376,7 @@ function DocBlockView({
         return (
             <div className={cls} style={style} onClick={onSelect}>
                 <p className="leading-relaxed">
-                    <b>2.</b> Täydennä lause: Lorem ipsum _____ dolor sit amet, consectetur adipiscing elit.
+                    <b>2.</b> {isFi ? "Täydennä lause:" : "Complete the sentence:"} Lorem ipsum _____ dolor sit amet, consectetur adipiscing elit.
                 </p>
             </div>
         );
@@ -1385,8 +1387,8 @@ function DocBlockView({
                 <table className="w-full border-collapse text-[0.875em]">
                     <thead>
                         <tr>
-                            <th className="border border-slate-400 px-2.5 py-1.5 text-left font-bold">Kysymys</th>
-                            <th className="border border-slate-400 px-2.5 py-1.5 text-left font-bold">Pisteet</th>
+                            <th className="border border-slate-400 px-2.5 py-1.5 text-left font-bold">{isFi ? "Kysymys" : "Question"}</th>
+                            <th className="border border-slate-400 px-2.5 py-1.5 text-left font-bold">{isFi ? "Pisteet" : "Points"}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -1402,7 +1404,7 @@ function DocBlockView({
         return (
             <div className={cls} style={style} onClick={onSelect}>
                 <p className="leading-relaxed">
-                    <b>3. Avoin vastaus:</b> Lorem ipsum dolor sit amet — kirjoita vastauksesi alle.
+                    <b>3. {isFi ? "Avoin vastaus:" : "Open answer:"}</b> Lorem ipsum dolor sit amet — kirjoita vastauksesi alle.
                 </p>
                 <p className="border-b border-slate-400">&nbsp;</p>
                 <p className="border-b border-slate-400">&nbsp;</p>
@@ -1413,7 +1415,7 @@ function DocBlockView({
         return (
             <div className={cls} style={style} onClick={onSelect}>
                 <p className="border-l-4 border-blue-600 px-4 py-2" style={{ backgroundColor: block.bg ?? "#eff6ff" }}>
-                    <b>Huomio:</b> Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                    <b>{isFi ? "Huomio:" : "Note:"}</b> Lorem ipsum dolor sit amet, consectetur adipiscing elit.
                 </p>
             </div>
         );
@@ -1423,7 +1425,7 @@ function DocBlockView({
             <figure className={cls} style={style} onClick={onSelect}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- demo-paikkakuva data-URI-muodossa */}
                 <img src={IMAGE_PLACEHOLDER} alt="Esimerkkikuva (demo)" className="w-full" />
-                <figcaption className="mt-1 text-center text-[0.875em] text-slate-500">Kuva 1</figcaption>
+                <figcaption className="mt-1 text-center text-[0.875em] text-slate-500">{isFi ? "Kuva 1" : "Image 1"}</figcaption>
             </figure>
         );
     }
@@ -1440,7 +1442,7 @@ function DocBlockView({
     if (block.kind === "link") {
         return (
             <p className={cls} style={style} onClick={onSelect}>
-                <span className="text-blue-700 underline">[Linkin teksti – https://esimerkki.osoite]</span>
+                <span className="text-blue-700 underline">{isFi ? "[Linkin teksti – https://esimerkki.osoite]" : "[Link text – https://example.address]"}</span>
             </p>
         );
     }
