@@ -22,12 +22,18 @@ from schemas import CourseManifest, CourseProgress, LessonDetail
 # Tuodaan tallennuskerros, joka voi käyttää SQLiteä, PostgreSQL:ää tai JSONia
 from storage import ProgressRepository, create_repository
 
+# Sisällöntuotannon (authoring) reitit: drafts, julkaisu, AI-pyynnöt
+from authoring_api import router as authoring_router
+
 # Luodaan FastAPI-sovellus ja annetaan sille nimi, kuvaus ja versio /docs-sivua varten
 app = FastAPI(
     title="Learning Platform API",
     description="Modulaarisen oppimisalustan REST API -rajapinta",
     version="0.2.0",
 )
+
+# Kytketään authoring-reitit (kurssien/kokeiden luonnokset, julkaisu, AI-pyynnöt)
+app.include_router(authoring_router)
 
 # Luetaan sallitut CORS-origin-osoitteet ympäristömuuttujasta. Oletusarvo pitää
 # paikallisen kehityksen ennallaan, ja pilvijulkaisussa arvoksi voi antaa

@@ -25,6 +25,21 @@ class ContentBlock(BaseModel):
     variant: Optional[str] = None
     # Vinkkilaatikon oma otsikko
     title: Optional[str] = None
+    # Editorin muotoilukentät (valinnaisia; oppijanäkymä käyttää niitä tyyleinä)
+    color: Optional[str] = None
+    bg: Optional[str] = None
+    font_family: Optional[str] = None
+    font_size: Optional[str] = None
+    align: Optional[str] = None
+    bold: Optional[bool] = None
+    italic: Optional[bool] = None
+    underline: Optional[bool] = None
+    strike: Optional[bool] = None
+    # Lista- ja mediakentät
+    items: Optional[List[str]] = None
+    url: Optional[str] = None
+    alt: Optional[str] = None
+    indent: Optional[int] = None
 
 
 # Määrittelee yksittäisen kielikohtaisen oppituntitiedoston rakenteen
@@ -69,6 +84,15 @@ class ModuleInfo(BaseModel):
     lessons: List[LessonReference]
 
 
+# Yksi kurssin lähde- tai materiaaliviite (paketin metatieto)
+class SourceReference(BaseModel):
+    source_id: str
+    title: str
+    kind: Optional[str] = None
+    url: Optional[str] = None
+    license: Optional[str] = None
+
+
 # Määrittelee koko kurssin pääasetustiedoston (course.json) rakenteen
 class CourseManifest(BaseModel):
     # Kurssin yksilöllinen tunniste, esimerkiksi "fast-english-b1-c2"
@@ -85,6 +109,13 @@ class CourseManifest(BaseModel):
     estimated_hours: int
     # Lista kurssin moduuleista
     modules: List[ModuleInfo]
+    # Sisällön elinkaaren tila ("draft" | "review" | "approved" | "published");
+    # vanhat paketit ilman kenttää tulkitaan julkaistuiksi.
+    status: Optional[str] = None
+    # Asiakirjan (oppituntinäkymän) taustaväri editorin asetuksena
+    doc_bg: Optional[str] = None
+    # Kurssin lähde- ja materiaaliviitteet
+    sources: Optional[List[SourceReference]] = None
 
 
 # --- 3. KÄYTTÄJÄN ASETUKSET JA EDISTYMINEN (data/progress.json) ---
@@ -117,3 +148,76 @@ class ProgressData(BaseModel):
     preferences: UserPreferences = UserPreferences()
     # Kurssikohtaiset edistymistiedot kurssin ID:llä avainnettuna
     courses: Dict[str, CourseProgress] = {}
+
+
+# --- 4. KOKEIDEN SISÄLTÖMALLIT (authoring) ---
+
+# Yksi kokeen tehtävälohko editorin DocBlockia vastaavassa muodossa
+class ExamItem(BaseModel):
+    id: int
+    kind: str
+    text: Optional[str] = None
+    level: Optional[int] = None
+    headers: Optional[List[str]] = None
+    rows: Optional[List[List[str]]] = None
+    items: Optional[List[str]] = None
+    options: Optional[List[str]] = None
+    answer: Optional[str] = None
+    explanation: Optional[str] = None
+    variant: Optional[str] = None
+    title: Optional[str] = None
+    url: Optional[str] = None
+    alt: Optional[str] = None
+    color: Optional[str] = None
+    bg: Optional[str] = None
+    font_family: Optional[str] = None
+    font_size: Optional[str] = None
+    align: Optional[str] = None
+    bold: Optional[bool] = None
+    italic: Optional[bool] = None
+    underline: Optional[bool] = None
+    strike: Optional[bool] = None
+    indent: Optional[int] = None
+
+
+# Yksi koeasiakirja (authoring-luonnos ja julkaistu tiedosto)
+class ExamDocument(BaseModel):
+    exam_id: str
+    titles: Dict[str, str]
+    default_language: str = "fi"
+    items: List[ExamItem]
+    status: Optional[str] = None
+    doc_bg: Optional[str] = None
+
+
+# --- 5. AI-GENEROINTIPYYNNÖT (authoring) ---
+
+# Yksi generointipyynnön mukana kulkeva materiaalinäyte
+class AiMaterial(BaseModel):
+    title: str
+    excerpt: str = ""
+
+
+# AI-generointipyynnön sisältö (kurssioppitunti tai koe)
+class AiGenerationRequest(BaseModel):
+    kind: str  # "course-lesson" | "exam"
+    topic: str = ""
+    course_id: Optional[str] = None
+    lesson_id: Optional[str] = None
+    exam_id: Optional[str] = None
+    language: str = "fi"
+    materials: List[AiMaterial] = []
+
+
+# Tallennettu generointipyyntö tiloineen
+class AiGenerationRecord(BaseModel):
+    id: str
+    kind: str
+    status: str  # "pending" | "done" | "failed"
+    payload: AiGenerationRequest
+    generated_by: Optional[str] = None
+    course_id: Optional[str] = None
+    lesson_id: Optional[str] = None
+    exam_id: Optional[str] = None
+    error: Optional[str] = None
+    created_at: Optional[str] = None

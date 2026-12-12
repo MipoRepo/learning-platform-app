@@ -4,8 +4,31 @@
 // luettelo (Kurssiluettelosi) ja sen alla kurssinhallinnan visuaalinen demo.
 // Demo on esitystaso ilman varsinaista tallennusta: välilehdet, materiaalien
 // lisäys ja "Luo kurssi" päivittävät vain sivun tilaa (React state).
-import { useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import Link from "next/link";
+import {
+    addAuthoringLesson,
+    addAuthoringModule,
+    ApiError,
+    approveAuthoringCourse,
+    copyAuthoringLessonLanguage,
+    createAiRequest,
+    createAuthoringCourse,
+    deleteAuthoringLesson,
+    deleteAuthoringModule,
+    generateAiRequest,
+    getAiRequest,
+    getAuthoringCourse,
+    getAuthoringLesson,
+    listAuthoringCourses,
+    publishAuthoringCourse,
+    reviewAuthoringCourse,
+    saveAuthoringLesson,
+    saveAuthoringManifest,
+} from "@/lib/api";
+import { FormattedText, wrapInlineSelection } from "@/lib/formatText";
+import { CURATED_SYSTEM_FONTS, loadGoogleFont, loadLocalSystemFonts, preloadCustomFonts, rememberCustomFont } from "@/lib/fonts";
+import type { ContentBlock as BackendContentBlock, CourseManifest, LessonDetail } from "@/lib/types";
 
 import { useLanguage } from "@/contexts/LanguageProvider";
 import { Button, buttonClassName } from "@/components/ui/Button";
@@ -88,12 +111,12 @@ const TEXT = {
         aiCreatedNoPurpose: " Vihje: kuvaus ja tarkoitus -kenttä jäi tyhjäksi – täytä se ennen oikeaa luontia.",
         toolsHeading: "Muokkaustyökalut",
         colorsHeading: "Värit",
-        fontColor: "Tekstin väri",
-        highlightColor: "Korostusväri",
+        fontColor: "Fontin väri",
+        highlightColor: "Fontin tausta",
         noHighlight: "Ei korostusta",
         colorsHint: "Väri kohdistuu valittuun lohkoon – klikkaa lohkoa asiakirjassa.",
         colorPickerHint: "Klikkaa ympyrää avataksesi värinvalinnan.",
-        colorDialogTitle: "Valitse väri",
+        colorDialogTitle: "Valitse väri", colorSpectrumLabel: "Kylläsyys ja kirkkaus", colorHueLabel: "Sävy", docBackground: "Asiakirjan tausta", colorTheme: "Väriteema", themePlaceholder: "Valitse teema…",
         colorApply: "Käytä väriä",
         addContentHeading: "Lisää sisältöä",
         addImage: "Lisää kuva",
@@ -218,12 +241,12 @@ const TEXT = {
         aiCreatedNoPurpose: " Tip: the description and purpose field was empty – fill it in before real creation.",
         toolsHeading: "Editing tools",
         colorsHeading: "Colours",
-        fontColor: "Text colour",
-        highlightColor: "Highlight colour",
+        fontColor: "Font colour",
+        highlightColor: "Font background",
         noHighlight: "No highlight",
         colorsHint: "The colour applies to the selected block – click a block in the document.",
         colorPickerHint: "Click the circle to open the colour picker.",
-        colorDialogTitle: "Choose a colour",
+        colorDialogTitle: "Choose a colour", colorSpectrumLabel: "Saturation and brightness", colorHueLabel: "Hue", docBackground: "Document background", colorTheme: "Colour theme", themePlaceholder: "Choose a theme…",
         colorApply: "Apply colour",
         addContentHeading: "Add content",
         addImage: "Add image",
@@ -276,7 +299,7 @@ const TEXT = {
 type Lang = keyof typeof TEXT;
 type CourseStatus = "draft" | "inProgress" | "review" | "approved";
 type Lesson = { id: string; title: string; state: CourseStatus };
-type Topic = { title: string; lessons: Lesson[] };
+type Topic = { title: string; moduleId?: string; lessons: Lesson[] };
 type DocBlock = {
     id: number;
     kind:
@@ -295,6 +318,19 @@ type DocBlock = {
     bold?: boolean;
     italic?: boolean;
     indent?: number;
+    text?: string;
+    level?: number;
+    align?: string;
+    fontSize?: string;
+    underline?: boolean;
+    strike?: boolean;
+    items?: string[];
+    url?: string;
+    alt?: string;
+    headers?: string[];
+    rows?: string[][];
+    variant?: string;
+    title?: string;
 };
 
 const INITIAL_BLOCKS: DocBlock[] = [
@@ -351,6 +387,15 @@ const INITIAL_COURSES: { title: string; status: CourseStatus }[] = [
 const FONT_FAMILIES = ["Arial", "Calibri", "Times New Roman", "Georgia", "Verdana", "Courier New"];
 
 // GIMP-tyylisen värinvalinnan paletti (demo): kaikki perus- ja teemavärit.
+const COLOR_THEMES: { id: string; fi: string; en: string; text: string; bg: string | undefined; doc: string }[] = [
+    { id: "klassinen", fi: "Klassinen", en: "Classic", text: "#111827", bg: undefined, doc: "#ffffff" },
+    { id: "tumma", fi: "Tumma lukutila", en: "Dark reading", text: "#e6edf3", bg: "#1f3864", doc: "#0d1117" },
+    { id: "seepia", fi: "Seepia paperi", en: "Sepia paper", text: "#3b2f2f", bg: "#f5e6c8", doc: "#f7f0e1" },
+    { id: "kontrasti", fi: "Korkea kontrasti", en: "High contrast", text: "#000000", bg: "#ffff00", doc: "#ffffff" },
+    { id: "yosininen", fi: "Yösininen", en: "Midnight blue", text: "#dbeafe", bg: "#1e3a5f", doc: "#0f1f38" },
+    { id: "luonto", fi: "Luonto", en: "Nature", text: "#1a2e1a", bg: "#d9e8c8", doc: "#f2f7ea" },
+];
+
 const COLOR_PICKER_PALETTE = [
     "#000000", "#404040", "#808080", "#bfbfbf", "#d9d9d9", "#ffffff", "#1f3864", "#2e75b6",
     "#5b9bd5", "#9dc3e6", "#00b0f0", "#00b050", "#92d050", "#fff2cc", "#ffd966", "#ffc000",
@@ -369,6 +414,169 @@ function rgbToHex(r: number, g: number, b: number): string {
     const part = (v: number) => Math.max(0, Math.min(255, Math.round(v) || 0)).toString(16).padStart(2, "0");
     return `#${part(r)}${part(g)}${part(b)}`;
 }
+
+function rgbToHsv(r: number, g: number, b: number): { h: number; s: number; v: number } {
+    const rn = r / 255, gn = g / 255, bn = b / 255;
+    const max = Math.max(rn, gn, bn), min = Math.min(rn, gn, bn);
+    const d = max - min;
+    let h = 0;
+    if (d !== 0) {
+        if (max === rn) h = ((gn - bn) / d) % 6;
+        else if (max === gn) h = (bn - rn) / d + 2;
+        else h = (rn - gn) / d + 4;
+        h *= 60;
+        if (h < 0) h += 360;
+    }
+    return { h, s: max === 0 ? 0 : (d / max) * 100, v: max * 100 };
+}
+
+function hsvToRgb(h: number, s: number, v: number): { r: number; g: number; b: number } {
+    const sn = Math.max(0, Math.min(100, s)) / 100;
+    const vn = Math.max(0, Math.min(100, v)) / 100;
+    const c = vn * sn;
+    const x = c * (1 - Math.abs(((h % 360) / 60) % 2 - 1));
+    const m = vn - c;
+    let rp = 0, gp = 0, bp = 0;
+    if (h < 60) { rp = c; gp = x; }
+    else if (h < 120) { rp = x; gp = c; }
+    else if (h < 180) { gp = c; bp = x; }
+    else if (h < 240) { gp = x; bp = c; }
+    else if (h < 300) { rp = x; bp = c; }
+    else { rp = c; bp = x; }
+    return { r: Math.round((rp + m) * 255), g: Math.round((gp + m) * 255), b: Math.round((bp + m) * 255) };
+}
+
+// Yksinkertaistettu GIMP-tyylinen värinvalinta: HSV-kenttä (kylläisyys/kirkkaus) + sävypalkki.
+// Koko RGB-avaruus on valittavissa raahaamalla tai nuolinäppäimillä.
+function SpectrumPicker({ value, onChange, spectrumLabel, hueLabel }: {
+    value: string;
+    onChange: (hex: string) => void;
+    spectrumLabel: string;
+    hueLabel: string;
+}) {
+    const { r, g, b } = hexToRgb(value);
+    const { h, s, v } = rgbToHsv(r, g, b);
+    const apply = (nh: number, ns: number, nv: number) => {
+        const rgb = hsvToRgb(nh, ns, nv);
+        onChange(rgbToHex(rgb.r, rgb.g, rgb.b));
+    };
+    const fromPointerSV = (e: PointerEvent<HTMLDivElement>) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const x = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+        const y = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
+        apply(h, x * 100, (1 - y) * 100);
+    };
+    const fromPointerHue = (e: PointerEvent<HTMLDivElement>) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const y = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
+        apply((1 - y) * 360, s, v);
+    };
+    return (
+        <div className="mt-3 flex gap-2">
+            <div
+                role="slider"
+                aria-label={spectrumLabel}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.round(s)}
+                tabIndex={0}
+                className="relative h-44 flex-1 cursor-crosshair touch-none rounded-lg border border-border outline-none focus:ring-2 focus:ring-accent"
+                style={{ background: `linear-gradient(to top, #000000, transparent), linear-gradient(to right, #ffffff, hsl(${h} 100% 50%))` }}
+                onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); fromPointerSV(e); }}
+                onPointerMove={(e) => { if (e.buttons === 1) fromPointerSV(e); }}
+                onKeyDown={(e) => {
+                    const step = e.shiftKey ? 10 : 2;
+                    if (e.key === "ArrowLeft") { e.preventDefault(); apply(h, s - step, v); }
+                    else if (e.key === "ArrowRight") { e.preventDefault(); apply(h, s + step, v); }
+                    else if (e.key === "ArrowUp") { e.preventDefault(); apply(h, s, v + step); }
+                    else if (e.key === "ArrowDown") { e.preventDefault(); apply(h, s, v - step); }
+                }}
+            >
+                <div
+                    className="absolute h-4 w-4 -translate-x-1/2 translate-y-1/2 rounded-full border-2 border-white shadow"
+                    style={{ left: `${s}%`, bottom: `${v}%`, backgroundColor: value }}
+                />
+            </div>
+            <div
+                role="slider"
+                aria-label={hueLabel}
+                aria-valuemin={0}
+                aria-valuemax={360}
+                aria-valuenow={Math.round(h)}
+                tabIndex={0}
+                className="relative w-5 shrink-0 cursor-pointer touch-none rounded-lg border border-border outline-none focus:ring-2 focus:ring-accent"
+                style={{ background: "linear-gradient(to top, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%)" }}
+                onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); fromPointerHue(e); }}
+                onPointerMove={(e) => { if (e.buttons === 1) fromPointerHue(e); }}
+                onKeyDown={(e) => {
+                    const step = e.shiftKey ? 10 : 2;
+                    if (e.key === "ArrowUp") { e.preventDefault(); apply((h + step) % 360, s, v); }
+                    else if (e.key === "ArrowDown") { e.preventDefault(); apply((h - step + 360) % 360, s, v); }
+                }}
+            >
+                <div
+                    className="absolute left-0 right-0 h-1.5 -translate-y-1/2 rounded bg-white shadow"
+                    style={{ top: `${100 - (h / 360) * 100}%` }}
+                />
+            </div>
+        </div>
+    );
+}
+
+function contentBlockToDocBlock(block: BackendContentBlock, index: number): DocBlock {
+    const kinds: DocBlock["kind"][] = ["heading", "paragraph", "table", "callout", "image", "video", "link", "bulletList", "numberedList"];
+    return {
+        id: index + 1,
+        kind: (kinds.includes(block.type as DocBlock["kind"]) ? block.type : "paragraph") as DocBlock["kind"],
+        text: block.text ?? "",
+        level: block.level,
+        headers: block.headers,
+        rows: block.rows,
+        variant: block.variant,
+        title: block.title,
+        items: block.items,
+        url: block.url,
+        alt: block.alt,
+        color: block.color,
+        bg: block.bg,
+        fontFamily: block.font_family,
+        fontSize: block.font_size,
+        align: block.align,
+        bold: block.bold,
+        italic: block.italic,
+        underline: block.underline,
+        strike: block.strike,
+        indent: block.indent,
+    };
+}
+
+function docBlockToContentBlock(block: DocBlock, index: number): BackendContentBlock {
+    return {
+        id: `b${index + 1}`,
+        type: block.kind,
+        text: block.text || undefined,
+        level: block.level,
+        headers: block.headers,
+        rows: block.rows,
+        variant: (block.variant as BackendContentBlock["variant"]) || undefined,
+        title: block.title,
+        items: block.items,
+        url: block.url,
+        alt: block.alt,
+        color: block.color,
+        bg: block.bg,
+        font_family: block.fontFamily,
+        font_size: block.fontSize,
+        align: block.align,
+        bold: block.bold,
+        italic: block.italic,
+        underline: block.underline,
+        strike: block.strike,
+        indent: block.indent,
+    };
+}
+
+const FONT_SIZE_CSS: Record<string, string> = { s: "0.875em", m: "1em", l: "1.2em" };
 
 // Muodostaa web-osoitteen loppuosan kurssin nimestä GitHub Pages -tyyliin (demo).
 function slugify(value: string): string {
@@ -396,7 +604,7 @@ export function CourseCreationDemo({ mode = "main" }: { mode?: "main" | "editor"
     const { language, t } = useLanguage();
     const L = TEXT[language as Lang];
 
-    const [courses] = useState(INITIAL_COURSES);
+    const [courses, setCourses] = useState(INITIAL_COURSES);
     const [topics, setTopics] = useState<Topic[]>(INITIAL_TOPICS);
     const [selected, setSelected] = useState<Lesson>(INITIAL_TOPICS[0].lessons[0]);
     const [selectedTopic, setSelectedTopic] = useState(INITIAL_TOPICS[0].title);
@@ -406,16 +614,190 @@ export function CourseCreationDemo({ mode = "main" }: { mode?: "main" | "editor"
     const [blocks, setBlocks] = useState<DocBlock[]>(INITIAL_BLOCKS);
     const [selectedBlock, setSelectedBlock] = useState(2);
     const [zoom, setZoom] = useState(100);
+    const commitBlocks = (next: DocBlock[]) => {
+        setPastBlocks((prev) => [...prev.slice(-49), blocks]);
+        setFutureBlocks([]);
+        setBlocks(next);
+    };
     const addBlock = (kind: DocBlock["kind"]) => {
         const id = blocks.reduce((max, b) => Math.max(max, b.id), 0) + 1;
-        setBlocks((prev) => [...prev, { id, kind }]);
+        commitBlocks([...blocks, { id, kind, text: "" }]);
         setSelectedBlock(id);
     };
     const applyToSelected = (patch: Partial<DocBlock>) =>
-        setBlocks((prev) => prev.map((b) => (b.id === selectedBlock ? { ...b, ...patch } : b)));
+        commitBlocks(blocks.map((b) => (b.id === selectedBlock ? { ...b, ...patch } : b)));
+    const undoBlocks = () => {
+        const prev = pastBlocks[pastBlocks.length - 1];
+        if (!prev) return;
+        setFutureBlocks((f) => [blocks, ...f]);
+        setPastBlocks((p) => p.slice(0, -1));
+        setBlocks(prev);
+    };
+    const redoBlocks = () => {
+        const next = futureBlocks[0];
+        if (!next) return;
+        setPastBlocks((p) => [...p, blocks]);
+        setFutureBlocks((f) => f.slice(1));
+        setBlocks(next);
+    };
+    const deleteSelectedBlock = () => {
+        if (blocks.length <= 1) return;
+        const idx = blocks.findIndex((b) => b.id === selectedBlock);
+        commitBlocks(blocks.filter((b) => b.id !== selectedBlock));
+        setSelectedBlock(blocks[Math.max(0, idx - 1)]?.id ?? blocks[0].id);
+    };
+    const duplicateSelectedBlock = () => {
+        const idx = blocks.findIndex((b) => b.id === selectedBlock);
+        const src = blocks[idx];
+        if (!src) return;
+        const id = blocks.reduce((max, b) => Math.max(max, b.id), 0) + 1;
+        const next = [...blocks];
+        next.splice(idx + 1, 0, { ...src, id });
+        commitBlocks(next);
+        setSelectedBlock(id);
+    };
+    const moveSelectedBlock = (dir: -1 | 1) => {
+        const idx = blocks.findIndex((b) => b.id === selectedBlock);
+        const target = idx + dir;
+        if (idx < 0 || target < 0 || target >= blocks.length) return;
+        const next = [...blocks];
+        const [moved] = next.splice(idx, 1);
+        next.splice(target, 0, moved);
+        commitBlocks(next);
+    };
+    const wrapSelectionWith = (before: string, after: string) => {
+        const ta = blockTextRef.current;
+        if (!ta || !selectedBlockData) return;
+        const result = wrapInlineSelection(selectedBlockData.text ?? "", ta.selectionStart ?? 0, ta.selectionEnd ?? 0, before, after);
+        applyToSelected({ text: result.text });
+        requestAnimationFrame(() => {
+            ta.focus();
+            ta.setSelectionRange(result.selStart, result.selEnd);
+        });
+    };
+    const openColorDialog = (target: "text" | "bg" | "doc") => {
+        setColorTarget(target);
+        setDialogColor(target === "text" ? selectedBlockColor : target === "bg" ? (selectedBlockData?.bg ?? "#fef08a") : docBg);
+        setColorDialogOpen(true);
+    };
+    const [manifest, setManifest] = useState<CourseManifest | null>(null);
+    const [courseStatus, setCourseStatus] = useState<string>("draft");
+    const [fontsList, setFontsList] = useState<string[]>(FONT_FAMILIES);
+    const [newFontName, setNewFontName] = useState("");
+    const [pastBlocks, setPastBlocks] = useState<DocBlock[][]>([]);
+    const [futureBlocks, setFutureBlocks] = useState<DocBlock[][]>([]);
+    const [aiRequestId, setAiRequestId] = useState<string | null>(null);
+    const blockTextRef = useRef<HTMLTextAreaElement | null>(null);
+    const loadedLessonKeyRef = useRef<string>("");
     const selectedBlockData = blocks.find((b) => b.id === selectedBlock);
     const selectedBlockColor =
         blocks.find((b) => b.id === selectedBlock)?.color || "#000000";
+
+    const applyManifestToUi = (mf: CourseManifest) => {
+        setManifest(mf);
+        setCourseStatus(mf.status || "published");
+        const mapped: Topic[] = mf.modules.map((m) => ({
+            title: m.titles[language] || m.titles.fi || m.module_id,
+            moduleId: m.module_id,
+            lessons: m.lessons.map((l) => ({
+                id: l.lesson_id,
+                title: l.titles[language] || l.titles.fi || l.lesson_id,
+                state: "draft" as const,
+            })),
+        }));
+        if (mapped.length > 0) setTopics(mapped);
+    };
+
+    const loadLessonIntoEditor = async (courseId: string, lessonId: string) => {
+        const key = `${courseId}:${lessonId}:${language}`;
+        if (loadedLessonKeyRef.current === key) return;
+        loadedLessonKeyRef.current = key;
+        try {
+            const lesson = await getAuthoringLesson(courseId, lessonId, language as "fi" | "en");
+            setBlocks(lesson.blocks.map(contentBlockToDocBlock));
+            setPastBlocks([]);
+            setFutureBlocks([]);
+            setSelectedBlock(lesson.blocks.length > 0 ? 1 : 0);
+        } catch {
+            loadedLessonKeyRef.current = "";
+        }
+    };
+
+    const saveCurrentLesson = async (): Promise<CourseManifest> => {
+        if (!manifest) {
+            throw new Error(language === "fi" ? "Kurssia ei ole ladattu backendista (aloita AI-välilehdellä tai valitse kurssi)." : "No course loaded from backend (start in the AI tab or pick a course).");
+        }
+        const mf = await saveAuthoringManifest(manifest.course_id, {
+            ...manifest,
+            doc_bg: docBg,
+            sources: materials.map((m, i) => ({ source_id: `SRC-${i + 1}`, title: m.label, kind: m.type })),
+        });
+        setManifest(mf);
+        const lesson: LessonDetail = {
+            lesson_id: selected.id,
+            language: language as "fi" | "en",
+            title: selected.title,
+            estimated_minutes: 30,
+            blocks: blocks.map(docBlockToContentBlock),
+        };
+        await saveAuthoringLesson(mf.course_id, selected.id, language as "fi" | "en", lesson);
+        return mf;
+    };
+
+    // Fontit: paikalliset järjestelmäfontit tunnistetaan automaattisesti + aiemmin lisätyt Google-fontit.
+    useEffect(() => {
+        let cancelled = false;
+        (async () => {
+            const customs = await preloadCustomFonts();
+            const locals = await loadLocalSystemFonts();
+            if (!cancelled) {
+                setFontsList([...new Set([...FONT_FAMILIES, ...CURATED_SYSTEM_FONTS, ...locals, ...customs])]);
+            }
+        })();
+        return () => { cancelled = true; };
+    }, []);
+
+    // Lataa kurssit backendistä (fallback: demo-data pysyy, jos backend on poissa).
+    useEffect(() => {
+        let cancelled = false;
+        (async () => {
+            try {
+                const list = await listAuthoringCourses();
+                if (cancelled) return;
+                if (list.length > 0) {
+                    setCourses(list.map((c) => ({
+                        title: c.titles[language] || c.titles.fi || c.course_id,
+                        status: (c.status === "approved" || c.status === "published" ? "approved" : c.status === "review" ? "review" : "draft") as CourseStatus,
+                    })));
+                }
+                if (mode === "editor" && list.length > 0) {
+                    const mf = await getAuthoringCourse(list[0].course_id);
+                    if (cancelled) return;
+                    applyManifestToUi(mf);
+                    const firstModule = mf.modules[0];
+                    const firstLesson = firstModule?.lessons[0];
+                    if (firstLesson && firstModule) {
+                        setSelected({ id: firstLesson.lesson_id, title: firstLesson.titles[language] || firstLesson.titles.fi || firstLesson.lesson_id, state: "draft" });
+                        setSelectedTopic(firstModule.titles[language] || firstModule.titles.fi || firstModule.module_id);
+                        setShowFront(false);
+                        await loadLessonIntoEditor(mf.course_id, firstLesson.lesson_id);
+                    }
+                }
+            } catch {
+                // Backend ei saatavilla: demo-data jää käyttöön.
+            }
+        })();
+        return () => { cancelled = true; };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+
+    // Oppitunnin vaihto tai kielen vaihto lataa oppitunnin sisällön backendistä.
+    useEffect(() => {
+        if (manifest) {
+            void loadLessonIntoEditor(manifest.course_id, selected.id);
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [selected.id, language, manifest?.course_id]);
     const [tab, setTab] = useState<"sources" | "ai" | "tools">("sources");
     const [materials, setMaterials] = useState([
         { type: "PDF", label: "[Tiedoston nimi.pdf]" },
@@ -437,6 +819,8 @@ export function CourseCreationDemo({ mode = "main" }: { mode?: "main" | "editor"
     const [translateTargets, setTranslateTargets] = useState<string[]>([]);
     const [colorDialogOpen, setColorDialogOpen] = useState(false);
     const [dialogColor, setDialogColor] = useState("#000000");
+    const [colorTarget, setColorTarget] = useState<"text" | "bg" | "doc">("text");
+    const [docBg, setDocBg] = useState("#ffffff");
     const [aiStatus, setAiStatus] = useState<string>(L.aiStatusDefault);
     const [aiName, setAiName] = useState("");
     const [toolNote, setToolNote] = useState<string>(L.toolNoteDefault);
@@ -451,16 +835,77 @@ export function CourseCreationDemo({ mode = "main" }: { mode?: "main" | "editor"
                 ? t("demoStatusReview")
                 : t("demoStatusApproved");
 
-    const createWithAi = () => {
+    const createWithAi = async () => {
         const purposeInput = document.getElementById("ai-purpose") as HTMLTextAreaElement | null;
-        const name = aiName.trim() || "[Uusi kurssi]";
-        const purpose = purposeInput?.value.trim() || "";
-        const newTopic: Topic = {
-            title: `${L.topicWord}: ${name}`,
-            lessons: [{ id: "[osio-uusi]", title: L.draftSectionTitle, state: "draft" }],
-        };
-        setTopics((prev) => [...prev, newTopic]);
-        setAiStatus(L.aiCreated + (purpose ? "" : L.aiCreatedNoPurpose));
+        const topic = aiName.trim() || purposeInput?.value.trim() || "";
+        if (!topic) {
+            setAiStatus(language === "fi" ? "Anna ensin kurssin nimi tai aihe AI-välilehdellä." : "Give a course name or topic in the AI tab first.");
+            return;
+        }
+        try {
+            setAiStatus(language === "fi" ? "Luodaan generointipyyntöä..." : "Creating generation request...");
+            let courseId = manifest?.course_id;
+            let lessonId = selected.id;
+            if (!courseId) {
+                const slug = slugify(aiName.trim() || topic) || "ai-kurssi";
+                const created = await createAuthoringCourse({
+                    course_id: slug,
+                    titles: { [language]: aiName.trim() || topic },
+                    descriptions: { [language]: purposeInput?.value.trim() || "" },
+                    available_languages: [language],
+                    default_language: language,
+                    estimated_hours: 2,
+                });
+                courseId = created.course_id;
+                const moduleId = "01-yleista";
+                await addAuthoringModule(courseId, moduleId, { [language]: language === "fi" ? "Yleistä" : "General" });
+                lessonId = "01-01";
+                await addAuthoringLesson(courseId, {
+                    module_id: moduleId,
+                    lesson_id: lessonId,
+                    language: language as "fi" | "en",
+                    title: aiName.trim() || topic,
+                    estimated_minutes: 30,
+                });
+                const refreshed = await getAuthoringCourse(courseId);
+                applyManifestToUi(refreshed);
+                setSelected({ id: lessonId, title: aiName.trim() || topic, state: "draft" });
+                setSelectedTopic(language === "fi" ? "Yleistä" : "General");
+                setShowFront(false);
+            }
+            const request = await createAiRequest({
+                kind: "course-lesson",
+                topic,
+                course_id: courseId,
+                lesson_id: lessonId,
+                language: language as "fi" | "en",
+                materials: materials.map((m) => ({ title: m.label, excerpt: m.label })),
+            });
+            setAiRequestId(request.id);
+            setAiStatus(language === "fi" ? "Generointipyyntö luotu. Ajetaan generointi (OpenRouter)..." : "Generation request created. Running generation (OpenRouter)...");
+            try {
+                const done = await generateAiRequest(request.id);
+                loadedLessonKeyRef.current = "";
+                await loadLessonIntoEditor(courseId, lessonId);
+                setAiStatus(
+                    (language === "fi"
+                        ? `Luonnos valmis (${done.generated_by ?? "AI"}). Tarkista ja muokkaa editorissa.`
+                        : `Draft ready (${done.generated_by ?? "AI"}). Review and edit it in the editor.`),
+                );
+            } catch (genError) {
+                if (genError instanceof ApiError && genError.status === 503) {
+                    setAiStatus(
+                        language === "fi"
+                            ? "Pyyntö odottaa: aseta OPENROUTER_API_KEY backendille tai täytä luonnos Claude Code -istunnossa (paikallinen AI-demo). Päivitä tila museon alta."
+                            : "Request pending: set OPENROUTER_API_KEY on the backend or fulfil the draft in a Claude Code session (local AI demo). Refresh the status below.",
+                    );
+                } else {
+                    setAiStatus(language === "fi" ? `Generointi epäonnistui: ${(genError as Error).message}` : `Generation failed: ${(genError as Error).message}`);
+                }
+            }
+        } catch (err) {
+            setAiStatus(language === "fi" ? `Virhe: ${(err as Error).message}` : `Error: ${(err as Error).message}`);
+        }
     };
 
     const currentStepIdx = selected.state === "approved" ? 2 : selected.state === "review" ? 1 : 0;
@@ -681,8 +1126,86 @@ export function CourseCreationDemo({ mode = "main" }: { mode?: "main" | "editor"
                             </div>
                         ))}
                         <div className="mt-3 flex gap-2">
-                            <Button variant="secondary">{L.addTopic}</Button>
-                            <Button variant="secondary">{L.addSection}</Button>
+                            <Button
+                                variant="secondary"
+                                onClick={async () => {
+                                    if (!manifest) return;
+                                    try {
+                                        const n = topics.length + 1;
+                                        const mf = await addAuthoringModule(manifest.course_id, `aihe-${n}`, { [language]: `${language === "fi" ? "Aihe" : "Topic"} ${n}` });
+                                        applyManifestToUi(mf);
+                                    } catch (err) {
+                                        setSavedNote(language === "fi" ? `Aiheen lisäys epäonnistui: ${(err as Error).message}` : `Adding topic failed: ${(err as Error).message}`);
+                                    }
+                                }}
+                            >
+                                {L.addTopic}
+                            </Button>
+                            <Button
+                                variant="secondary"
+                                onClick={async () => {
+                                    if (!manifest) return;
+                                    try {
+                                        const topic = topics.find((t) => t.title === selectedTopic) || topics[0];
+                                        const moduleId = topic?.moduleId || manifest.modules[0]?.module_id;
+                                        if (!moduleId) return;
+                                        const modIdx = manifest.modules.findIndex((m) => m.module_id === moduleId);
+                                        const count = topic?.lessons.length || 0;
+                                        const lessonId = `${String(modIdx + 1).padStart(2, "0")}-${String(count + 1).padStart(2, "0")}`;
+                                        const mf = await addAuthoringLesson(manifest.course_id, {
+                                            module_id: moduleId,
+                                            lesson_id: lessonId,
+                                            language: language as "fi" | "en",
+                                            title: `${language === "fi" ? "Uusi osio" : "New section"} ${count + 1}`,
+                                            estimated_minutes: 30,
+                                        });
+                                        applyManifestToUi(mf);
+                                        setSelected({ id: lessonId, title: `${language === "fi" ? "Uusi osio" : "New section"} ${count + 1}`, state: "draft" });
+                                        setSelectedTopic(topic?.title || "");
+                                        setShowFront(false);
+                                    } catch (err) {
+                                        setSavedNote(language === "fi" ? `Osion lisäys epäonnistui: ${(err as Error).message}` : `Adding section failed: ${(err as Error).message}`);
+                                    }
+                                }}
+                            >
+                                {L.addSection}
+                            </Button>
+                        </div>
+                        <div className="mt-2 flex flex-wrap gap-2">
+                            <Button
+                                variant="secondary"
+                                className="px-2 py-1 text-xs"
+                                onClick={async () => {
+                                    if (!manifest) return;
+                                    try {
+                                        const mf = await deleteAuthoringLesson(manifest.course_id, selected.id);
+                                        applyManifestToUi(mf);
+                                        setSavedNote(language === "fi" ? "Osio poistettu." : "Section deleted.");
+                                    } catch (err) {
+                                        setSavedNote(language === "fi" ? `Poisto epäonnistui: ${(err as Error).message}` : `Delete failed: ${(err as Error).message}`);
+                                    }
+                                }}
+                            >
+                                {language === "fi" ? "Poista osio" : "Delete section"}
+                            </Button>
+                            <Button
+                                variant="secondary"
+                                className="px-2 py-1 text-xs"
+                                onClick={async () => {
+                                    if (!manifest) return;
+                                    const topic = topics.find((t) => t.title === selectedTopic);
+                                    if (!topic?.moduleId) return;
+                                    try {
+                                        const mf = await deleteAuthoringModule(manifest.course_id, topic.moduleId);
+                                        applyManifestToUi(mf);
+                                        setSavedNote(language === "fi" ? "Aihe poistettu." : "Topic deleted.");
+                                    } catch (err) {
+                                        setSavedNote(language === "fi" ? `Poisto epäonnistui: ${(err as Error).message}` : `Delete failed: ${(err as Error).message}`);
+                                    }
+                                }}
+                            >
+                                {language === "fi" ? "Poista aihe" : "Delete topic"}
+                            </Button>
                         </div>
                     </div>
 
@@ -770,7 +1293,7 @@ export function CourseCreationDemo({ mode = "main" }: { mode?: "main" | "editor"
                                         </div>
                                     </div>
                                 ) : (
-                                    <div className="flex flex-col gap-4">
+                                    <div className="flex flex-col gap-4" style={{ backgroundColor: docBg }}>
                                         {blocks.map((block) => (
                                             <DocBlockView
                                                 key={block.id}
@@ -807,13 +1330,59 @@ export function CourseCreationDemo({ mode = "main" }: { mode?: "main" | "editor"
                             </span>
                         </div>
                         <div className="flex flex-wrap items-center gap-2 border-t border-border p-5">
-                            <Button variant="secondary" onClick={() => setSavedNote(L.savedNote)}>
+                            <Button variant="secondary" onClick={async () => {
+                                    try {
+                                        await saveCurrentLesson();
+                                        setSavedNote(language === "fi" ? "Luonnos tallennettu." : "Draft saved.");
+                                    } catch (err) {
+                                        setSavedNote(language === "fi" ? `Tallennus epäonnistui: ${(err as Error).message}` : `Save failed: ${(err as Error).message}`);
+                                    }
+                                }}>
                                 {L.saveDraft}
                             </Button>
-                            <Button variant="secondary" onClick={() => setSavedNote(L.reviewNote)}>
+                            <Button variant="secondary" onClick={async () => {
+                                    try {
+                                        const mf = await saveCurrentLesson();
+                                        const reviewed = await reviewAuthoringCourse(mf.course_id);
+                                        applyManifestToUi(reviewed);
+                                        setSavedNote(language === "fi" ? "Lähetetty tarkistukseen." : "Sent for review.");
+                                    } catch (err) {
+                                        setSavedNote(language === "fi" ? `Lähetys epäonnistui: ${(err as Error).message}` : `Sending failed: ${(err as Error).message}`);
+                                    }
+                                }}>
                                 {L.sendReview}
                             </Button>
-                            <Button disabled>{language === "fi" ? "Julkaise" : "Publish"}</Button>
+                            <Button
+                                variant="secondary"
+                                disabled={courseStatus !== "review"}
+                                onClick={async () => {
+                                    if (!manifest) return;
+                                    try {
+                                        const mf = await approveAuthoringCourse(manifest.course_id);
+                                        applyManifestToUi(mf);
+                                        setSavedNote(language === "fi" ? "Hyväksytty — voit julkaista." : "Approved — you can publish.");
+                                    } catch (err) {
+                                        setSavedNote(language === "fi" ? `Hyväksyntä epäonnistui: ${(err as Error).message}` : `Approval failed: ${(err as Error).message}`);
+                                    }
+                                }}
+                            >
+                                {language === "fi" ? "Hyväksy" : "Approve"}
+                            </Button>
+                            <Button
+                                disabled={courseStatus !== "approved"}
+                                onClick={async () => {
+                                    if (!manifest) return;
+                                    try {
+                                        await publishAuthoringCourse(manifest.course_id);
+                                        setCourseStatus("published");
+                                        setSavedNote(language === "fi" ? "Kurssi julkaistu — näkyy oppijanäkymässä." : "Course published — visible in the learner view.");
+                                    } catch (err) {
+                                        setSavedNote(language === "fi" ? `Julkaisu epäonnistui: ${(err as Error).message}` : `Publishing failed: ${(err as Error).message}`);
+                                    }
+                                }}
+                            >
+                                {language === "fi" ? "Julkaise" : "Publish"}
+                            </Button>
                             <span className="text-sm text-muted">{savedNote ?? L.publishHint}</span>
                         </div>
                         </>
@@ -976,6 +1545,28 @@ export function CourseCreationDemo({ mode = "main" }: { mode?: "main" | "editor"
                                     <textarea id="ai-extra" placeholder={L.aiExtraPlaceholder} rows={2} className={inputClass} />
                                 </div>
                                 <p className="mt-1 text-sm text-muted">{aiStatus}</p>
+                                {aiRequestId && (
+                                    <Button
+                                        variant="secondary"
+                                        className="mt-2 px-2.5 py-1.5"
+                                        onClick={async () => {
+                                            try {
+                                                const rec = await getAiRequest(aiRequestId);
+                                                if (rec.status === "done" && manifest) {
+                                                    loadedLessonKeyRef.current = "";
+                                                    await loadLessonIntoEditor(manifest.course_id, rec.lesson_id || selected.id);
+                                                    setAiStatus(language === "fi" ? "Luonnos ladattu tarkistettavaksi." : "Draft loaded for review.");
+                                                } else {
+                                                    setAiStatus(language === "fi" ? `Pyynnön tila: ${rec.status}.` : `Request status: ${rec.status}.`);
+                                                }
+                                            } catch (err) {
+                                                setAiStatus(language === "fi" ? `Tilan haku epäonnistui: ${(err as Error).message}` : `Status check failed: ${(err as Error).message}`);
+                                            }
+                                        }}
+                                    >
+                                        {language === "fi" ? "Päivitä AI-pyynnön tila" : "Refresh AI request status"}
+                                    </Button>
+                                )}
                                 <Button className="mt-3 w-full py-2.5" onClick={createWithAi}>
                                     {L.aiCreate}
                                 </Button>
@@ -989,16 +1580,31 @@ export function CourseCreationDemo({ mode = "main" }: { mode?: "main" | "editor"
                                 </h3>
                                 <div className="border-t border-border py-2.5">
                                     <span className={labelClass}>{L.colorsHeading}</span>
+                                    <span className="mb-1 block text-sm text-foreground">{L.colorTheme}</span>
+                                    <select
+                                        aria-label={L.colorTheme}
+                                        defaultValue=""
+                                        onChange={(e) => {
+                                            const theme = COLOR_THEMES.find((t) => t.id === e.target.value);
+                                            if (!theme) return;
+                                            applyToSelected({ color: theme.text, bg: theme.bg });
+                                            setDocBg(theme.doc);
+                                            e.target.value = "";
+                                        }}
+                                        className="mb-3 w-full rounded-lg border border-border bg-background px-2 py-1.5 text-sm text-foreground"
+                                    >
+                                        <option value="">{L.themePlaceholder}</option>
+                                        {COLOR_THEMES.map((t) => (
+                                            <option key={t.id} value={t.id}>{language === "fi" ? t.fi : t.en}</option>
+                                        ))}
+                                    </select>
                                     <span className="mb-1 block text-sm text-foreground">{L.fontColor}</span>
                                     <div className="flex items-center gap-3">
                                         <button
                                             type="button"
                                             aria-label={L.fontColor}
                                             title={L.colorPickerHint}
-                                            onClick={() => {
-                                                setDialogColor(selectedBlockColor);
-                                                setColorDialogOpen(true);
-                                            }}
+                                            onClick={() => openColorDialog("text")}
                                             className="relative h-16 w-16 flex-none rounded-full border border-border shadow-sm"
                                             style={{
                                                 background:
@@ -1019,6 +1625,17 @@ export function CourseCreationDemo({ mode = "main" }: { mode?: "main" | "editor"
                                     </div>
                                     <span className="mb-1 mt-3 block text-sm text-foreground">{L.highlightColor}</span>
                                     <div className="flex flex-wrap items-center gap-1.5">
+                                        <button
+                                            type="button"
+                                            aria-label={L.highlightColor}
+                                            title={L.highlightColor}
+                                            onClick={() => openColorDialog("bg")}
+                                            className="h-8 w-8 flex-none rounded-full border border-border shadow-sm"
+                                            style={{ backgroundColor: selectedBlockData?.bg ?? "#ffffff" }}
+                                        />
+                                        {selectedBlockData?.bg && (
+                                            <span className="font-mono text-xs uppercase text-muted">{selectedBlockData.bg}</span>
+                                        )}
                                         <Button variant="secondary" className="px-2 py-1 text-xs" onClick={() => applyToSelected({ bg: undefined })}>
                                             {L.noHighlight}
                                         </Button>
@@ -1033,6 +1650,18 @@ export function CourseCreationDemo({ mode = "main" }: { mode?: "main" | "editor"
                                             />
                                         ))}
                                     </div>
+                                    <span className="mb-1 mt-3 block text-sm text-foreground">{L.docBackground}</span>
+                                    <div className="flex items-center gap-3">
+                                        <button
+                                            type="button"
+                                            aria-label={L.docBackground}
+                                            title={L.docBackground}
+                                            onClick={() => openColorDialog("doc")}
+                                            className="h-10 w-10 flex-none rounded-full border border-border shadow-sm"
+                                            style={{ backgroundColor: docBg }}
+                                        />
+                                        <div className="font-mono text-sm uppercase text-foreground">{docBg}</div>
+                                    </div>
                                     <p className="mt-2 text-sm text-muted">{L.colorsHint}</p>
                                 </div>
                                 {colorDialogOpen && (
@@ -1045,11 +1674,11 @@ export function CourseCreationDemo({ mode = "main" }: { mode?: "main" | "editor"
                                             role="dialog"
                                             aria-modal="true"
                                             aria-label={L.colorDialogTitle}
-                                            className="w-full max-w-md rounded-2xl border border-border bg-background p-5 shadow-lg"
+                                            className="w-full max-w-md rounded-2xl border border-border bg-background p-5 shadow-lg max-h-[90vh] overflow-y-auto"
                                             onClick={(event) => event.stopPropagation()}
                                         >
                                             <div className="mb-3 flex items-start justify-between">
-                                                <h4 className="text-lg font-bold text-foreground">{L.colorDialogTitle}</h4>
+                                                <h4 className="text-lg font-bold text-foreground">{L.colorDialogTitle}: {colorTarget === "text" ? L.fontColor : colorTarget === "bg" ? L.highlightColor : L.docBackground}</h4>
                                                 <button
                                                     type="button"
                                                     onClick={() => setColorDialogOpen(false)}
@@ -1066,6 +1695,7 @@ export function CourseCreationDemo({ mode = "main" }: { mode?: "main" | "editor"
                                             <div className="mt-1 text-right font-mono text-sm uppercase text-muted">
                                                 {dialogColor}
                                             </div>
+                                            <SpectrumPicker value={dialogColor} onChange={setDialogColor} spectrumLabel={L.colorSpectrumLabel} hueLabel={L.colorHueLabel} />
                                             <div className="mt-3 grid grid-cols-8 gap-1.5">
                                                 {COLOR_PICKER_PALETTE.map((hex) => (
                                                     <button
@@ -1121,7 +1751,7 @@ export function CourseCreationDemo({ mode = "main" }: { mode?: "main" | "editor"
                                                 </Button>
                                                 <Button
                                                     onClick={() => {
-                                                        applyToSelected({ color: dialogColor });
+                                                        if (colorTarget === "text") applyToSelected({ color: dialogColor }); else if (colorTarget === "bg") applyToSelected({ bg: dialogColor }); else setDocBg(dialogColor);
                                                         setColorDialogOpen(false);
                                                     }}
                                                 >
@@ -1146,6 +1776,103 @@ export function CourseCreationDemo({ mode = "main" }: { mode?: "main" | "editor"
                                     </div>
                                 </div>
                                 <div className="border-t border-border py-2.5">
+                                    <span className={labelClass}>{language === "fi" ? "Teksti" : "Text"}</span>
+                                    <textarea
+                                        ref={blockTextRef}
+                                        rows={4}
+                                        className={inputClass}
+                                        value={selectedBlockData?.text ?? ""}
+                                        onChange={(e) => applyToSelected({ text: e.target.value })}
+                                        aria-label={language === "fi" ? "Valitun lohkon teksti" : "Selected block text"}
+                                    />
+                                    <div className="mt-2 flex flex-wrap gap-1.5">
+                                        <Button variant="secondary" className="px-2.5 py-1.5 font-bold" aria-label={L.toolBold} onClick={() => wrapSelectionWith("**", "**")}>B</Button>
+                                        <Button variant="secondary" className="px-2.5 py-1.5 italic" aria-label={L.toolItalic} onClick={() => wrapSelectionWith("*", "*")}>I</Button>
+                                        <Button
+                                            variant={selectedBlockData?.underline ? "primary" : "secondary"}
+                                            className="px-2.5 py-1.5 underline"
+                                            aria-pressed={!!selectedBlockData?.underline}
+                                            aria-label={language === "fi" ? "Alleviivaus (koko lohko)" : "Underline (whole block)"}
+                                            onClick={() => applyToSelected({ underline: !selectedBlockData?.underline })}
+                                        >
+                                            U
+                                        </Button>
+                                        <Button variant="secondary" className="px-2.5 py-1.5" aria-label={language === "fi" ? "Yliviivaus valinnalle" : "Strikethrough selection"} onClick={() => wrapSelectionWith("~~", "~~")}>S</Button>
+                                        <Button variant="secondary" className="px-2.5 py-1.5 font-mono" aria-label={language === "fi" ? "Koodityyli valinnalle" : "Code style selection"} onClick={() => wrapSelectionWith("`", "`")}>&lt;/&gt;</Button>
+                                        <Button variant="secondary" className="px-2.5 py-1.5" aria-label={L.toolLink} onClick={() => wrapSelectionWith("[", "](https://example.com)")}>{L.toolLink}</Button>
+                                    </div>
+                                    {(selectedBlockData?.kind === "image" || selectedBlockData?.kind === "video" || selectedBlockData?.kind === "link") && (
+                                        <div className="mt-2 flex flex-col gap-1.5">
+                                            <input
+                                                type="text"
+                                                placeholder={selectedBlockData.kind === "link" ? "https://..." : language === "fi" ? "Kuvan/video URL" : "Image/video URL"}
+                                                className={inputClass}
+                                                value={selectedBlockData?.url ?? ""}
+                                                onChange={(e) => applyToSelected({ url: e.target.value })}
+                                                aria-label="URL"
+                                            />
+                                            {selectedBlockData?.kind === "image" && (
+                                                <input
+                                                    type="text"
+                                                    placeholder={language === "fi" ? "Alt-teksti" : "Alt text"}
+                                                    className={inputClass}
+                                                    value={selectedBlockData?.alt ?? ""}
+                                                    onChange={(e) => applyToSelected({ alt: e.target.value })}
+                                                    aria-label={language === "fi" ? "Alt-teksti" : "Alt text"}
+                                                />
+                                            )}
+                                        </div>
+                                    )}
+                                    {(selectedBlockData?.kind === "bulletList" || selectedBlockData?.kind === "numberedList") && (
+                                        <div className="mt-2 flex flex-col gap-1.5">
+                                            {(selectedBlockData?.items ?? []).map((item, i) => (
+                                                <input
+                                                    key={i}
+                                                    type="text"
+                                                    className={inputClass}
+                                                    value={item}
+                                                    onChange={(e) => {
+                                                        const items = [...(selectedBlockData?.items ?? [])];
+                                                        items[i] = e.target.value;
+                                                        applyToSelected({ items });
+                                                    }}
+                                                    aria-label={`${language === "fi" ? "Listakohta" : "List item"} ${i + 1}`}
+                                                />
+                                            ))}
+                                            <Button
+                                                variant="secondary"
+                                                className="px-2.5 py-1.5"
+                                                onClick={() => applyToSelected({ items: [...(selectedBlockData?.items ?? []), ""] })}
+                                            >
+                                                + {language === "fi" ? "Kohta" : "Item"}
+                                            </Button>
+                                        </div>
+                                    )}
+                                    {selectedBlockData?.kind === "table" && (
+                                        <div className="mt-2 flex flex-col gap-1.5">
+                                            <input
+                                                type="text"
+                                                placeholder={language === "fi" ? "Sarakeotsikot (erotettuna pilkulla)" : "Column headers (comma-separated)"}
+                                                className={inputClass}
+                                                value={(selectedBlockData?.headers ?? []).join(", ")}
+                                                onChange={(e) => applyToSelected({ headers: e.target.value.split(",").map((s) => s.trim()).filter(Boolean) })}
+                                                aria-label={language === "fi" ? "Taulukon otsikot" : "Table headers"}
+                                            />
+                                            <Button
+                                                variant="secondary"
+                                                className="px-2.5 py-1.5"
+                                                onClick={() => {
+                                                    const headers = selectedBlockData?.headers ?? [];
+                                                    const rows = selectedBlockData?.rows ?? [];
+                                                    applyToSelected({ headers, rows: [...rows, headers.map(() => "")] });
+                                                }}
+                                            >
+                                                + {language === "fi" ? "Rivi" : "Row"}
+                                            </Button>
+                                        </div>
+                                    )}
+                                </div>
+                                <div className="border-t border-border py-2.5">
                                     <span className={labelClass}>{L.fontHeading}</span>
                                     <select
                                         className={inputClass}
@@ -1153,12 +1880,42 @@ export function CourseCreationDemo({ mode = "main" }: { mode?: "main" | "editor"
                                         onChange={(e) => applyToSelected({ fontFamily: e.target.value })}
                                         aria-label={L.fontHeading}
                                     >
-                                        {FONT_FAMILIES.map((font) => (
+                                        {fontsList.map((font) => (
                                             <option key={font} value={font} style={{ fontFamily: font }}>
                                                 {font}
                                             </option>
                                         ))}
                                     </select>
+                                    <div className="mt-2 flex gap-1.5">
+                                        <input
+                                            type="text"
+                                            placeholder={language === "fi" ? "Fontin nimi (Google Fonts), esim. Roboto" : "Font name (Google Fonts), e.g. Roboto"}
+                                            className={inputClass}
+                                            value={newFontName}
+                                            onChange={(e) => setNewFontName(e.target.value)}
+                                            aria-label={language === "fi" ? "Google-fontin nimi" : "Google font name"}
+                                        />
+                                        <Button
+                                            variant="secondary"
+                                            className="flex-none px-2.5 py-1.5"
+                                            onClick={async () => {
+                                                const name = newFontName.trim();
+                                                if (!name) return;
+                                                const ok = await loadGoogleFont(name);
+                                                if (ok) {
+                                                    rememberCustomFont(name);
+                                                    setFontsList((prev) => [...new Set([...prev, name])]);
+                                                    applyToSelected({ fontFamily: name });
+                                                    setNewFontName("");
+                                                    setToolNote(language === "fi" ? `Fontti "${name}" ladattu Google Fontsista ja valittu.` : `Font "${name}" loaded from Google Fonts and selected.`);
+                                                } else {
+                                                    setToolNote(language === "fi" ? `Fonttia "${name}" ei löytynyt Google Fontsista.` : `Font "${name}" was not found on Google Fonts.`);
+                                                }
+                                            }}
+                                        >
+                                            {language === "fi" ? "+ Lisää fontti" : "+ Add font"}
+                                        </Button>
+                                    </div>
                                     <span className="mb-1 mt-3 block text-sm text-foreground">{L.toolList === "Luettelo" ? "Sisennys" : "Indent"}</span>
                                     <div className="flex gap-1.5">
                                         <Button
@@ -1183,6 +1940,85 @@ export function CourseCreationDemo({ mode = "main" }: { mode?: "main" | "editor"
                                         >
                                             {"→"} {L.indentIncrease}
                                         </Button>
+                                    </div>
+                                </div>
+                                <div className="border-t border-border py-2.5">
+                                    <span className={labelClass}>{language === "fi" ? "Koko ja kohdistus" : "Size and alignment"}</span>
+                                    <div className="flex flex-wrap items-center gap-1.5">
+                                        <select
+                                            className={`${inputClass} w-auto`}
+                                            value={selectedBlockData?.fontSize || "m"}
+                                            onChange={(e) => applyToSelected({ fontSize: e.target.value })}
+                                            aria-label={language === "fi" ? "Fonttikoko" : "Font size"}
+                                        >
+                                            <option value="s">{language === "fi" ? "Pieni" : "Small"}</option>
+                                            <option value="m">{language === "fi" ? "Normaali" : "Normal"}</option>
+                                            <option value="l">{language === "fi" ? "Suuri" : "Large"}</option>
+                                        </select>
+                                        {([["left", "Vasen", "Left"], ["center", "Keski", "Center"], ["right", "Oikea", "Right"], ["justify", "Tasattu", "Justify"]] as const).map(([value, fiLabel, enLabel]) => (
+                                            <Button
+                                                key={value}
+                                                variant={selectedBlockData?.align === value ? "primary" : "secondary"}
+                                                className="px-2.5 py-1.5"
+                                                aria-pressed={selectedBlockData?.align === value}
+                                                onClick={() => applyToSelected({ align: selectedBlockData?.align === value ? undefined : value })}
+                                            >
+                                                {language === "fi" ? fiLabel : enLabel}
+                                            </Button>
+                                        ))}
+                                    </div>
+                                    <div className="mt-2 flex flex-wrap gap-1.5">
+                                        <Button
+                                            variant="secondary"
+                                            className="px-2.5 py-1.5"
+                                            onClick={() => applyToSelected({ color: undefined, bg: undefined, fontFamily: undefined, fontSize: undefined, align: undefined, bold: false, italic: false, underline: false, strike: false })}
+                                        >
+                                            {language === "fi" ? "Tyhjennä muotoilu" : "Clear formatting"}
+                                        </Button>
+                                        <Button variant="secondary" className="px-2.5 py-1.5" disabled={pastBlocks.length === 0} onClick={undoBlocks}>
+                                            {language === "fi" ? "Kumoa" : "Undo"}
+                                        </Button>
+                                        <Button variant="secondary" className="px-2.5 py-1.5" disabled={futureBlocks.length === 0} onClick={redoBlocks}>
+                                            {language === "fi" ? "Tee uudelleen" : "Redo"}
+                                        </Button>
+                                    </div>
+                                    <span className="mb-1 mt-3 block text-sm text-foreground">{language === "fi" ? "Lohkon toiminnot" : "Block actions"}</span>
+                                    <div className="flex flex-wrap items-center gap-1.5">
+                                        <Button variant="secondary" className="px-2.5 py-1.5" onClick={deleteSelectedBlock}>
+                                            {language === "fi" ? "Poista" : "Delete"}
+                                        </Button>
+                                        <Button variant="secondary" className="px-2.5 py-1.5" onClick={duplicateSelectedBlock}>
+                                            {language === "fi" ? "Kopioi" : "Duplicate"}
+                                        </Button>
+                                        <Button variant="secondary" className="px-2.5 py-1.5" onClick={() => moveSelectedBlock(-1)}>
+                                            {language === "fi" ? "Siirrä ylös" : "Move up"}
+                                        </Button>
+                                        <Button variant="secondary" className="px-2.5 py-1.5" onClick={() => moveSelectedBlock(1)}>
+                                            {language === "fi" ? "Siirrä alas" : "Move down"}
+                                        </Button>
+                                        <select
+                                            className={`${inputClass} w-auto`}
+                                            value={selectedBlockData?.kind || "paragraph"}
+                                            onChange={(e) => applyToSelected({ kind: e.target.value as DocBlock["kind"] })}
+                                            aria-label={language === "fi" ? "Lohkon tyyppi" : "Block type"}
+                                        >
+                                            {([["heading", "Otsikko", "Heading"], ["paragraph", "Teksti", "Text"], ["bulletList", "Luettelo", "Bullet list"], ["numberedList", "Numeroitu luettelo", "Numbered list"], ["table", "Taulukko", "Table"], ["callout", "Nosto", "Callout"], ["image", "Kuva", "Image"], ["video", "Video", "Video"], ["link", "Linkki", "Link"]] as const).map(([value, fiLabel, enLabel]) => (
+                                                <option key={value} value={value}>{language === "fi" ? fiLabel : enLabel}</option>
+                                            ))}
+                                        </select>
+                                        {selectedBlockData?.kind === "heading" && (
+                                            <select
+                                                className={`${inputClass} w-auto`}
+                                                value={String(selectedBlockData?.level || 2)}
+                                                onChange={(e) => applyToSelected({ level: Number(e.target.value) })}
+                                                aria-label={language === "fi" ? "Otsikkotaso" : "Heading level"}
+                                            >
+                                                <option value="1">H1</option>
+                                                <option value="2">H2</option>
+                                                <option value="3">H3</option>
+                                                <option value="4">H4</option>
+                                            </select>
+                                        )}
                                     </div>
                                 </div>
                                 <div className="border-t border-border py-2.5">
@@ -1366,41 +2202,60 @@ function DocBlockView({
         fontFamily: block.fontFamily,
         fontWeight: block.bold ? 700 : undefined,
         fontStyle: block.italic ? "italic" : undefined,
+        fontSize: block.fontSize ? FONT_SIZE_CSS[block.fontSize] : undefined,
+        textAlign: (block.align as React.CSSProperties["textAlign"]) || undefined,
+        textDecoration:
+            [block.underline ? "underline" : "", block.strike ? "line-through" : ""].filter(Boolean).join(" ") || undefined,
         marginLeft: block.indent ? block.indent * 28 : undefined,
     };
     const cls = `cursor-text ${selected ? "ring-2 ring-accent ring-offset-2" : ""}`;
+    const text = block.text ?? "";
+    const fallback = (fi: string, en: string) => (isFi ? fi : en);
 
     if (block.kind === "heading") {
+        const lvl = Math.min(4, Math.max(1, block.level ?? 2));
+        const Tag = (`h${lvl}`) as "h1" | "h2" | "h3" | "h4";
+        const headingClass =
+            lvl === 1 ? "text-[1.8em] font-bold" : lvl === 2 ? "text-[1.5em] font-bold" : lvl === 3 ? "text-[1.25em] font-bold" : "text-[1.1em] font-bold";
         return (
             <div className={cls} style={style} onClick={onSelect}>
-                <h4 className="text-[1.5em] font-bold">Lorem ipsum dolor sit amet</h4>
+                <Tag className={headingClass}>
+                    <FormattedText text={text || fallback("Otsikko", "Heading")} />
+                </Tag>
             </div>
         );
     }
     if (block.kind === "table") {
+        const headers = block.headers && block.headers.length > 0 ? block.headers : ["Lorem", "Ipsum", "Dolor"];
+        const rows =
+            block.rows && block.rows.length > 0
+                ? block.rows
+                : [
+                      ["Sit amet", "Consectetur adipiscing elit", "Sed do eiusmod"],
+                      ["Tempor incididunt", "Ut labore et dolore", "Magna aliqua"],
+                  ];
         return (
             <div className={cls} style={style} onClick={onSelect}>
                 <table className="w-full border-collapse text-[0.875em]">
                     <thead>
                         <tr>
-                            {["Lorem", "Ipsum", "Dolor"].map((h) => (
-                                <th key={h} className="border border-slate-400 px-2.5 py-1.5 text-left font-bold">
-                                    {h}
+                            {headers.map((h, i) => (
+                                <th key={i} className="border border-slate-400 px-2.5 py-1.5 text-left font-bold">
+                                    <FormattedText text={h} />
                                 </th>
                             ))}
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td className="border border-slate-400 px-2.5 py-1.5">Sit amet</td>
-                            <td className="border border-slate-400 px-2.5 py-1.5">Consectetur adipiscing elit</td>
-                            <td className="border border-slate-400 px-2.5 py-1.5">Sed do eiusmod</td>
-                        </tr>
-                        <tr>
-                            <td className="border border-slate-400 px-2.5 py-1.5">Tempor incididunt</td>
-                            <td className="border border-slate-400 px-2.5 py-1.5">Ut labore et dolore</td>
-                            <td className="border border-slate-400 px-2.5 py-1.5">Magna aliqua</td>
-                        </tr>
+                        {rows.map((row, ri) => (
+                            <tr key={ri}>
+                                {row.map((cell, ci) => (
+                                    <td key={ci} className="border border-slate-400 px-2.5 py-1.5">
+                                        <FormattedText text={cell} />
+                                    </td>
+                                ))}
+                            </tr>
+                        ))}
                     </tbody>
                 </table>
             </div>
@@ -1410,8 +2265,13 @@ function DocBlockView({
         return (
             <div className={cls} style={style} onClick={onSelect}>
                 <p className="border-l-4 border-blue-600 px-4 py-2" style={{ backgroundColor: block.bg ?? "#eff6ff" }}>
-                    <b>{isFi ? "Huomio:" : "Note:"}</b> Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-                    incididunt ut labore et dolore magna aliqua.
+                    <b>{block.title ? `${block.title} ` : isFi ? "Huomio: " : "Note: "}</b>
+                    <FormattedText
+                        text={
+                            text ||
+                            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+                        }
+                    />
                 </p>
             </div>
         );
@@ -1419,62 +2279,103 @@ function DocBlockView({
     if (block.kind === "image") {
         return (
             <figure className={cls} style={style} onClick={onSelect}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- demo-paikkakuva data-URI-muodossa */}
-                <img src={IMAGE_PLACEHOLDER} alt="Esimerkkikuva (demo)" className="w-full" />
-                <figcaption className="mt-1 text-center text-[0.875em] text-slate-500">{isFi ? "Kuva 1" : "Image 1"}</figcaption>
+                {/* eslint-disable-next-line @next/next/no-img-element -- käyttäjän syöttämä kuva-URL tai demo-paikkakuva */}
+                <img src={block.url || IMAGE_PLACEHOLDER} alt={block.alt ?? ""} className="w-full" />
+                <figcaption className="mt-1 text-center text-[0.875em] text-slate-500">
+                    <FormattedText text={text || fallback("Kuva 1", "Image 1")} />
+                </figcaption>
             </figure>
         );
     }
     if (block.kind === "video") {
+        const embed = videoEmbedUrl(block.url ?? "");
         return (
             <figure className={cls} style={style} onClick={onSelect}>
-                <div className="flex aspect-video w-full items-center justify-center bg-black">
-                    <span className="text-[3em] text-white" aria-hidden="true">
-                        &#9654;
-                    </span>
-                </div>
-                <figcaption className="mt-1 text-center text-[0.875em] text-slate-500">Video 1</figcaption>
+                {embed ? (
+                    <iframe
+                        title={block.alt || "Video"}
+                        src={embed}
+                        className="aspect-video w-full"
+                        allowFullScreen
+                    />
+                ) : (
+                    <div className="flex aspect-video w-full items-center justify-center bg-black">
+                        <span className="text-[3em] text-white" aria-hidden="true">
+                            &#9654;
+                        </span>
+                    </div>
+                )}
+                <figcaption className="mt-1 text-center text-[0.875em] text-slate-500">
+                    <FormattedText text={text || fallback("Video 1", "Video 1")} />
+                </figcaption>
             </figure>
         );
     }
     if (block.kind === "bulletList" || block.kind === "numberedList") {
-        const items = [
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
-            "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua",
-            "Ut enim ad minim veniam, quis nostrud exercitation ullamco",
-        ];
+        const items =
+            block.items && block.items.length > 0
+                ? block.items
+                : [
+                      "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+                      "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua",
+                      "Ut enim ad minim veniam, quis nostrud exercitation ullamco",
+                  ];
         return (
             <div className={cls} style={style} onClick={onSelect}>
                 {block.kind === "bulletList" ? (
                     <ul className="list-disc pl-6 leading-relaxed">
-                        {items.map((item) => (
-                            <li key={item}>{item}</li>
+                        {items.map((item, i) => (
+                            <li key={i}>
+                                <FormattedText text={item} />
+                            </li>
                         ))}
                     </ul>
                 ) : (
                     <ol className="list-decimal pl-6 leading-relaxed">
-                        {items.map((item) => (
-                            <li key={item}>{item}</li>
+                        {items.map((item, i) => (
+                            <li key={i}>
+                                <FormattedText text={item} />
+                            </li>
                         ))}
                     </ol>
                 )}
             </div>
         );
     }
-        if (block.kind === "link") {
+    if (block.kind === "link") {
         return (
             <p className={cls} style={style} onClick={onSelect}>
-                <span className="text-blue-700 underline">{isFi ? "[Linkin teksti – https://esimerkki.osoite]" : "[Link text – https://example.address]"}</span>
+                <a
+                    href={block.url || "https://example.com"}
+                    className="text-blue-700 underline"
+                    onClick={(e) => {
+                        e.preventDefault();
+                        onSelect();
+                    }}
+                >
+                    <FormattedText text={text || block.url || fallback("[Linkin teksti]", "[Link text]")} />
+                </a>
             </p>
         );
     }
     return (
         <p className={`${cls} leading-relaxed`} style={style} onClick={onSelect}>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et
-            dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
-            ex ea commodo consequat.
+            <FormattedText
+                text={
+                    text ||
+                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+                }
+            />
         </p>
     );
+}
+
+function videoEmbedUrl(url: string): string {
+    const yt = url.match(/[?&]v=([\w-]{6,})/) || url.match(/youtu\.be\/([\w-]{6,})/) || url.match(/youtube\.com\/shorts\/([\w-]{6,})/);
+    if (yt) return `https://www.youtube.com/embed/${yt[1]}`;
+    const vm = url.match(/vimeo\.com\/(\d+)/);
+    if (vm) return `https://player.vimeo.com/video/${vm[1]}`;
+    return url;
 }
 
 function Kv({ label, value }: { label: string; value: string }) {

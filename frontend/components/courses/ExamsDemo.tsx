@@ -5,8 +5,20 @@
 // (vasen aihevalikko, keskellä asiakirja, oikealla välilehdet), mutta
 // kohteina ovat kokeet, testit ja harjoitukset. Vain demo: AI-analyysi ja
 // lisäykset päivittävät sivun tilaa, varsinaista tekoälyä ei käytetä.
-import { useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import Link from "next/link";
+import {
+    ApiError,
+    createAiRequest,
+    generateAiRequest,
+    getAiRequest,
+    getAuthoringExam,
+    publishAuthoringExam,
+    saveAuthoringExam,
+} from "@/lib/api";
+import { FormattedText, wrapInlineSelection } from "@/lib/formatText";
+import { CURATED_SYSTEM_FONTS, loadGoogleFont, loadLocalSystemFonts, preloadCustomFonts, rememberCustomFont } from "@/lib/fonts";
+import type { ExamDocument, ExamItem as BackendExamItem } from "@/lib/types";
 
 import { useLanguage } from "@/contexts/LanguageProvider";
 import { Button, buttonClassName } from "@/components/ui/Button";
@@ -72,12 +84,12 @@ const TEXT = {
         noProposalMsg: "Valitse vähintään yksi ehdotus ensin Analysoi-painikkeella.",
         toolsHeading: "Muokkaustyökalut",
         colorsHeading: "Värit",
-        fontColor: "Tekstin väri",
+        fontColor: "Fontin väri",
         colorPickerHint: "Klikkaa ympyrää avataksesi värinvalinnan.",
-        colorDialogTitle: "Valitse väri",
+        colorDialogTitle: "Valitse väri", colorSpectrumLabel: "Kylläsyys ja kirkkaus", colorHueLabel: "Sävy", docBackground: "Asiakirjan tausta", colorTheme: "Väriteema", themePlaceholder: "Valitse teema…",
         colorApply: "Käytä väriä",
         cancel: "Peruuta",
-        highlightColor: "Korostusväri",
+        highlightColor: "Fontin tausta",
         noHighlight: "Ei korostusta",
         fontHeading: "Fontti",
         indentDecrease: "Vähennä sisennystä",
@@ -119,7 +131,7 @@ const TEXT = {
         validationHeading: "Validointi",
         validationOk: "✓ 0 estoa",
         validationNotes: "2 huomautusta (lähteen lisenssi, toinen kieliversio puuttuu)",
-        saveDraft: "Tallenna luonnos",
+        saveDraft: "Tallenna luonnos", toolBold: "Lihavointi", toolItalic: "Kursivointi", toolLink: "Linkki",
         saveButton: "Tallenna luonnos",
         createExamButton: "Luo koe",
         deleteAll: "Poista kaikki",
@@ -198,12 +210,12 @@ const TEXT = {
         noProposalMsg: "Select at least one proposal first with the Analyse button.",
         toolsHeading: "Editing tools",
         colorsHeading: "Colours",
-        fontColor: "Text colour",
+        fontColor: "Font colour",
         colorPickerHint: "Click the circle to open the colour picker.",
-        colorDialogTitle: "Choose a colour",
+        colorDialogTitle: "Choose a colour", colorSpectrumLabel: "Saturation and brightness", colorHueLabel: "Hue", docBackground: "Document background", colorTheme: "Colour theme", themePlaceholder: "Choose a theme…",
         colorApply: "Apply colour",
         cancel: "Cancel",
-        highlightColor: "Highlight colour",
+        highlightColor: "Font background",
         noHighlight: "No highlight",
         fontHeading: "Font",
         indentDecrease: "Decrease indent",
@@ -245,7 +257,7 @@ const TEXT = {
         validationHeading: "Validation",
         validationOk: "✓ 0 blockers",
         validationNotes: "2 notes (source licence, second language version missing)",
-        saveDraft: "Save draft",
+        saveDraft: "Save draft", toolBold: "Bold", toolItalic: "Italic", toolLink: "Link",
         saveButton: "Save draft",
         createExamButton: "Create exam",
         deleteAll: "Delete all",
@@ -350,6 +362,22 @@ type DocBlock = {
     bold?: boolean;
     italic?: boolean;
     indent?: number;
+    text?: string;
+    level?: number;
+    align?: string;
+    fontSize?: string;
+    underline?: boolean;
+    strike?: boolean;
+    items?: string[];
+    options?: string[];
+    answer?: string;
+    explanation?: string;
+    url?: string;
+    alt?: string;
+    headers?: string[];
+    rows?: string[][];
+    variant?: string;
+    title?: string;
 };
 
 const INITIAL_BLOCKS: DocBlock[] = [
@@ -362,6 +390,15 @@ const INITIAL_BLOCKS: DocBlock[] = [
 ];
 
 const FONT_FAMILIES = ["Arial", "Calibri", "Times New Roman", "Georgia", "Verdana", "Courier New"];
+const COLOR_THEMES: { id: string; fi: string; en: string; text: string; bg: string | undefined; doc: string }[] = [
+    { id: "klassinen", fi: "Klassinen", en: "Classic", text: "#111827", bg: undefined, doc: "#ffffff" },
+    { id: "tumma", fi: "Tumma lukutila", en: "Dark reading", text: "#e6edf3", bg: "#1f3864", doc: "#0d1117" },
+    { id: "seepia", fi: "Seepia paperi", en: "Sepia paper", text: "#3b2f2f", bg: "#f5e6c8", doc: "#f7f0e1" },
+    { id: "kontrasti", fi: "Korkea kontrasti", en: "High contrast", text: "#000000", bg: "#ffff00", doc: "#ffffff" },
+    { id: "yosininen", fi: "Yösininen", en: "Midnight blue", text: "#dbeafe", bg: "#1e3a5f", doc: "#0f1f38" },
+    { id: "luonto", fi: "Luonto", en: "Nature", text: "#1a2e1a", bg: "#d9e8c8", doc: "#f2f7ea" },
+];
+
 const COLOR_PICKER_PALETTE = [
     "#000000", "#404040", "#808080", "#bfbfbf", "#d9d9d9", "#ffffff", "#1f3864", "#2e75b6",
     "#5b9bd5", "#9dc3e6", "#00b0f0", "#00b050", "#92d050", "#fff2cc", "#ffd966", "#ffc000",
@@ -377,6 +414,174 @@ function rgbToHex(r: number, g: number, b: number) {
     const part = (v: number) => Math.max(0, Math.min(255, Math.round(v) || 0)).toString(16).padStart(2, "0");
     return `#${part(r)}${part(g)}${part(b)}`;
 }
+
+function rgbToHsv(r: number, g: number, b: number): { h: number; s: number; v: number } {
+    const rn = r / 255, gn = g / 255, bn = b / 255;
+    const max = Math.max(rn, gn, bn), min = Math.min(rn, gn, bn);
+    const d = max - min;
+    let h = 0;
+    if (d !== 0) {
+        if (max === rn) h = ((gn - bn) / d) % 6;
+        else if (max === gn) h = (bn - rn) / d + 2;
+        else h = (rn - gn) / d + 4;
+        h *= 60;
+        if (h < 0) h += 360;
+    }
+    return { h, s: max === 0 ? 0 : (d / max) * 100, v: max * 100 };
+}
+
+function hsvToRgb(h: number, s: number, v: number): { r: number; g: number; b: number } {
+    const sn = Math.max(0, Math.min(100, s)) / 100;
+    const vn = Math.max(0, Math.min(100, v)) / 100;
+    const c = vn * sn;
+    const x = c * (1 - Math.abs(((h % 360) / 60) % 2 - 1));
+    const m = vn - c;
+    let rp = 0, gp = 0, bp = 0;
+    if (h < 60) { rp = c; gp = x; }
+    else if (h < 120) { rp = x; gp = c; }
+    else if (h < 180) { gp = c; bp = x; }
+    else if (h < 240) { gp = x; bp = c; }
+    else if (h < 300) { rp = x; bp = c; }
+    else { rp = c; bp = x; }
+    return { r: Math.round((rp + m) * 255), g: Math.round((gp + m) * 255), b: Math.round((bp + m) * 255) };
+}
+
+// Yksinkertaistettu GIMP-tyylinen värinvalinta: HSV-kenttä (kylläisyys/kirkkaus) + sävypalkki.
+// Koko RGB-avaruus on valittavissa raahaamalla tai nuolinäppäimillä.
+function SpectrumPicker({ value, onChange, spectrumLabel, hueLabel }: {
+    value: string;
+    onChange: (hex: string) => void;
+    spectrumLabel: string;
+    hueLabel: string;
+}) {
+    const { r, g, b } = hexToRgb(value);
+    const { h, s, v } = rgbToHsv(r, g, b);
+    const apply = (nh: number, ns: number, nv: number) => {
+        const rgb = hsvToRgb(nh, ns, nv);
+        onChange(rgbToHex(rgb.r, rgb.g, rgb.b));
+    };
+    const fromPointerSV = (e: PointerEvent<HTMLDivElement>) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const x = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+        const y = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
+        apply(h, x * 100, (1 - y) * 100);
+    };
+    const fromPointerHue = (e: PointerEvent<HTMLDivElement>) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const y = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
+        apply((1 - y) * 360, s, v);
+    };
+    return (
+        <div className="mt-3 flex gap-2">
+            <div
+                role="slider"
+                aria-label={spectrumLabel}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.round(s)}
+                tabIndex={0}
+                className="relative h-44 flex-1 cursor-crosshair touch-none rounded-lg border border-border outline-none focus:ring-2 focus:ring-accent"
+                style={{ background: `linear-gradient(to top, #000000, transparent), linear-gradient(to right, #ffffff, hsl(${h} 100% 50%))` }}
+                onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); fromPointerSV(e); }}
+                onPointerMove={(e) => { if (e.buttons === 1) fromPointerSV(e); }}
+                onKeyDown={(e) => {
+                    const step = e.shiftKey ? 10 : 2;
+                    if (e.key === "ArrowLeft") { e.preventDefault(); apply(h, s - step, v); }
+                    else if (e.key === "ArrowRight") { e.preventDefault(); apply(h, s + step, v); }
+                    else if (e.key === "ArrowUp") { e.preventDefault(); apply(h, s, v + step); }
+                    else if (e.key === "ArrowDown") { e.preventDefault(); apply(h, s, v - step); }
+                }}
+            >
+                <div
+                    className="absolute h-4 w-4 -translate-x-1/2 translate-y-1/2 rounded-full border-2 border-white shadow"
+                    style={{ left: `${s}%`, bottom: `${v}%`, backgroundColor: value }}
+                />
+            </div>
+            <div
+                role="slider"
+                aria-label={hueLabel}
+                aria-valuemin={0}
+                aria-valuemax={360}
+                aria-valuenow={Math.round(h)}
+                tabIndex={0}
+                className="relative w-5 shrink-0 cursor-pointer touch-none rounded-lg border border-border outline-none focus:ring-2 focus:ring-accent"
+                style={{ background: "linear-gradient(to top, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%)" }}
+                onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); fromPointerHue(e); }}
+                onPointerMove={(e) => { if (e.buttons === 1) fromPointerHue(e); }}
+                onKeyDown={(e) => {
+                    const step = e.shiftKey ? 10 : 2;
+                    if (e.key === "ArrowUp") { e.preventDefault(); apply((h + step) % 360, s, v); }
+                    else if (e.key === "ArrowDown") { e.preventDefault(); apply((h - step + 360) % 360, s, v); }
+                }}
+            >
+                <div
+                    className="absolute left-0 right-0 h-1.5 -translate-y-1/2 rounded bg-white shadow"
+                    style={{ top: `${100 - (h / 360) * 100}%` }}
+                />
+            </div>
+        </div>
+    );
+}
+
+function examItemToDocBlock(item: BackendExamItem): DocBlock {
+    return {
+        id: item.id,
+        kind: item.kind as DocBlock["kind"],
+        text: item.text ?? "",
+        level: item.level,
+        headers: item.headers,
+        rows: item.rows,
+        items: item.items,
+        options: item.options,
+        answer: item.answer,
+        explanation: item.explanation,
+        variant: item.variant,
+        title: item.title,
+        url: item.url,
+        alt: item.alt,
+        color: item.color,
+        bg: item.bg,
+        fontFamily: item.font_family,
+        fontSize: item.font_size,
+        align: item.align,
+        bold: item.bold,
+        italic: item.italic,
+        underline: item.underline,
+        strike: item.strike,
+        indent: item.indent,
+    };
+}
+
+function docBlockToExamItem(block: DocBlock): BackendExamItem {
+    return {
+        id: block.id,
+        kind: block.kind,
+        text: block.text || undefined,
+        level: block.level,
+        headers: block.headers,
+        rows: block.rows,
+        items: block.items,
+        options: block.options,
+        answer: block.answer,
+        explanation: block.explanation,
+        variant: block.variant,
+        title: block.title,
+        url: block.url,
+        alt: block.alt,
+        color: block.color,
+        bg: block.bg,
+        font_family: block.fontFamily,
+        font_size: block.fontSize,
+        align: block.align,
+        bold: block.bold,
+        italic: block.italic,
+        underline: block.underline,
+        strike: block.strike,
+        indent: block.indent,
+    };
+}
+
+const FONT_SIZE_CSS: Record<string, string> = { s: "0.875em", m: "1em", l: "1.2em" };
 
 const IMAGE_PLACEHOLDER =
     "data:image/svg+xml;utf8," +
@@ -511,6 +716,16 @@ export function ExamsManagementDemo() {
     const [savedNote, setSavedNote] = useState<string | null>(null);
     const [colorDialogOpen, setColorDialogOpen] = useState(false);
     const [dialogColor, setDialogColor] = useState("#000000");
+    const [colorTarget, setColorTarget] = useState<"text" | "bg" | "doc">("text");
+    const [docBg, setDocBg] = useState("#ffffff");
+    const [examStatus, setExamStatus] = useState<string>("draft");
+    const [examTitles, setExamTitles] = useState<Record<string, string>>({ fi: "Koe 1", en: "Exam 1" });
+    const [fontsList, setFontsList] = useState<string[]>(FONT_FAMILIES);
+    const [newFontName, setNewFontName] = useState("");
+    const [pastBlocks, setPastBlocks] = useState<DocBlock[][]>([]);
+    const [futureBlocks, setFutureBlocks] = useState<DocBlock[][]>([]);
+    const [aiRequestId, setAiRequestId] = useState<string | null>(null);
+    const blockTextRef = useRef<HTMLTextAreaElement | null>(null);
     const [otherLanguages, setOtherLanguages] = useState<{ name: string; status: "missing" | "translating" }[]>([
         { name: "[Kieli 2]", status: "missing" },
     ]);
@@ -519,14 +734,126 @@ export function ExamsManagementDemo() {
     const selectedBlockData = blocks.find((b) => b.id === selectedBlock);
     const selectedBlockColor = selectedBlockData?.color || "#000000";
 
+    const EXAM_ID = "kokeet-demo";
+
+    const saveCurrentExam = async (statusOverride?: string): Promise<ExamDocument> => {
+        const doc: ExamDocument = {
+            exam_id: EXAM_ID,
+            titles: examTitles,
+            default_language: language,
+            items: blocks.map(docBlockToExamItem),
+            status: statusOverride ?? examStatus,
+            doc_bg: docBg,
+        };
+        const saved = await saveAuthoringExam(EXAM_ID, doc);
+        setExamStatus(saved.status || "draft");
+        return saved;
+    };
+
+    // Fontit: paikalliset järjestelmäfontit automaattisesti + aiemmin lisätyt Google-fontit.
+    useEffect(() => {
+        let cancelled = false;
+        (async () => {
+            const customs = await preloadCustomFonts();
+            const locals = await loadLocalSystemFonts();
+            if (!cancelled) {
+                setFontsList([...new Set([...FONT_FAMILIES, ...CURATED_SYSTEM_FONTS, ...locals, ...customs])]);
+            }
+        })();
+        return () => { cancelled = true; };
+    }, []);
+
+    // Lataa koeasiakirja backendistä (fallback: demo-lohkot pysyvät).
+    useEffect(() => {
+        let cancelled = false;
+        (async () => {
+            try {
+                const doc = await getAuthoringExam(EXAM_ID);
+                if (cancelled) return;
+                if (doc.items.length > 0) {
+                    setBlocks(doc.items.map(examItemToDocBlock));
+                    setPastBlocks([]);
+                    setFutureBlocks([]);
+                    setSelectedBlock(doc.items[0].id);
+                }
+                setExamTitles(doc.titles);
+                setExamStatus(doc.status || "draft");
+                if (doc.doc_bg) setDocBg(doc.doc_bg);
+            } catch {
+                // Backend ei saatavilla: demo-data jää käyttöön.
+            }
+        })();
+        return () => { cancelled = true; };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+
+    const commitBlocks = (next: DocBlock[]) => {
+        setPastBlocks((prev) => [...prev.slice(-49), blocks]);
+        setFutureBlocks([]);
+        setBlocks(next);
+    };
     const addBlock = (kind: DocBlock["kind"]) => {
         const id = blocks.reduce((max, b) => Math.max(max, b.id), 0) + 1;
-        setBlocks((prev) => [...prev, { id, kind }]);
+        commitBlocks([...blocks, { id, kind, text: "" }]);
         setSelectedBlock(id);
         setShowFront(false);
     };
     const applyToSelected = (patch: Partial<DocBlock>) =>
-        setBlocks((prev) => prev.map((b) => (b.id === selectedBlock ? { ...b, ...patch } : b)));
+        commitBlocks(blocks.map((b) => (b.id === selectedBlock ? { ...b, ...patch } : b)));
+    const undoBlocks = () => {
+        const prev = pastBlocks[pastBlocks.length - 1];
+        if (!prev) return;
+        setFutureBlocks((f) => [blocks, ...f]);
+        setPastBlocks((p) => p.slice(0, -1));
+        setBlocks(prev);
+    };
+    const redoBlocks = () => {
+        const next = futureBlocks[0];
+        if (!next) return;
+        setPastBlocks((p) => [...p, blocks]);
+        setFutureBlocks((f) => f.slice(1));
+        setBlocks(next);
+    };
+    const deleteSelectedBlock = () => {
+        if (blocks.length <= 1) return;
+        const idx = blocks.findIndex((b) => b.id === selectedBlock);
+        commitBlocks(blocks.filter((b) => b.id !== selectedBlock));
+        setSelectedBlock(blocks[Math.max(0, idx - 1)]?.id ?? blocks[0].id);
+    };
+    const duplicateSelectedBlock = () => {
+        const idx = blocks.findIndex((b) => b.id === selectedBlock);
+        const src = blocks[idx];
+        if (!src) return;
+        const id = blocks.reduce((max, b) => Math.max(max, b.id), 0) + 1;
+        const next = [...blocks];
+        next.splice(idx + 1, 0, { ...src, id });
+        commitBlocks(next);
+        setSelectedBlock(id);
+    };
+    const moveSelectedBlock = (dir: -1 | 1) => {
+        const idx = blocks.findIndex((b) => b.id === selectedBlock);
+        const target = idx + dir;
+        if (idx < 0 || target < 0 || target >= blocks.length) return;
+        const next = [...blocks];
+        const [moved] = next.splice(idx, 1);
+        next.splice(target, 0, moved);
+        commitBlocks(next);
+    };
+    const wrapSelectionWith = (before: string, after: string) => {
+        const ta = blockTextRef.current;
+        if (!ta || !selectedBlockData) return;
+        const result = wrapInlineSelection(selectedBlockData.text ?? "", ta.selectionStart ?? 0, ta.selectionEnd ?? 0, before, after);
+        applyToSelected({ text: result.text });
+        requestAnimationFrame(() => {
+            ta.focus();
+            ta.setSelectionRange(result.selStart, result.selEnd);
+        });
+    };
+    const openColorDialog = (target: "text" | "bg" | "doc") => {
+        setColorTarget(target);
+        setDialogColor(target === "text" ? selectedBlockColor : target === "bg" ? (selectedBlockData?.bg ?? "#fef08a") : docBg);
+        setColorDialogOpen(true);
+    };
 
     const pageList: ({ item: ExamItem; group: string } | null)[] = [
         null,
@@ -713,7 +1040,14 @@ export function ExamsManagementDemo() {
                         </div>
                     ))}
                     <div className="mt-3 flex flex-wrap gap-2 border-t border-border pt-3">
-                        <Button onClick={() => setSavedNote(L.savedNote)}>{L.saveDraft}</Button>
+                        <Button onClick={async () => {
+                                try {
+                                    await saveCurrentExam();
+                                    setSavedNote(isFi ? "Luonnos tallennettu." : "Draft saved.");
+                                } catch (err) {
+                                    setSavedNote(isFi ? `Tallennus epäonnistui: ${(err as Error).message}` : `Save failed: ${(err as Error).message}`);
+                                }
+                            }}>{L.saveDraft}</Button>
                         <Button
                             variant="secondary"
                             className="border-emerald-600 bg-emerald-500 font-semibold text-white hover:bg-emerald-600 hover:text-white dark:border-emerald-400 dark:bg-emerald-600 dark:text-white dark:hover:bg-emerald-500"
@@ -804,7 +1138,7 @@ export function ExamsManagementDemo() {
                                     </div>
                                 </div>
                             ) : (
-                                <div className="flex flex-col gap-4">
+                                <div className="flex flex-col gap-4" style={{ backgroundColor: docBg }}>
                                     {blocks.map((block) => (
                                         <DocBlockView key={block.id} block={block} selected={selectedBlock === block.id} onSelect={() => setSelectedBlock(block.id)} isFi={isFi} />
                                     ))}
@@ -831,13 +1165,55 @@ export function ExamsManagementDemo() {
                                 </span>
                             </div>
                             <div className="flex flex-wrap items-center gap-2 border-t border-border p-5">
-                                <Button variant="secondary" onClick={() => setSavedNote(L.savedNote)}>
+                                <Button variant="secondary" onClick={async () => {
+                                try {
+                                    await saveCurrentExam();
+                                    setSavedNote(isFi ? "Luonnos tallennettu." : "Draft saved.");
+                                } catch (err) {
+                                    setSavedNote(isFi ? `Tallennus epäonnistui: ${(err as Error).message}` : `Save failed: ${(err as Error).message}`);
+                                }
+                            }}>
                                     {L.saveDraft}
                                 </Button>
-                                <Button variant="secondary" onClick={() => setSavedNote(L.reviewNote)}>
+                                <Button variant="secondary" onClick={async () => {
+                                    try {
+                                        await saveCurrentExam("review");
+                                        setSavedNote(isFi ? "Lähetetty tarkistukseen." : "Sent for review.");
+                                    } catch (err) {
+                                        setSavedNote(isFi ? `Lähetys epäonnistui: ${(err as Error).message}` : `Sending failed: ${(err as Error).message}`);
+                                    }
+                                }}>
                                     {L.sendReview}
                                 </Button>
-                                <Button disabled>{L.publish}</Button>
+                                <Button
+                                    variant="secondary"
+                                    disabled={examStatus !== "review"}
+                                    onClick={async () => {
+                                        try {
+                                            await saveCurrentExam("approved");
+                                            setSavedNote(isFi ? "Hyväksytty — voit julkaista." : "Approved — you can publish.");
+                                        } catch (err) {
+                                            setSavedNote(isFi ? `Hyväksyntä epäonnistui: ${(err as Error).message}` : `Approval failed: ${(err as Error).message}`);
+                                        }
+                                    }}
+                                >
+                                    {isFi ? "Hyväksy" : "Approve"}
+                                </Button>
+                                <Button
+                                    disabled={examStatus !== "approved"}
+                                    onClick={async () => {
+                                        try {
+                                            await saveCurrentExam();
+                                            await publishAuthoringExam(EXAM_ID);
+                                            setExamStatus("published");
+                                            setSavedNote(isFi ? "Koe julkaistu tiedostovientiin." : "Exam published to file export.");
+                                        } catch (err) {
+                                            setSavedNote(isFi ? `Julkaisu epäonnistui: ${(err as Error).message}` : `Publishing failed: ${(err as Error).message}`);
+                                        }
+                                    }}
+                                >
+                                    {L.publish}
+                                </Button>
                                 <span className="text-sm text-muted">{savedNote ?? L.publishHint}</span>
                             </div>
                         </>
@@ -970,6 +1346,77 @@ export function ExamsManagementDemo() {
                                         </Button>
                                     </div>
                                 )}
+                                <div className="border-t border-border py-2.5">
+                                    <span className={labelClass}>{isFi ? "Kokeen generointi (AI-demo)" : "Exam generation (AI demo)"}</span>
+                                    <p className="text-sm text-muted">
+                                        {isFi
+                                            ? "Luo koeluonnos OpenRouterilla (backendin avaimella) tai paikallisella Claude Code -sillalla. Luonnos avautuu tarkistettavaksi editoriin."
+                                            : "Create an exam draft with OpenRouter (backend key) or the local Claude Code bridge. The draft opens in the editor for review."}
+                                    </p>
+                                    <Button
+                                        className="mt-2 w-full py-2.5"
+                                        onClick={async () => {
+                                            try {
+                                                const topic = `${selectedGroup} (${examTypeIdxs.map((i) => TYPE_PAIRS[i]?.fi || i).join(", ")})`;
+                                                const request = await createAiRequest({
+                                                    kind: "exam",
+                                                    topic,
+                                                    exam_id: EXAM_ID,
+                                                    language,
+                                                    materials: materials.map((m) => ({ title: m.label, excerpt: m.label })),
+                                                });
+                                                setAiRequestId(request.id);
+                                                setAiStatus(isFi ? "Generointipyyntö luotu. Ajetaan generointi (OpenRouter)..." : "Generation request created. Running generation (OpenRouter)...");
+                                                try {
+                                                    const done = await generateAiRequest(request.id);
+                                                    const doc = await getAuthoringExam(EXAM_ID);
+                                                    setBlocks(doc.items.map(examItemToDocBlock));
+                                                    setExamTitles(doc.titles);
+                                                    setExamStatus(doc.status || "draft");
+                                                    setPastBlocks([]);
+                                                    setFutureBlocks([]);
+                                                    setAiStatus(isFi ? `Koeluonnos valmis (${done.generated_by ?? "AI"}). Tarkista ja muokkaa editorissa.` : `Exam draft ready (${done.generated_by ?? "AI"}). Review and edit it in the editor.`);
+                                                } catch (genError) {
+                                                    if (genError instanceof ApiError && genError.status === 503) {
+                                                        setAiStatus(isFi ? "Pyyntö odottaa: aseta OPENROUTER_API_KEY tai täytä luonnos Claude Code -istunnossa. Päivitä tila alta." : "Request pending: set OPENROUTER_API_KEY or fulfil the draft in a Claude Code session. Refresh the status below.");
+                                                    } else {
+                                                        setAiStatus(isFi ? `Generointi epäonnistui: ${(genError as Error).message}` : `Generation failed: ${(genError as Error).message}`);
+                                                    }
+                                                }
+                                            } catch (err) {
+                                                setAiStatus(isFi ? `Virhe: ${(err as Error).message}` : `Error: ${(err as Error).message}`);
+                                            }
+                                        }}
+                                    >
+                                        {isFi ? "Luo koe AI:lla" : "Create exam with AI"}
+                                    </Button>
+                                    {aiRequestId && (
+                                        <Button
+                                            variant="secondary"
+                                            className="mt-2 px-2.5 py-1.5"
+                                            onClick={async () => {
+                                                try {
+                                                    const rec = await getAiRequest(aiRequestId);
+                                                    if (rec.status === "done") {
+                                                        const doc = await getAuthoringExam(EXAM_ID);
+                                                        setBlocks(doc.items.map(examItemToDocBlock));
+                                                        setExamTitles(doc.titles);
+                                                        setExamStatus(doc.status || "draft");
+                                                        setPastBlocks([]);
+                                                        setFutureBlocks([]);
+                                                        setAiStatus(isFi ? "Koeluonnos ladattu tarkistettavaksi." : "Exam draft loaded for review.");
+                                                    } else {
+                                                        setAiStatus(isFi ? `Pyynnön tila: ${rec.status}.` : `Request status: ${rec.status}.`);
+                                                    }
+                                                } catch (err) {
+                                                    setAiStatus(isFi ? `Tilan haku epäonnistui: ${(err as Error).message}` : `Status check failed: ${(err as Error).message}`);
+                                                }
+                                            }}
+                                        >
+                                            {isFi ? "Päivitä AI-pyynnön tila" : "Refresh AI request status"}
+                                        </Button>
+                                    )}
+                                </div>
                             </div>
                             <div className="border-t border-border py-2.5">
                                 <span className={labelClass}>{L.manualTypesHeading}</span>
@@ -1047,16 +1494,31 @@ export function ExamsManagementDemo() {
 
                             <div className="border-t border-border py-2.5">
                                 <span className={labelClass}>{L.colorsHeading}</span>
+                                <span className="mb-1 block text-sm text-foreground">{L.colorTheme}</span>
+                                <select
+                                    aria-label={L.colorTheme}
+                                    defaultValue=""
+                                    onChange={(e) => {
+                                        const theme = COLOR_THEMES.find((t) => t.id === e.target.value);
+                                        if (!theme) return;
+                                        applyToSelected({ color: theme.text, bg: theme.bg });
+                                        setDocBg(theme.doc);
+                                        e.target.value = "";
+                                    }}
+                                    className="mb-3 w-full rounded-lg border border-border bg-background px-2 py-1.5 text-sm text-foreground"
+                                >
+                                    <option value="">{L.themePlaceholder}</option>
+                                    {COLOR_THEMES.map((t) => (
+                                        <option key={t.id} value={t.id}>{isFi ? t.fi : t.en}</option>
+                                    ))}
+                                </select>
                                 <span className="mb-1 block text-sm text-foreground">{L.fontColor}</span>
                                 <div className="flex items-center gap-3">
                                     <button
                                         type="button"
                                         aria-label={L.fontColor}
                                         title={L.colorPickerHint}
-                                        onClick={() => {
-                                            setDialogColor(selectedBlockColor);
-                                            setColorDialogOpen(true);
-                                        }}
+                                        onClick={() => openColorDialog("text")}
                                         className="relative h-16 w-16 flex-none rounded-full border border-border shadow-sm"
                                         style={{
                                             background:
@@ -1075,6 +1537,17 @@ export function ExamsManagementDemo() {
                                 </div>
                                 <span className="mb-1 mt-3 block text-sm text-foreground">{L.highlightColor}</span>
                                 <div className="flex flex-wrap items-center gap-1.5">
+                                    <button
+                                        type="button"
+                                        aria-label={L.highlightColor}
+                                        title={L.highlightColor}
+                                        onClick={() => openColorDialog("bg")}
+                                        className="h-8 w-8 flex-none rounded-full border border-border shadow-sm"
+                                        style={{ backgroundColor: selectedBlockData?.bg ?? "#ffffff" }}
+                                    />
+                                    {selectedBlockData?.bg && (
+                                        <span className="font-mono text-xs uppercase text-muted">{selectedBlockData.bg}</span>
+                                    )}
                                     <Button variant="secondary" className="px-2 py-1 text-xs" onClick={() => applyToSelected({ bg: undefined })}>
                                         {L.noHighlight}
                                     </Button>
@@ -1082,18 +1555,186 @@ export function ExamsManagementDemo() {
                                         <button key={hex} type="button" aria-label={hex} onClick={() => applyToSelected({ bg: hex })} className="h-8 w-8 rounded-full border border-border" style={{ backgroundColor: hex }} />
                                     ))}
                                 </div>
+                                <span className="mb-1 mt-3 block text-sm text-foreground">{L.docBackground}</span>
+                                <div className="flex items-center gap-3">
+                                    <button
+                                        type="button"
+                                        aria-label={L.docBackground}
+                                        title={L.docBackground}
+                                        onClick={() => openColorDialog("doc")}
+                                        className="h-10 w-10 flex-none rounded-full border border-border shadow-sm"
+                                        style={{ backgroundColor: docBg }}
+                                    />
+                                    <div className="font-mono text-sm uppercase text-foreground">{docBg}</div>
+                                </div>
                                 <p className="mt-2 text-sm text-muted">{isFi ? "Väri kohdistuu valittuun lohkoon – klikkaa lohkoa asiakirjassa." : "The colour applies to the selected block – click a block in the document."}</p>
                             </div>
 
                             <div className="border-t border-border py-2.5">
+                                <span className={labelClass}>{isFi ? "Teksti" : "Text"}</span>
+                                <textarea
+                                    ref={blockTextRef}
+                                    rows={4}
+                                    className={inputClass}
+                                    value={selectedBlockData?.text ?? ""}
+                                    onChange={(e) => applyToSelected({ text: e.target.value })}
+                                    aria-label={isFi ? "Valitun lohkon teksti" : "Selected block text"}
+                                />
+                                <div className="mt-2 flex flex-wrap gap-1.5">
+                                    <Button variant="secondary" className="px-2.5 py-1.5 font-bold" aria-label={L.toolBold} onClick={() => wrapSelectionWith("**", "**")}>B</Button>
+                                    <Button variant="secondary" className="px-2.5 py-1.5 italic" aria-label={L.toolItalic} onClick={() => wrapSelectionWith("*", "*")}>I</Button>
+                                    <Button
+                                        variant={selectedBlockData?.underline ? "primary" : "secondary"}
+                                        className="px-2.5 py-1.5 underline"
+                                        aria-pressed={!!selectedBlockData?.underline}
+                                        aria-label={isFi ? "Alleviivaus (koko lohko)" : "Underline (whole block)"}
+                                        onClick={() => applyToSelected({ underline: !selectedBlockData?.underline })}
+                                    >
+                                        U
+                                    </Button>
+                                    <Button variant="secondary" className="px-2.5 py-1.5" aria-label={isFi ? "Yliviivaus valinnalle" : "Strikethrough selection"} onClick={() => wrapSelectionWith("~~", "~~")}>S</Button>
+                                    <Button variant="secondary" className="px-2.5 py-1.5 font-mono" aria-label={isFi ? "Koodityyli valinnalle" : "Code style selection"} onClick={() => wrapSelectionWith("`", "`")}>&lt;/&gt;</Button>
+                                    <Button variant="secondary" className="px-2.5 py-1.5" aria-label={L.toolLink} onClick={() => wrapSelectionWith("[", "](https://example.com)")}>{L.toolLink}</Button>
+                                </div>
+                                {(selectedBlockData?.kind === "image" || selectedBlockData?.kind === "video" || selectedBlockData?.kind === "link") && (
+                                    <div className="mt-2 flex flex-col gap-1.5">
+                                        <input
+                                            type="text"
+                                            placeholder={selectedBlockData.kind === "link" ? "https://..." : isFi ? "Kuvan/video URL" : "Image/video URL"}
+                                            className={inputClass}
+                                            value={selectedBlockData?.url ?? ""}
+                                            onChange={(e) => applyToSelected({ url: e.target.value })}
+                                            aria-label="URL"
+                                        />
+                                        {selectedBlockData?.kind === "image" && (
+                                            <input
+                                                type="text"
+                                                placeholder={isFi ? "Alt-teksti" : "Alt text"}
+                                                className={inputClass}
+                                                value={selectedBlockData?.alt ?? ""}
+                                                onChange={(e) => applyToSelected({ alt: e.target.value })}
+                                                aria-label={isFi ? "Alt-teksti" : "Alt text"}
+                                            />
+                                        )}
+                                    </div>
+                                )}
+                                {selectedBlockData?.kind === "question" && (
+                                    <div className="mt-2 flex flex-col gap-1.5">
+                                        {(selectedBlockData?.options ?? []).map((opt, i) => (
+                                            <input
+                                                key={i}
+                                                type="text"
+                                                className={inputClass}
+                                                value={opt}
+                                                onChange={(e) => {
+                                                    const options = [...(selectedBlockData?.options ?? [])];
+                                                    options[i] = e.target.value;
+                                                    applyToSelected({ options });
+                                                }}
+                                                aria-label={`${isFi ? "Vaihtoehto" : "Option"} ${String.fromCharCode(65 + i)}`}
+                                            />
+                                        ))}
+                                        <Button
+                                            variant="secondary"
+                                            className="px-2.5 py-1.5"
+                                            onClick={() => applyToSelected({ options: [...(selectedBlockData?.options ?? []), ""] })}
+                                        >
+                                            + {isFi ? "Vaihtoehto" : "Option"}
+                                        </Button>
+                                        <input
+                                            type="text"
+                                            placeholder={isFi ? "Oikea vastaus" : "Correct answer"}
+                                            className={inputClass}
+                                            value={selectedBlockData?.answer ?? ""}
+                                            onChange={(e) => applyToSelected({ answer: e.target.value })}
+                                            aria-label={isFi ? "Oikea vastaus" : "Correct answer"}
+                                        />
+                                        <textarea
+                                            rows={2}
+                                            placeholder={isFi ? "Vastauksen perustelu" : "Explanation"}
+                                            className={inputClass}
+                                            value={selectedBlockData?.explanation ?? ""}
+                                            onChange={(e) => applyToSelected({ explanation: e.target.value })}
+                                            aria-label={isFi ? "Perustelu" : "Explanation"}
+                                        />
+                                    </div>
+                                )}
+                                {(selectedBlockData?.kind === "gap" || selectedBlockData?.kind === "open") && (
+                                    <textarea
+                                        rows={2}
+                                        className={`${inputClass} mt-2`}
+                                        placeholder={isFi ? "Vastauksen perustelu" : "Explanation"}
+                                        value={selectedBlockData?.explanation ?? ""}
+                                        onChange={(e) => applyToSelected({ explanation: e.target.value })}
+                                        aria-label={isFi ? "Perustelu" : "Explanation"}
+                                    />
+                                )}
+                                {(selectedBlockData?.kind === "bulletList" || selectedBlockData?.kind === "numberedList") && (
+                                    <div className="mt-2 flex flex-col gap-1.5">
+                                        {(selectedBlockData?.items ?? []).map((item, i) => (
+                                            <input
+                                                key={i}
+                                                type="text"
+                                                className={inputClass}
+                                                value={item}
+                                                onChange={(e) => {
+                                                    const items = [...(selectedBlockData?.items ?? [])];
+                                                    items[i] = e.target.value;
+                                                    applyToSelected({ items });
+                                                }}
+                                                aria-label={`${isFi ? "Listakohta" : "List item"} ${i + 1}`}
+                                            />
+                                        ))}
+                                        <Button
+                                            variant="secondary"
+                                            className="px-2.5 py-1.5"
+                                            onClick={() => applyToSelected({ items: [...(selectedBlockData?.items ?? []), ""] })}
+                                        >
+                                            + {isFi ? "Kohta" : "Item"}
+                                        </Button>
+                                    </div>
+                                )}
+                            </div>
+
+                            <div className="border-t border-border py-2.5">
                                 <span className={labelClass}>{L.fontHeading}</span>
+                                <div className="mb-2 flex gap-1.5">
+                                    <input
+                                        type="text"
+                                        placeholder={isFi ? "Fontin nimi (Google Fonts), esim. Roboto" : "Font name (Google Fonts), e.g. Roboto"}
+                                        className={inputClass}
+                                        value={newFontName}
+                                        onChange={(e) => setNewFontName(e.target.value)}
+                                        aria-label={isFi ? "Google-fontin nimi" : "Google font name"}
+                                    />
+                                    <Button
+                                        variant="secondary"
+                                        className="flex-none px-2.5 py-1.5"
+                                        onClick={async () => {
+                                            const name = newFontName.trim();
+                                            if (!name) return;
+                                            const ok = await loadGoogleFont(name);
+                                            if (ok) {
+                                                rememberCustomFont(name);
+                                                setFontsList((prev) => [...new Set([...prev, name])]);
+                                                applyToSelected({ fontFamily: name });
+                                                setNewFontName("");
+                                                setToolNote(isFi ? `Fontti "${name}" ladattu Google Fontsista ja valittu.` : `Font "${name}" loaded from Google Fonts and selected.`);
+                                            } else {
+                                                setToolNote(isFi ? `Fonttia "${name}" ei löytynyt Google Fontsista.` : `Font "${name}" was not found on Google Fonts.`);
+                                            }
+                                        }}
+                                    >
+                                        {isFi ? "+ Lisää fontti" : "+ Add font"}
+                                    </Button>
+                                </div>
                                 <select
                                     className={inputClass}
                                     value={selectedBlockData?.fontFamily || "Arial"}
                                     onChange={(e) => applyToSelected({ fontFamily: e.target.value })}
                                     aria-label={L.fontHeading}
                                 >
-                                    {FONT_FAMILIES.map((font) => (
+                                    {fontsList.map((font) => (
                                         <option key={font} value={font} style={{ fontFamily: font }}>
                                             {font}
                                         </option>
@@ -1106,6 +1747,86 @@ export function ExamsManagementDemo() {
                                     <Button variant="secondary" className="px-2.5 py-1.5" onClick={() => applyToSelected({ indent: Math.min(4, (selectedBlockData?.indent || 0) + 1) })}>
                                         → {L.indentIncrease}
                                     </Button>
+                                </div>
+                            </div>
+
+                            <div className="border-t border-border py-2.5">
+                                <span className={labelClass}>{isFi ? "Koko ja kohdistus" : "Size and alignment"}</span>
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                    <select
+                                        className={`${inputClass} w-auto`}
+                                        value={selectedBlockData?.fontSize || "m"}
+                                        onChange={(e) => applyToSelected({ fontSize: e.target.value })}
+                                        aria-label={isFi ? "Fonttikoko" : "Font size"}
+                                    >
+                                        <option value="s">{isFi ? "Pieni" : "Small"}</option>
+                                        <option value="m">{isFi ? "Normaali" : "Normal"}</option>
+                                        <option value="l">{isFi ? "Suuri" : "Large"}</option>
+                                    </select>
+                                    {([["left", "Vasen", "Left"], ["center", "Keski", "Center"], ["right", "Oikea", "Right"], ["justify", "Tasattu", "Justify"]] as const).map(([value, fiLabel, enLabel]) => (
+                                        <Button
+                                            key={value}
+                                            variant={selectedBlockData?.align === value ? "primary" : "secondary"}
+                                            className="px-2.5 py-1.5"
+                                            aria-pressed={selectedBlockData?.align === value}
+                                            onClick={() => applyToSelected({ align: selectedBlockData?.align === value ? undefined : value })}
+                                        >
+                                            {isFi ? fiLabel : enLabel}
+                                        </Button>
+                                    ))}
+                                </div>
+                                <div className="mt-2 flex flex-wrap gap-1.5">
+                                    <Button
+                                        variant="secondary"
+                                        className="px-2.5 py-1.5"
+                                        onClick={() => applyToSelected({ color: undefined, bg: undefined, fontFamily: undefined, fontSize: undefined, align: undefined, bold: false, italic: false, underline: false, strike: false })}
+                                    >
+                                        {isFi ? "Tyhjennä muotoilu" : "Clear formatting"}
+                                    </Button>
+                                    <Button variant="secondary" className="px-2.5 py-1.5" disabled={pastBlocks.length === 0} onClick={undoBlocks}>
+                                        {isFi ? "Kumoa" : "Undo"}
+                                    </Button>
+                                    <Button variant="secondary" className="px-2.5 py-1.5" disabled={futureBlocks.length === 0} onClick={redoBlocks}>
+                                        {isFi ? "Tee uudelleen" : "Redo"}
+                                    </Button>
+                                </div>
+                                <span className="mb-1 mt-3 block text-sm text-foreground">{isFi ? "Lohkon toiminnot" : "Block actions"}</span>
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                    <Button variant="secondary" className="px-2.5 py-1.5" onClick={deleteSelectedBlock}>
+                                        {isFi ? "Poista" : "Delete"}
+                                    </Button>
+                                    <Button variant="secondary" className="px-2.5 py-1.5" onClick={duplicateSelectedBlock}>
+                                        {isFi ? "Kopioi" : "Duplicate"}
+                                    </Button>
+                                    <Button variant="secondary" className="px-2.5 py-1.5" onClick={() => moveSelectedBlock(-1)}>
+                                        {isFi ? "Siirrä ylös" : "Move up"}
+                                    </Button>
+                                    <Button variant="secondary" className="px-2.5 py-1.5" onClick={() => moveSelectedBlock(1)}>
+                                        {isFi ? "Siirrä alas" : "Move down"}
+                                    </Button>
+                                    <select
+                                        className={`${inputClass} w-auto`}
+                                        value={selectedBlockData?.kind || "paragraph"}
+                                        onChange={(e) => applyToSelected({ kind: e.target.value as DocBlock["kind"] })}
+                                        aria-label={isFi ? "Lohkon tyyppi" : "Block type"}
+                                    >
+                                        {([["heading", "Otsikko", "Heading"], ["instructions", "Ohjeet", "Instructions"], ["paragraph", "Teksti", "Text"], ["question", "Kysymys", "Question"], ["gap", "Aukkotehtävä", "Gap fill"], ["open", "Avoin vastaus", "Open answer"], ["table", "Taulukko", "Table"], ["callout", "Nosto", "Callout"], ["image", "Kuva", "Image"], ["video", "Video", "Video"], ["link", "Linkki", "Link"], ["bulletList", "Luettelo", "Bullet list"], ["numberedList", "Numeroitu luettelo", "Numbered list"]] as const).map(([value, fiLabel, enLabel]) => (
+                                            <option key={value} value={value}>{isFi ? fiLabel : enLabel}</option>
+                                        ))}
+                                    </select>
+                                    {selectedBlockData?.kind === "heading" && (
+                                        <select
+                                            className={`${inputClass} w-auto`}
+                                            value={String(selectedBlockData?.level || 2)}
+                                            onChange={(e) => applyToSelected({ level: Number(e.target.value) })}
+                                            aria-label={isFi ? "Otsikkotaso" : "Heading level"}
+                                        >
+                                            <option value="1">H1</option>
+                                            <option value="2">H2</option>
+                                            <option value="3">H3</option>
+                                            <option value="4">H4</option>
+                                        </select>
+                                    )}
                                 </div>
                             </div>
 
@@ -1247,17 +1968,18 @@ export function ExamsManagementDemo() {
                         role="dialog"
                         aria-modal="true"
                         aria-label={L.colorDialogTitle}
-                        className="w-full max-w-md rounded-2xl border border-border bg-background p-5 shadow-lg"
+                        className="w-full max-w-md rounded-2xl border border-border bg-background p-5 shadow-lg max-h-[90vh] overflow-y-auto"
                         onClick={(event) => event.stopPropagation()}
                     >
                         <div className="mb-3 flex items-start justify-between">
-                            <h4 className="text-lg font-bold text-foreground">{L.colorDialogTitle}</h4>
+                            <h4 className="text-lg font-bold text-foreground">{L.colorDialogTitle}: {colorTarget === "text" ? L.fontColor : colorTarget === "bg" ? L.highlightColor : L.docBackground}</h4>
                             <button type="button" onClick={() => setColorDialogOpen(false)} className="rounded-md px-2 py-1 text-muted hover:bg-surface hover:text-foreground" aria-label={L.cancel}>
                                 ✕
                             </button>
                         </div>
                         <div className="h-20 w-full rounded-lg border border-border" style={{ backgroundColor: dialogColor }} />
                         <div className="mt-1 text-right font-mono text-sm uppercase text-muted">{dialogColor}</div>
+                        <SpectrumPicker value={dialogColor} onChange={setDialogColor} spectrumLabel={L.colorSpectrumLabel} hueLabel={L.colorHueLabel} />
                         <div className="mt-3 grid grid-cols-8 gap-1.5">
                             {COLOR_PICKER_PALETTE.map((hex) => (
                                 <button
@@ -1307,7 +2029,7 @@ export function ExamsManagementDemo() {
                             </Button>
                             <Button
                                 onClick={() => {
-                                    applyToSelected({ color: dialogColor });
+                                    if (colorTarget === "text") applyToSelected({ color: dialogColor }); else if (colorTarget === "bg") applyToSelected({ bg: dialogColor }); else setDocBg(dialogColor);
                                     setColorDialogOpen(false);
                                 }}
                             >
@@ -1338,14 +2060,25 @@ function DocBlockView({
         fontFamily: block.fontFamily,
         fontWeight: block.bold ? 700 : undefined,
         fontStyle: block.italic ? "italic" : undefined,
+        fontSize: block.fontSize ? FONT_SIZE_CSS[block.fontSize] : undefined,
+        textAlign: (block.align as React.CSSProperties["textAlign"]) || undefined,
+        textDecoration:
+            [block.underline ? "underline" : "", block.strike ? "line-through" : ""].filter(Boolean).join(" ") || undefined,
         marginLeft: block.indent ? block.indent * 28 : undefined,
     };
     const cls = `cursor-text ${selected ? "ring-2 ring-accent ring-offset-2" : ""}`;
+    const text = block.text ?? "";
 
     if (block.kind === "heading") {
+        const lvl = Math.min(4, Math.max(1, block.level ?? 2));
+        const Tag = (`h${lvl}`) as "h1" | "h2" | "h3" | "h4";
+        const headingClass =
+            lvl === 1 ? "text-[1.8em] font-bold" : lvl === 2 ? "text-[1.5em] font-bold" : lvl === 3 ? "text-[1.25em] font-bold" : "text-[1.1em] font-bold";
         return (
             <div className={cls} style={style} onClick={onSelect}>
-                <h4 className="text-[1.5em] font-bold">{isFi ? "Koe 1 — [Monivalintapohja]" : "Exam 1 — [Multiple-choice template]"}</h4>
+                <Tag className={headingClass}>
+                    <FormattedText text={text || (isFi ? "Koe 1 — [Monivalintapohja]" : "Exam 1 — [Multiple-choice template]")} />
+                </Tag>
             </div>
         );
     }
@@ -1353,22 +2086,46 @@ function DocBlockView({
         return (
             <div className={cls} style={style} onClick={onSelect}>
                 <p className="leading-relaxed">
-                    <b>{isFi ? "Ohjeet:" : "Instructions:"}</b> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
-                    incididunt ut labore et dolore magna aliqua.
+                    <b>{block.title ? `${block.title} ` : isFi ? "Ohjeet: " : "Instructions: "}</b>
+                    <FormattedText
+                        text={
+                            text ||
+                            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+                        }
+                    />
                 </p>
             </div>
         );
     }
     if (block.kind === "question") {
+        const options =
+            block.options && block.options.length > 0
+                ? block.options
+                : ["[Vaihtoehto A]", "[Vaihtoehto B]", "[Vaihtoehto C]", "[Vaihtoehto D]"];
         return (
             <div className={cls} style={style} onClick={onSelect}>
                 <p className="leading-relaxed">
-                    <b>1.</b> Lorem ipsum dolor sit amet?
-                    <br />A) [Vaihtoehto A]
-                    <br />B) [Vaihtoehto B]
-                    <br />C) [Vaihtoehto C]
-                    <br />D) [Vaihtoehto D]
+                    <b>{isFi ? "Kysymys:" : "Question:"}</b>{" "}
+                    <FormattedText text={text || "Lorem ipsum dolor sit amet?"} />
                 </p>
+                <ul className="mt-1 list-none space-y-0.5 pl-4">
+                    {options.map((opt, i) => (
+                        <li key={i}>
+                            {String.fromCharCode(65 + i)}) <FormattedText text={opt} />
+                        </li>
+                    ))}
+                </ul>
+                {block.answer && (
+                    <p className="mt-1 text-[0.875em] text-muted">
+                        {isFi ? "Oikea vastaus (editorinäkymä): " : "Correct answer (editor view): "}
+                        <FormattedText text={block.answer} />
+                    </p>
+                )}
+                {block.explanation && (
+                    <p className="mt-0.5 text-[0.875em] text-muted">
+                        <FormattedText text={block.explanation} />
+                    </p>
+                )}
             </div>
         );
     }
@@ -1376,25 +2133,50 @@ function DocBlockView({
         return (
             <div className={cls} style={style} onClick={onSelect}>
                 <p className="leading-relaxed">
-                    <b>2.</b> {isFi ? "Täydennä lause:" : "Complete the sentence:"} Lorem ipsum _____ dolor sit amet, consectetur adipiscing elit.
+                    <b>{isFi ? "Kysymys:" : "Question:"}</b>{" "}
+                    <FormattedText text={text || (isFi ? "Täydennä lause: Lorem ipsum _____ dolor sit amet." : "Complete the sentence: Lorem ipsum _____ dolor sit amet.")} />
                 </p>
+                {block.answer && (
+                    <p className="mt-1 text-[0.875em] text-muted">
+                        {isFi ? "Oikea vastaus (editorinäkymä): " : "Correct answer (editor view): "}
+                        <FormattedText text={block.answer} />
+                    </p>
+                )}
             </div>
         );
     }
     if (block.kind === "table") {
+        const headers = block.headers && block.headers.length > 0 ? block.headers : [isFi ? "Kysymys" : "Question", isFi ? "Pisteet" : "Points"];
+        const rows =
+            block.rows && block.rows.length > 0
+                ? block.rows
+                : [
+                      ["1", "[1 p]"],
+                      ["2", "[1 p]"],
+                      ["3", "[2 p]"],
+                  ];
         return (
             <div className={cls} style={style} onClick={onSelect}>
                 <table className="w-full border-collapse text-[0.875em]">
                     <thead>
                         <tr>
-                            <th className="border border-slate-400 px-2.5 py-1.5 text-left font-bold">{isFi ? "Kysymys" : "Question"}</th>
-                            <th className="border border-slate-400 px-2.5 py-1.5 text-left font-bold">{isFi ? "Pisteet" : "Points"}</th>
+                            {headers.map((h, i) => (
+                                <th key={i} className="border border-slate-400 px-2.5 py-1.5 text-left font-bold">
+                                    <FormattedText text={h} />
+                                </th>
+                            ))}
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td className="border border-slate-400 px-2.5 py-1.5">1</td><td className="border border-slate-400 px-2.5 py-1.5">[1 p]</td></tr>
-                        <tr><td className="border border-slate-400 px-2.5 py-1.5">2</td><td className="border border-slate-400 px-2.5 py-1.5">[1 p]</td></tr>
-                        <tr><td className="border border-slate-400 px-2.5 py-1.5">3</td><td className="border border-slate-400 px-2.5 py-1.5">[2 p]</td></tr>
+                        {rows.map((row, ri) => (
+                            <tr key={ri}>
+                                {row.map((cell, ci) => (
+                                    <td key={ci} className="border border-slate-400 px-2.5 py-1.5">
+                                        <FormattedText text={cell} />
+                                    </td>
+                                ))}
+                            </tr>
+                        ))}
                     </tbody>
                 </table>
             </div>
@@ -1404,7 +2186,8 @@ function DocBlockView({
         return (
             <div className={cls} style={style} onClick={onSelect}>
                 <p className="leading-relaxed">
-                    <b>3. {isFi ? "Avoin vastaus:" : "Open answer:"}</b> Lorem ipsum dolor sit amet — kirjoita vastauksesi alle.
+                    <b>{isFi ? "Avoin vastaus:" : "Open answer:"}</b>{" "}
+                    <FormattedText text={text || "Lorem ipsum dolor sit amet — kirjoita vastauksesi alle."} />
                 </p>
                 <p className="border-b border-slate-400">&nbsp;</p>
                 <p className="border-b border-slate-400">&nbsp;</p>
@@ -1415,7 +2198,8 @@ function DocBlockView({
         return (
             <div className={cls} style={style} onClick={onSelect}>
                 <p className="border-l-4 border-blue-600 px-4 py-2" style={{ backgroundColor: block.bg ?? "#eff6ff" }}>
-                    <b>{isFi ? "Huomio:" : "Note:"}</b> Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                    <b>{block.title ? `${block.title} ` : isFi ? "Huomio: " : "Note: "}</b>
+                    <FormattedText text={text || "Lorem ipsum dolor sit amet, consectetur adipiscing elit."} />
                 </p>
             </div>
         );
@@ -1423,51 +2207,96 @@ function DocBlockView({
     if (block.kind === "image") {
         return (
             <figure className={cls} style={style} onClick={onSelect}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- demo-paikkakuva data-URI-muodossa */}
-                <img src={IMAGE_PLACEHOLDER} alt="Esimerkkikuva (demo)" className="w-full" />
-                <figcaption className="mt-1 text-center text-[0.875em] text-slate-500">{isFi ? "Kuva 1" : "Image 1"}</figcaption>
+                {/* eslint-disable-next-line @next/next/no-img-element -- käyttäjän syöttämä kuva-URL tai demo-paikkakuva */}
+                <img src={block.url || IMAGE_PLACEHOLDER} alt={block.alt ?? ""} className="w-full" />
+                <figcaption className="mt-1 text-center text-[0.875em] text-slate-500">
+                    <FormattedText text={text || (isFi ? "Kuva 1" : "Image 1")} />
+                </figcaption>
             </figure>
         );
     }
     if (block.kind === "video") {
+        const embed = videoEmbedUrl(block.url ?? "");
         return (
             <figure className={cls} style={style} onClick={onSelect}>
-                <div className="flex aspect-video w-full items-center justify-center bg-black">
-                    <span className="text-[3em] text-white" aria-hidden="true">&#9654;</span>
-                </div>
-                <figcaption className="mt-1 text-center text-[0.875em] text-slate-500">Video 1</figcaption>
+                {embed ? (
+                    <iframe title={block.alt || "Video"} src={embed} className="aspect-video w-full" allowFullScreen />
+                ) : (
+                    <div className="flex aspect-video w-full items-center justify-center bg-black">
+                        <span className="text-[3em] text-white" aria-hidden="true">&#9654;</span>
+                    </div>
+                )}
+                <figcaption className="mt-1 text-center text-[0.875em] text-slate-500">
+                    <FormattedText text={text || (isFi ? "Video 1" : "Video 1")} />
+                </figcaption>
             </figure>
         );
     }
     if (block.kind === "link") {
         return (
             <p className={cls} style={style} onClick={onSelect}>
-                <span className="text-blue-700 underline">{isFi ? "[Linkin teksti – https://esimerkki.osoite]" : "[Link text – https://example.address]"}</span>
+                <a
+                    href={block.url || "https://example.com"}
+                    className="text-blue-700 underline"
+                    onClick={(e) => {
+                        e.preventDefault();
+                        onSelect();
+                    }}
+                >
+                    <FormattedText text={text || block.url || (isFi ? "[Linkin teksti]" : "[Link text]")} />
+                </a>
             </p>
         );
     }
     if (block.kind === "bulletList" || block.kind === "numberedList") {
-        const items = [
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
-            "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua",
-            "Ut enim ad minim veniam, quis nostrud exercitation ullamco",
-        ];
+        const items =
+            block.items && block.items.length > 0
+                ? block.items
+                : [
+                      "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+                      "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua",
+                      "Ut enim ad minim veniam, quis nostrud exercitation ullamco",
+                  ];
         return (
             <div className={cls} style={style} onClick={onSelect}>
                 {block.kind === "bulletList" ? (
-                    <ul className="list-disc pl-6 leading-relaxed">{items.map((item) => <li key={item}>{item}</li>)}</ul>
+                    <ul className="list-disc pl-6 leading-relaxed">
+                        {items.map((item, i) => (
+                            <li key={i}>
+                                <FormattedText text={item} />
+                            </li>
+                        ))}
+                    </ul>
                 ) : (
-                    <ol className="list-decimal pl-6 leading-relaxed">{items.map((item) => <li key={item}>{item}</li>)}</ol>
+                    <ol className="list-decimal pl-6 leading-relaxed">
+                        {items.map((item, i) => (
+                            <li key={i}>
+                                <FormattedText text={item} />
+                            </li>
+                        ))}
+                    </ol>
                 )}
             </div>
         );
     }
     return (
         <p className={`${cls} leading-relaxed`} style={style} onClick={onSelect}>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et
-            dolore magna aliqua.
+            <FormattedText
+                text={
+                    text ||
+                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+                }
+            />
         </p>
     );
+}
+
+function videoEmbedUrl(url: string): string {
+    const yt = url.match(/[?&]v=([\w-]{6,})/) || url.match(/youtu\.be\/([\w-]{6,})/) || url.match(/youtube\.com\/shorts\/([\w-]{6,})/);
+    if (yt) return `https://www.youtube.com/embed/${yt[1]}`;
+    const vm = url.match(/vimeo\.com\/(\d+)/);
+    if (vm) return `https://player.vimeo.com/video/${vm[1]}`;
+    return url;
 }
 
 function Kv({ label, value }: { label: string; value: string }) {

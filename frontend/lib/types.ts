@@ -25,6 +25,20 @@ export type ContentBlock = {
     variant?: "info" | "tip" | "warning";
     // Vinkkilaatikon oma otsikko.
     title?: string;
+    // Editorin muotoilukentät
+    color?: string;
+    bg?: string;
+    font_family?: string;
+    font_size?: string;
+    align?: string;
+    bold?: boolean;
+    italic?: boolean;
+    underline?: boolean;
+    strike?: boolean;
+    items?: string[];
+    url?: string;
+    alt?: string;
+    indent?: number;
 };
 
 // Kurssin yleiskartassa (course.json) oleva oppitunnin viitetieto.
@@ -53,6 +67,9 @@ export type CourseManifest = {
     descriptions: Record<Language, string>;
     estimated_hours: number;
     modules: ModuleInfo[];
+    status?: string;
+    doc_bg?: string;
+    sources?: SourceReference[];
 };
 
 // Yksittäisen oppitunnin sisältö valitulla kielellä.
@@ -78,4 +95,82 @@ export type HealthStatus = {
     status: string;
     message: string;
     content_dir_exists: boolean;
+};
+
+// Kurssin lähde- tai materiaaliviite (paketin metatieto).
+export type SourceReference = {
+    source_id: string;
+    title: string;
+    kind?: string;
+    url?: string;
+    license?: string;
+};
+
+// Koeasiakirjan tehtävälohko (peilaa backendin ExamItem-skeemaa).
+export type ExamItem = {
+    id: number;
+    kind: string;
+    text?: string;
+    level?: number;
+    headers?: string[];
+    rows?: string[][];
+    items?: string[];
+    options?: string[];
+    answer?: string;
+    explanation?: string;
+    variant?: string;
+    title?: string;
+    url?: string;
+    alt?: string;
+    color?: string;
+    bg?: string;
+    font_family?: string;
+    font_size?: string;
+    align?: string;
+    bold?: boolean;
+    italic?: boolean;
+    underline?: boolean;
+    strike?: boolean;
+    indent?: number;
+};
+
+// Koeasiakirja (authoring-luonnos ja julkaistu tiedosto).
+export type ExamDocument = {
+    exam_id: string;
+    titles: Record<string, string>;
+    default_language: string;
+    items: ExamItem[];
+    status?: string;
+    doc_bg?: string;
+};
+
+// AI-generointipyynnön materiaalinäyte.
+export type AiMaterial = {
+    title: string;
+    excerpt?: string;
+};
+
+// AI-generointipyynnön sisältö (kurssioppitunti tai koe).
+export type AiGenerationPayload = {
+    kind: string;
+    topic?: string;
+    course_id?: string;
+    lesson_id?: string;
+    exam_id?: string;
+    language?: Language;
+    materials?: AiMaterial[];
+};
+
+// Tallennettu AI-generointipyyntö tiloineen.
+export type AiGenerationRecord = {
+    id: string;
+    kind: string;
+    status: string;
+    payload: AiGenerationPayload;
+    generated_by?: string | null;
+    course_id?: string | null;
+    lesson_id?: string | null;
+    exam_id?: string | null;
+    error?: string | null;
+    created_at?: string | null;
 };

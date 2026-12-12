@@ -31,3 +31,9 @@ postman/reports/
 
 # CI-raportit
 reports/
+
+# Paikallisesti generoitu suunnitelma-PDF
+Kurssinluonti-suunnitelma.pdf
+
+# Sisällöntuotannon paikalliset luonnoskopiot (drafts)
+content-drafts/
